@@ -22,6 +22,7 @@ class LocalModel:
         self.model = model
         self.endpoint = endpoint.rstrip("/")
         self.calls = 0
+        self.usage = []
 
     def complete(self, prompt):
         request = Request(self.endpoint + "/api/chat", data=json.dumps({
@@ -33,6 +34,14 @@ class LocalModel:
         opener = build_opener(ProxyHandler({}), NoRedirect())
         with opener.open(request, timeout=60) as response:
             payload = json.load(response)
+        self.usage.append({key: payload.get(key) for key in
+                           ("model", "prompt_eval_count", "eval_count", "total_duration")})
         if payload.get("done") is not True:
             raise ValueError("model response is incomplete")
-        return json.loads(payload["message"]["content"])
+        try:
+            answer = json.loads(payload["message"]["content"])
+        except (KeyError, TypeError) as exc:
+            raise ValueError("model response is missing text content") from exc
+        if not isinstance(answer, dict):
+            raise ValueError("model must return a JSON object")
+        return answer
