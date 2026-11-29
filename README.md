@@ -139,3 +139,15 @@ Run python -m policyprobe.paired_demo after installation. It executes four scrip
 The scorer checks each outcome against its own permitted set. It distinguishes correct transitions, introduced failures, persistent failures, recovery, and incomplete pairs. A premium customer wrongly declined twice is a persistent failure. The clarification case requires a specific membership question. Each bundled execution uses fresh state; custom paired execution callbacks must also isolate their environments.
 
 This is a deterministic demonstration of the research harness. Actual local-model paired runs, broader domain oracles, token accounting, and independent label review remain pending. The revised research protocol is in docs/research-plan.md.
+
+## Run paired tests with a local agent
+
+With an installed model served through Ollama, run:
+
+```sh
+python -m policyprobe.paired_pilot --model YOUR_LOCAL_MODEL --repeats 3 --output paired-run.json
+```
+
+The model receives the customer and policy, selects refund, decline, or a membership clarification, and the harness executes that choice in a fresh SQLite ledger. Reports retain each snapshot hash, model response, observed state, timing, call count, and token counts supplied by the server. Four cases and three repeats execute 24 model calls. Exit status 2 indicates incomplete pairs. The initial target is a single-decision agent with a fixed action vocabulary.
+
+Tests use model doubles. An actual inference run must be recorded before reporting model performance. The selector experiments remain separate from this target-agent pilot.
