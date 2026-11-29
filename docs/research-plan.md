@@ -63,3 +63,7 @@ Daily implementation continues with meaningful lowercase commits and actual date
 - When Knowledge Changes, https://arxiv.org/abs/2607.26843
 
 Their abstracts and the CASPER and black-box-selection HTML pages were consulted during this revision. Full artifact reproduction and comprehensive novelty review remain work items.
+
+## November 29 implementation checkpoint
+
+The local target-agent pilot now supports real Ollama inference, isolated execution of refund/decline/clarify actions, paired traces, and reported token counts. Four existing premium-return cases provide an integration check. They are not the planned three independently authored development pairs. No actual model performance has been established. Next, verify local model availability and execute this integration check before expanding the dataset or selectors.
