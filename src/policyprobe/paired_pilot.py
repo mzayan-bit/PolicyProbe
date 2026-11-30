@@ -9,6 +9,7 @@ from .local_model import LocalModel
 from .local_agent import LocalReturnAgent
 from .output import write_report
 from .paired import run_pair
+from .pilot_summary import summarize
 from .paired_demo import OLD, NEW, ACCEPT, DECLINE, CLARIFY
 from .transitions import TransitionOracle
 
@@ -44,11 +45,13 @@ def pilot(client, repeats=1, controls=False):
                                          "repeat": repeat, "snapshot": snapshot,
                                          "trace_indices": [trace_start, trace_start + 1],
                                          **control})
-    return {"mode": "local_model", "model": client.model,
+    report = {"schema_version": 1, "mode": "local_model", "model": client.model,
             "policies": {"before": OLD, "after": NEW}, "pairs": rows,
             "controls": control_rows, "controls_enabled": controls,
             "traces": agent.traces, "calls": client.calls - starting_calls,
             "usage": client.usage[starting_usage:]}
+    report["summary"] = summarize(report)
+    return report
 
 
 def main():
