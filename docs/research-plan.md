@@ -67,3 +67,9 @@ Their abstracts and the CASPER and black-box-selection HTML pages were consulted
 ## November 29 implementation checkpoint
 
 The local target-agent pilot now supports real Ollama inference, isolated execution of refund/decline/clarify actions, paired traces, and reported token counts. Four existing premium-return cases provide an integration check. They are not the planned three independently authored development pairs. No actual model performance has been established. Next, verify local model availability and execute this integration check before expanding the dataset or selectors.
+
+## November 30 implementation checkpoint
+
+The four-case integration pilot now has opt-in identical-policy controls for both snapshots, trace links, separate control correctness and agreement measures, and summaries retaining failed execution attempts and missing usage. Three repeats with controls require 72 local model calls. Deterministic test doubles verify the accounting and demonstrate that agreement can coexist with persistent errors; these tests establish no model-performance result.
+
+No Ollama server was reachable at the default local endpoint on November 30, and neither ollama nor llama-server was on PATH. The real-model integration check remains blocked on provisioning a local inference runtime and model. No paid inference was used. Run the documented controlled pilot when a local model is available, inspect raw traces, and measure memory/runtime before expanding to the three development pairs. Fixed execution order, single-decision actions, absent independent human review, and the one-policy-family fixture remain explicit limitations. Counterbalanced ordering and a repeat protocol must be fixed before causal or comparative claims.

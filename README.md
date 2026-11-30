@@ -138,7 +138,7 @@ Run python -m policyprobe.paired_demo after installation. It executes four scrip
 
 The scorer checks each outcome against its own permitted set. It distinguishes correct transitions, introduced failures, persistent failures, recovery, and incomplete pairs. A premium customer wrongly declined twice is a persistent failure. The clarification case requires a specific membership question. Each bundled execution uses fresh state; custom paired execution callbacks must also isolate their environments.
 
-This is a deterministic demonstration of the research harness. Actual local-model paired runs, broader domain oracles, token accounting, and independent label review remain pending. The revised research protocol is in docs/research-plan.md.
+This is a deterministic demonstration of the research harness. Actual local-model measurements, broader domain oracles, and independent label review remain pending. The local pilot below records token usage when the server supplies it. The revised research protocol is in docs/research-plan.md.
 
 ## Run paired tests with a local agent
 
@@ -151,3 +151,15 @@ python -m policyprobe.paired_pilot --model YOUR_LOCAL_MODEL --repeats 3 --output
 The model receives the customer and policy, selects refund, decline, or a membership clarification, and the harness executes that choice in a fresh SQLite ledger. Reports retain each snapshot hash, model response, observed state, timing, call count, and token counts supplied by the server. Four cases and three repeats execute 24 model calls. Exit status 2 indicates incomplete pairs. The initial target is a single-decision agent with a fixed action vocabulary.
 
 Tests use model doubles. An actual inference run must be recorded before reporting model performance. The selector experiments remain separate from this target-agent pilot.
+
+### Check variation without changing the policy
+
+Add `--controls` to run two old-policy executions and two new-policy executions for each customer, in addition to the old/new pair:
+
+```sh
+python -m policyprobe.paired_pilot --model YOUR_LOCAL_MODEL --repeats 3 --controls --output controlled-pilot.json
+```
+
+This executes 72 model calls: 24 for policy transitions and 48 for identical-policy controls. The report links every pair to its two trace indices. Its summary separates transition verdicts from control verdicts, counts incomplete executions, and reports elapsed execution time and available input/output token counts. Missing usage stays explicit; a known token subtotal is not a complete cost estimate when calls lack usage.
+
+Control disagreement measures observed variation on identical inputs. Agreement can still mean that both executions were wrong. The disagreement rate is null when no controls completed, and is not an estimate of causal policy effects or a confirmed false-alarm rate. Cases and snapshots currently execute in fixed order; temperature zero does not guarantee determinism. These are descriptive integration diagnostics, not the final research experiment. Execution time excludes analysis and future selector costs, which must be included before comparing methods.
