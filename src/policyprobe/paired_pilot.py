@@ -10,11 +10,12 @@ from .local_agent import LocalReturnAgent
 from .output import write_report
 from .paired import run_pair
 from .pilot_summary import summarize
+from .pilot_schedule import make_schedule
 from .paired_demo import OLD, NEW, ACCEPT, DECLINE, CLARIFY
 from .transitions import TransitionOracle
 
 
-def pilot(client, repeats=1, controls=False):
+def pilot(client, repeats=1, controls=False, schedule_seed=0):
     if type(repeats) is not int or repeats < 1:
         raise ValueError("repeats must be positive")
     agent = LocalReturnAgent(client)
@@ -28,24 +29,29 @@ def pilot(client, repeats=1, controls=False):
         ({"age": 10, "premium": False}, ACCEPT, "preserve"),
         ({"age": 20, "premium": None}, CLARIFY, "clarify"),
     ]
-    for repeat in range(repeats):
-        for case_index, (customer, after, group) in enumerate(cases):
-            oracle = TransitionOracle(frozenset([ACCEPT]), frozenset([after]), group)
-            trace_start = len(agent.traces)
-            result = run_pair(customer, OLD, NEW, agent, oracle)
-            rows.append({"case_id": f"premium-{case_index + 1}", "repeat": repeat,
-                         "customer": customer, "trace_indices": [trace_start, trace_start + 1],
-                         "pair": asdict(result)})
-            if controls:
-                for snapshot, policy, permitted in (("before", OLD, oracle.before),
-                                                     ("after", NEW, oracle.after)):
-                    trace_start = len(agent.traces)
-                    control = run_control(customer, policy, agent, permitted)
-                    control_rows.append({"case_id": f"premium-{case_index + 1}",
-                                         "repeat": repeat, "snapshot": snapshot,
-                                         "trace_indices": [trace_start, trace_start + 1],
-                                         **control})
-    report = {"schema_version": 1, "mode": "local_model", "model": client.model,
+    schedule = make_schedule(len(cases), repeats, controls, schedule_seed)
+    for block_index, block in enumerate(schedule):
+        case_index = block["case_index"]
+        customer, after, group = cases[case_index]
+        oracle = TransitionOracle(frozenset([ACCEPT]), frozenset([after]), group)
+        trace_start = len(agent.traces)
+        row = {"case_id": f"premium-{case_index + 1}", "repeat": block["repeat"],
+               "block_index": block_index, "customer": customer,
+               "trace_indices": [trace_start, trace_start + 1]}
+        if block["kind"] == "transition":
+            after_first = block["after_first"]
+            result = run_pair(customer, OLD, NEW, agent, oracle, after_first=after_first)
+            row["execution_order"] = ["after", "before"] if after_first else ["before", "after"]
+            row["trace_by_snapshot"] = dict(zip(row["execution_order"], row["trace_indices"]))
+            rows.append({**row, "pair": asdict(result)})
+        else:
+            snapshot = block["snapshot"]
+            policy = OLD if snapshot == "before" else NEW
+            permitted = oracle.before if snapshot == "before" else oracle.after
+            control = run_control(customer, policy, agent, permitted)
+            control_rows.append({**row, "snapshot": snapshot, **control})
+    report = {"schema_version": 2, "mode": "local_model", "model": client.model,
+            "schedule_seed": schedule_seed, "schedule": schedule,
             "policies": {"before": OLD, "after": NEW}, "pairs": rows,
             "controls": control_rows, "controls_enabled": controls,
             "traces": agent.traces, "calls": client.calls - starting_calls,
@@ -59,6 +65,7 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--endpoint", default="http://127.0.0.1:11434")
     parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--schedule-seed", type=int, default=0)
     parser.add_argument("--controls", action="store_true",
                         help="run old/old and new/new controls for each case")
     parser.add_argument("--output", type=Path, required=True)
@@ -66,7 +73,7 @@ def main():
     if args.output.exists():
         parser.error("output already exists")
     try:
-        result = pilot(LocalModel(args.model, args.endpoint), args.repeats, args.controls)
+        result = pilot(LocalModel(args.model, args.endpoint), args.repeats, args.controls, args.schedule_seed)
         write_report(args.output, result)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
