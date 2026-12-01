@@ -29,3 +29,23 @@ def test_controls_are_budgeted_and_traces_are_linked():
     indices = [index for row in result["pairs"] + result["controls"]
                for index in row["trace_indices"]]
     assert sorted(indices) == list(range(48))
+
+
+def test_reordered_traces_match_their_semantic_snapshot():
+    result = pilot(UnavailableModel(), repeats=2, controls=True, schedule_seed=17)
+    for row in result["pairs"]:
+        for side, index in row["trace_by_snapshot"].items():
+            assert result["traces"][index]["policy_hash"] == row["pair"][side]["policy_hash"]
+    assert result["provenance"]["schedule_version"] == "balanced-blocks-v1"
+    assert result["provenance"]["wall_seconds"] >= 0
+    assert result["provenance"]["client_configuration"] is None
+    assert result["schema_version"] == 2
+
+
+def test_local_configuration_records_inference_settings_without_calling_server():
+    from policyprobe.local_model import LocalModel
+    client = LocalModel("test-model")
+    config = client.configuration()
+    assert config["options"] == {"temperature": 0, "num_predict": 512}
+    assert config["timeout_seconds"] == 60
+    assert client.calls == 0

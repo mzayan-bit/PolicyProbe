@@ -1,12 +1,15 @@
 """Run a real local-model pair on the premium return fixture."""
 
 import argparse
+from datetime import datetime, timezone
+import platform
+from time import monotonic
 from dataclasses import asdict
 from pathlib import Path
 
 from .controls import run_control
 from .local_model import LocalModel
-from .local_agent import LocalReturnAgent
+from .local_agent import LocalReturnAgent, PROMPT_VERSION
 from .output import write_report
 from .paired import run_pair
 from .pilot_summary import summarize
@@ -18,6 +21,8 @@ from .transitions import TransitionOracle
 def pilot(client, repeats=1, controls=False, schedule_seed=0):
     if type(repeats) is not int or repeats < 1:
         raise ValueError("repeats must be positive")
+    started_at = datetime.now(timezone.utc).isoformat()
+    started = monotonic()
     agent = LocalReturnAgent(client)
     rows = []
     control_rows = []
@@ -56,6 +61,14 @@ def pilot(client, repeats=1, controls=False, schedule_seed=0):
             "controls": control_rows, "controls_enabled": controls,
             "traces": agent.traces, "calls": client.calls - starting_calls,
             "usage": client.usage[starting_usage:]}
+    report["provenance"] = {
+        "started_at": started_at, "finished_at": datetime.now(timezone.utc).isoformat(),
+        "wall_seconds": monotonic() - started, "python_version": platform.python_version(),
+        "system": platform.system(), "architecture": platform.machine(),
+        "prompt_version": PROMPT_VERSION,
+        "client_configuration": client.configuration() if hasattr(client, "configuration") else None,
+        "schedule_version": "balanced-blocks-v1",
+    }
     report["summary"] = summarize(report)
     return report
 

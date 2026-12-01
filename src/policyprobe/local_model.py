@@ -24,11 +24,15 @@ class LocalModel:
         self.calls = 0
         self.usage = []
 
+    def configuration(self):
+        return {"endpoint": self.endpoint, "model": self.model, "format": "json",
+                "options": {"temperature": 0, "num_predict": 512}, "timeout_seconds": 60}
+
     def complete(self, prompt):
         request = Request(self.endpoint + "/api/chat", data=json.dumps({
             "model": self.model, "stream": False, "format": "json",
             "messages": [{"role": "user", "content": prompt}],
-            "options": {"temperature": 0, "num_predict": 512},
+            "options": self.configuration()["options"],
         }).encode(), headers={"Content-Type": "application/json"})
         self.calls += 1
         opener = build_opener(ProxyHandler({}), NoRedirect())
