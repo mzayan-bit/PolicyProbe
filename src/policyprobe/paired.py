@@ -26,10 +26,13 @@ class PairedResult:
 
 def run_pair(customer: dict, before_policy: str, after_policy: str,
              execute: Callable[[dict, str], Outcome],
-             oracle: TransitionOracle) -> PairedResult:
+             oracle: TransitionOracle, *, after_first: bool = False) -> PairedResult:
     """execute must create a fresh environment each time; the oracle is never passed."""
-    executions = []
-    for policy in (before_policy, after_policy):
+    executions = {}
+    snapshots = [("before", before_policy), ("after", after_policy)]
+    if after_first:
+        snapshots.reverse()
+    for side, policy in snapshots:
         started = monotonic()
         outcome = None
         error = None
@@ -40,7 +43,7 @@ def run_pair(customer: dict, before_policy: str, after_policy: str,
         except (OSError, ValueError) as exc:
             outcome = None
             error = str(exc)
-        executions.append(Execution(sha256(policy.encode()).hexdigest(), outcome,
-                                    error, monotonic() - started))
-    old, new = executions
+        executions[side] = Execution(sha256(policy.encode()).hexdigest(), outcome,
+                                     error, monotonic() - started)
+    old, new = executions["before"], executions["after"]
     return PairedResult(old, new, score_transition(old.outcome, new.outcome, oracle))
