@@ -1,0 +1,8 @@
+{
+  "source_commit": "f8bbd6d",
+  "ollama_version": "0.40.19",
+  "memory_bytes": 17179869184,
+  "report_sha256": "a5237bc4ac8fc7cbf5e5f859b6ae72b9fe39ad39ae6764d5b427098ff5c2cb5d",
+  "setup": "Ollama installed with Homebrew; qwen2.5:1.5b downloaded locally. Setup time excluded from inference measurements.",
+  "paid_api_calls": 0
+}
