@@ -49,3 +49,28 @@ def test_local_configuration_records_inference_settings_without_calling_server()
     assert config["options"] == {"temperature": 0, "num_predict": 512}
     assert config["timeout_seconds"] == 60
     assert client.calls == 0
+
+
+def test_changed_model_identity_is_kept_with_completed_report():
+    class ChangingModel(UnavailableModel):
+        identities = 0
+        def identity(self):
+            self.identities += 1
+            return {"digest": str(self.identities)}
+    result = pilot(ChangingModel())
+    assert result["model_identity_stable"] is False
+    assert len(result["pairs"]) == 4
+
+
+def test_failed_final_identity_check_preserves_traces():
+    class LostServer(UnavailableModel):
+        identities = 0
+        def identity(self):
+            self.identities += 1
+            if self.identities > 1:
+                raise ConnectionError("server stopped")
+            return {"digest": "abc"}
+    result = pilot(LostServer())
+    assert result["model_identity_stable"] is None
+    assert result["model_identity_error"] == "server stopped"
+    assert len(result["traces"]) == 8
