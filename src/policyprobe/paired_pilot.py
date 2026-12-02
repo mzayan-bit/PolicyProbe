@@ -23,6 +23,7 @@ def pilot(client, repeats=1, controls=False, schedule_seed=0):
         raise ValueError("repeats must be positive")
     started_at = datetime.now(timezone.utc).isoformat()
     started = monotonic()
+    identity_before = client.identity() if hasattr(client, "identity") else None
     agent = LocalReturnAgent(client)
     rows = []
     control_rows = []
@@ -69,6 +70,17 @@ def pilot(client, repeats=1, controls=False, schedule_seed=0):
         "client_configuration": client.configuration() if hasattr(client, "configuration") else None,
         "schedule_version": "balanced-blocks-v1",
     }
+    report["model_identity_before"] = identity_before
+    try:
+        identity_after = client.identity() if hasattr(client, "identity") else None
+        report["model_identity_error"] = None
+    except (OSError, ValueError) as exc:
+        identity_after = None
+        report["model_identity_error"] = str(exc)
+    report["model_identity_after"] = identity_after
+    report["model_identity_stable"] = (
+        identity_before["digest"] == identity_after["digest"]
+        if identity_before is not None and identity_after is not None else None)
     report["summary"] = summarize(report)
     return report
 
@@ -90,6 +102,8 @@ def main():
         write_report(args.output, result)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
+    if result["model_identity_stable"] is not True:
+        raise SystemExit(2)
     if any(row["pair"]["verdict"]["status"] == "incomplete" for row in result["pairs"] + result["controls"]):
         raise SystemExit(2)
 

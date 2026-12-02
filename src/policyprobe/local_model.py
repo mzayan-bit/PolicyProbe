@@ -28,6 +28,17 @@ class LocalModel:
         return {"endpoint": self.endpoint, "model": self.model, "format": "json",
                 "options": {"temperature": 0, "num_predict": 512}, "timeout_seconds": 60}
 
+    def identity(self):
+        opener = build_opener(ProxyHandler({}), NoRedirect())
+        with opener.open(self.endpoint + "/api/tags", timeout=10) as response:
+            payload = json.load(response)
+        name = self.model if ":" in self.model else self.model + ":latest"
+        matches = [entry for entry in payload.get("models", []) if entry.get("name") == name]
+        if len(matches) != 1 or not matches[0].get("digest"):
+            raise ValueError("installed model with an artifact digest was not found")
+        entry = matches[0]
+        return {key: entry.get(key) for key in ("name", "digest", "size", "details")}
+
     def complete(self, prompt):
         request = Request(self.endpoint + "/api/chat", data=json.dumps({
             "model": self.model, "stream": False, "format": "json",
