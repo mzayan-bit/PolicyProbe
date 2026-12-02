@@ -171,3 +171,11 @@ Use `--schedule-seed 17` to choose and record the execution schedule. With four 
 For example, `--repeats 2 --controls --schedule-seed 17` makes 48 model calls. This is a reproducible integration schedule, not a final preregistered experiment. A schedule seed controls ordering only; it does not seed model generation or guarantee matching responses.
 
 Schema version 2 reports include the full schedule, block indices, transition execution order, and `trace_by_snapshot` mapping. Use that mapping when matching before/after results to traces; trace list order is chronological. Control trace indices retain first/second execution order for the same snapshot. Provenance includes UTC timestamps, wall time, Python/runtime platform, prompt and schedule versions, and local-client inference settings. The model name is recorded, but an immutable model artifact digest is still needed before final experiments. Wall time includes the pilot loop; it does not include model installation or future selector/history acquisition costs.
+
+### Local runtime setup
+
+On this project's Mac, Ollama was installed with `brew install ollama`. Run `ollama serve` in a terminal to start the local endpoint, then `ollama pull qwen2.5:1.5b` to download the small integration model. A default Ollama server listens on loopback; keep the pilot endpoint local. Stop the foreground server when finished. The downloaded model stays available for later experiments. No paid API credentials are needed.
+
+The paired CLI now checks `/api/tags` before and after inference and records the model digest. A missing model stops the run before inference; a failed final check or changed digest preserves the report and exits with status 2. Matching endpoint snapshots do not protect against a model being replaced and restored mid-run; keep the local server exclusive during an experiment. Runtime/model installation and downloads are setup costs and are outside the reported inference time.
+
+The first live integration protocol and evidence are under `results/local-pilot/`. A small model and four cases are an integration milestone, not an evaluation of PolicyProbe's proposed test-selection method.
