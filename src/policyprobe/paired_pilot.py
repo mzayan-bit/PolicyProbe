@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .controls import run_control
 from .local_model import LocalModel
-from .local_agent import LocalReturnAgent, PROMPT_VERSION
+from .local_agent import LocalReturnAgent, PROMPT_VERSION, PROMPTS
 from .output import write_report
 from .paired import run_pair
 from .pilot_summary import summarize
@@ -18,13 +18,15 @@ from .paired_demo import OLD, NEW, ACCEPT, DECLINE, CLARIFY
 from .transitions import TransitionOracle
 
 
-def pilot(client, repeats=1, controls=False, schedule_seed=0):
+def pilot(client, repeats=1, controls=False, schedule_seed=0, prompt_version=PROMPT_VERSION):
     if type(repeats) is not int or repeats < 1:
         raise ValueError("repeats must be positive")
+    if prompt_version not in PROMPTS:
+        raise ValueError("unknown prompt version")
     started_at = datetime.now(timezone.utc).isoformat()
     started = monotonic()
     identity_before = client.identity() if hasattr(client, "identity") else None
-    agent = LocalReturnAgent(client)
+    agent = LocalReturnAgent(client, prompt_version)
     rows = []
     control_rows = []
     starting_calls = client.calls
@@ -66,7 +68,7 @@ def pilot(client, repeats=1, controls=False, schedule_seed=0):
         "started_at": started_at, "finished_at": datetime.now(timezone.utc).isoformat(),
         "wall_seconds": monotonic() - started, "python_version": platform.python_version(),
         "system": platform.system(), "architecture": platform.machine(),
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": prompt_version,
         "client_configuration": client.configuration() if hasattr(client, "configuration") else None,
         "schedule_version": "balanced-blocks-v1",
     }
@@ -93,12 +95,13 @@ def main():
     parser.add_argument("--schedule-seed", type=int, default=0)
     parser.add_argument("--controls", action="store_true",
                         help="run old/old and new/new controls for each case")
+    parser.add_argument("--prompt-version", choices=sorted(PROMPTS), default=PROMPT_VERSION)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("output already exists")
     try:
-        result = pilot(LocalModel(args.model, args.endpoint), args.repeats, args.controls, args.schedule_seed)
+        result = pilot(LocalModel(args.model, args.endpoint), args.repeats, args.controls, args.schedule_seed, args.prompt_version)
         write_report(args.output, result)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
