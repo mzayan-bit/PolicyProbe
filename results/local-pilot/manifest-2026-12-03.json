@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03",
+  "inference_source_commit": "92b0d91",
+  "model": "qwen2.5:1.5b",
+  "ollama_version": "0.40.19",
+  "paid_api_calls": 0,
+  "inference_calls": 96,
+  "sha256": {
+    "qwen25-v1-2026-12-03.json": "3dc85e5df0ace68239a53ad6594465a4f64e945d4fc5bd4b361ab4463caf69b8",
+    "qwen25-v2-2026-12-03.json": "c015cd24b440a7e509a99140fac9969ee49b3533b55a9288bb8da69b3ab5c164",
+    "comparison-2026-12-03.json": "2cc5964b5925968a93bde06551cc1eb0de61dd6598b07371114141e7e212df6f"
+  }
+}

@@ -179,3 +179,7 @@ On this project's Mac, Ollama was installed with `brew install ollama`. Run `oll
 The paired CLI now checks `/api/tags` before and after inference and records the model digest. A missing model stops the run before inference; a failed final check or changed digest preserves the report and exits with status 2. Matching endpoint snapshots do not protect against a model being replaced and restored mid-run; keep the local server exclusive during an experiment. Runtime/model installation and downloads are setup costs and are outside the reported inference time.
 
 The first live integration protocol and evidence are under `results/local-pilot/`. A small model and four cases are an integration milestone, not an evaluation of PolicyProbe's proposed test-selection method.
+
+To choose the opt-in development prompt, add `--prompt-version premium-return-v2` to the paired pilot command. The default remains `premium-return-v1`. New traces store exact prompt text and its SHA-256 hash. Both December 3 development runs and their negative findings are saved in `results/local-pilot/`; the balanced prompt did not resolve excessive clarification.
+
+To summarize matched reports, run `python -m policyprobe.prompt_comparison BEFORE.json AFTER.json --output comparison.json`. The comparison requires matching policies, customers, schedule, model digest and inference settings. It recomputes summary counts from saved executions, retaining incomplete runs in the denominator. This is a development diagnostic, not a selector benchmark.

@@ -1,0 +1,98 @@
+{
+  "scope": "development prompt comparison; no selector efficacy claim",
+  "conditions": [
+    {
+      "prompt_version": "premium-return-v1",
+      "summary": {
+        "transition_status_counts": {
+          "persistent_failure": 6,
+          "recovered": 2
+        },
+        "transition_group_counts": {
+          "change": {
+            "persistent_failure": 2
+          },
+          "preserve": {
+            "persistent_failure": 4
+          },
+          "clarify": {
+            "recovered": 2
+          }
+        },
+        "control_status_counts": {
+          "persistent_failure": 14,
+          "correct_transition": 2
+        },
+        "complete_control_pairs": 16,
+        "control_disagreements": 0,
+        "control_disagreement_rate": 0.0,
+        "execution_attempts": 48,
+        "incomplete_executions": 0,
+        "execution_seconds": 12.640144083008636,
+        "model_calls": 48,
+        "token_usage": {
+          "prompt_eval_count": {
+            "known_total": 5424,
+            "recorded_calls": 48,
+            "missing_calls": 0
+          },
+          "eval_count": {
+            "known_total": 864,
+            "recorded_calls": 48,
+            "missing_calls": 0
+          }
+        }
+      },
+      "executed_actions": {
+        "clarify": 48
+      }
+    },
+    {
+      "prompt_version": "premium-return-v2",
+      "summary": {
+        "transition_status_counts": {
+          "incomplete": 8
+        },
+        "transition_group_counts": {
+          "change": {
+            "incomplete": 2
+          },
+          "preserve": {
+            "incomplete": 4
+          },
+          "clarify": {
+            "incomplete": 2
+          }
+        },
+        "control_status_counts": {
+          "incomplete": 10,
+          "persistent_failure": 4,
+          "correct_transition": 2
+        },
+        "complete_control_pairs": 6,
+        "control_disagreements": 0,
+        "control_disagreement_rate": 0.0,
+        "execution_attempts": 48,
+        "incomplete_executions": 30,
+        "execution_seconds": 7.609025626035873,
+        "model_calls": 48,
+        "token_usage": {
+          "prompt_eval_count": {
+            "known_total": 7872,
+            "recorded_calls": 48,
+            "missing_calls": 0
+          },
+          "eval_count": {
+            "known_total": 546,
+            "recorded_calls": 48,
+            "missing_calls": 0
+          }
+        }
+      },
+      "executed_actions": {
+        "clarify": 18
+      }
+    }
+  ],
+  "total_model_calls": 96
+}
