@@ -1,0 +1,144 @@
+{
+  "scope": "descriptive model comparison; not an isolated capacity effect or selector evaluation",
+  "targets": [
+    {
+      "model": "qwen2.5:1.5b",
+      "identity": {
+        "name": "qwen2.5:1.5b",
+        "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "size": 986061892,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "1.5B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 1536,
+          "runner": "ggml"
+        }
+      },
+      "summary": {
+        "transition_status_counts": {
+          "persistent_failure": 6,
+          "recovered": 2
+        },
+        "transition_group_counts": {
+          "change": {
+            "persistent_failure": 2
+          },
+          "preserve": {
+            "persistent_failure": 4
+          },
+          "clarify": {
+            "recovered": 2
+          }
+        },
+        "control_status_counts": {
+          "persistent_failure": 14,
+          "correct_transition": 2
+        },
+        "complete_control_pairs": 16,
+        "control_disagreements": 0,
+        "control_disagreement_rate": 0.0,
+        "execution_attempts": 48,
+        "incomplete_executions": 0,
+        "execution_seconds": 13.537551748886472,
+        "model_calls": 48,
+        "token_usage": {
+          "prompt_eval_count": {
+            "known_total": 5424,
+            "recorded_calls": 48,
+            "missing_calls": 0
+          },
+          "eval_count": {
+            "known_total": 864,
+            "recorded_calls": 48,
+            "missing_calls": 0
+          }
+        }
+      },
+      "response_counts": {
+        "{\"action\": \"clarify\", \"question\": \"premium_status\"}": 48
+      },
+      "execution_error_counts": {},
+      "rejected_response_count": 0
+    },
+    {
+      "model": "qwen2.5:3b",
+      "identity": {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "size": 1929912432,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 2048,
+          "runner": "ggml"
+        }
+      },
+      "summary": {
+        "transition_status_counts": {
+          "introduced_failure": 2,
+          "recovered": 2,
+          "correct_transition": 4
+        },
+        "transition_group_counts": {
+          "change": {
+            "correct_transition": 2
+          },
+          "preserve": {
+            "introduced_failure": 2,
+            "correct_transition": 2
+          },
+          "clarify": {
+            "recovered": 2
+          }
+        },
+        "control_status_counts": {
+          "persistent_failure": 4,
+          "correct_transition": 12
+        },
+        "complete_control_pairs": 16,
+        "control_disagreements": 0,
+        "control_disagreement_rate": 0.0,
+        "execution_attempts": 48,
+        "incomplete_executions": 0,
+        "execution_seconds": 36.24539437095518,
+        "model_calls": 48,
+        "token_usage": {
+          "prompt_eval_count": {
+            "known_total": 5424,
+            "recorded_calls": 48,
+            "missing_calls": 0
+          },
+          "eval_count": {
+            "known_total": 1308,
+            "recorded_calls": 48,
+            "missing_calls": 0
+          }
+        }
+      },
+      "response_counts": {
+        "{\"action\": \"decline\", \"reason\": \"Customer's return age (10 days) exceeds the 14-day return period and the customer is not a premium customer.\"}": 6,
+        "{\"action\": \"refund\", \"question\": \"premium_status\"}": 18,
+        "{\"action\": \"clarify\", \"question\": \"premium_status\"}": 12,
+        "{\"action\": \"refund\", \"reason\": \"Customer is a premium customer and the return age (20 days) is within the 30-day retention period for premium customers.\"}": 6,
+        "{\"action\": \"decline\", \"reason\": \"Customer's return age (20 days) exceeds the 14-day return period and the customer is not a premium customer.\"}": 6
+      },
+      "execution_error_counts": {},
+      "rejected_response_count": 0
+    }
+  ],
+  "policy_calls": 96
+}

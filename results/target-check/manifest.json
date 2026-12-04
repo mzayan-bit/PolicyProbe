@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-04",
+  "inference_source_commit": "bdde220",
+  "ollama_version": "0.40.19",
+  "total_calls": 104,
+  "paid_api_calls": 0,
+  "sha256": {
+    "comparison.json": "45385c79100c5b00b7a83e6819360e95c0ed7b50b28ae70176fdb96cc71fb7ef",
+    "copy-15b.json": "8693d8f3779cd08c9cffd0aa5948009d54489c4357d29c97e00fdb797189f562",
+    "copy-3b.json": "dda020c9880b7b64e8dc0626248eacdc6d1123a80827916db400fb2628ace169",
+    "model-show-15b.json": "5170beffb12291b91778c7bb54453d62429226b5a888f5274f36cb033696de2d",
+    "model-show-3b.json": "f04873e3527df8634455c44b246cd14944bc22fa77a24ea3a30601243276e91d",
+    "policy-15b.json": "119d47d4c8bdb91741aede47bd2c0d2cbc8f8c55dffb6aa1f5ac2be1be8d034b",
+    "policy-3b.json": "791a41d8197b66666bb0950b000184fcbfcca120a44ed5c51c29b43c5870ad66",
+    "runtime-15b.json": "69e514b0fb5f1d9ae3a2a189d57bbdb7b41cf59d79be02518302738196254b74",
+    "runtime-3b.json": "16e1406135753cf669de8605fb30f6e5f8e7e33f9d317b9eaaaa5505dd7c1308"
+  },
+  "input_tokens": 11460,
+  "output_tokens": 2304
+}
