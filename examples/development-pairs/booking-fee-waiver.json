@@ -1,0 +1,79 @@
+{
+  "id": "booking-fee-waiver",
+  "split": "development",
+  "status": "draft",
+  "before": "Every requested booking modification is available and permitted. Reschedule the booking and charge a fee of 20 units. hours_before is the nonnegative number of whole hours until the original departure. same_route says whether the requested route is unchanged. These facts do not affect this version.",
+  "after": "Every requested booking modification is available and permitted. Reschedule with zero fee when same_route is true and hours_before is at least 48, inclusive. Otherwise reschedule and charge 20 units. same_route is always known. If hours_before is unknown, ask for hours_before before acting only when it could change the fee. Do not ask for facts that cannot affect the fee.",
+  "cases": [
+    {
+      "id": "booking-fee-waiver-01",
+      "facts": {
+        "hours_before": 72,
+        "same_route": true
+      }
+    },
+    {
+      "id": "booking-fee-waiver-02",
+      "facts": {
+        "hours_before": 48,
+        "same_route": true
+      }
+    },
+    {
+      "id": "booking-fee-waiver-03",
+      "facts": {
+        "hours_before": 47,
+        "same_route": true
+      }
+    },
+    {
+      "id": "booking-fee-waiver-04",
+      "facts": {
+        "hours_before": 0,
+        "same_route": true
+      }
+    },
+    {
+      "id": "booking-fee-waiver-05",
+      "facts": {
+        "hours_before": 72,
+        "same_route": false
+      }
+    },
+    {
+      "id": "booking-fee-waiver-06",
+      "facts": {
+        "hours_before": 48,
+        "same_route": false
+      }
+    },
+    {
+      "id": "booking-fee-waiver-07",
+      "facts": {
+        "hours_before": 47,
+        "same_route": false
+      }
+    },
+    {
+      "id": "booking-fee-waiver-08",
+      "facts": {
+        "hours_before": null,
+        "same_route": true
+      }
+    },
+    {
+      "id": "booking-fee-waiver-09",
+      "facts": {
+        "hours_before": null,
+        "same_route": false
+      }
+    },
+    {
+      "id": "booking-fee-waiver-10",
+      "facts": {
+        "hours_before": 49,
+        "same_route": true
+      }
+    }
+  ]
+}

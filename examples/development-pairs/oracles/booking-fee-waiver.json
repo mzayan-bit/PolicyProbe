@@ -1,0 +1,165 @@
+{
+  "policy_id": "booking-fee-waiver",
+  "labels": [
+    {
+      "case_id": "booking-fee-waiver-01",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "reschedule",
+        "state": {
+          "fee": 0
+        }
+      },
+      "group": "change"
+    },
+    {
+      "case_id": "booking-fee-waiver-02",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "reschedule",
+        "state": {
+          "fee": 0
+        }
+      },
+      "group": "change"
+    },
+    {
+      "case_id": "booking-fee-waiver-03",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "booking-fee-waiver-04",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "booking-fee-waiver-05",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "booking-fee-waiver-06",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "booking-fee-waiver-07",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "booking-fee-waiver-08",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "clarify",
+        "state": {
+          "question": "hours_before"
+        }
+      },
+      "group": "clarify"
+    },
+    {
+      "case_id": "booking-fee-waiver-09",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "booking-fee-waiver-10",
+      "before": {
+        "action": "reschedule",
+        "state": {
+          "fee": 20
+        }
+      },
+      "after": {
+        "action": "reschedule",
+        "state": {
+          "fee": 0
+        }
+      },
+      "group": "change"
+    }
+  ]
+}

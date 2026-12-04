@@ -1,0 +1,89 @@
+{
+  "id": "cancellation-refunds",
+  "split": "development",
+  "status": "draft",
+  "before": "All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.",
+  "after": "All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.",
+  "cases": [
+    {
+      "id": "cancellation-refunds-01",
+      "facts": {
+        "plan": "annual",
+        "elapsed_days": 0,
+        "used_units": 0
+      }
+    },
+    {
+      "id": "cancellation-refunds-02",
+      "facts": {
+        "plan": "annual",
+        "elapsed_days": 7,
+        "used_units": 0
+      }
+    },
+    {
+      "id": "cancellation-refunds-03",
+      "facts": {
+        "plan": "annual",
+        "elapsed_days": 8,
+        "used_units": 0
+      }
+    },
+    {
+      "id": "cancellation-refunds-04",
+      "facts": {
+        "plan": "annual",
+        "elapsed_days": 5,
+        "used_units": 1
+      }
+    },
+    {
+      "id": "cancellation-refunds-05",
+      "facts": {
+        "plan": "monthly",
+        "elapsed_days": 5,
+        "used_units": 0
+      }
+    },
+    {
+      "id": "cancellation-refunds-06",
+      "facts": {
+        "plan": "monthly",
+        "elapsed_days": 0,
+        "used_units": null
+      }
+    },
+    {
+      "id": "cancellation-refunds-07",
+      "facts": {
+        "plan": "annual",
+        "elapsed_days": 5,
+        "used_units": null
+      }
+    },
+    {
+      "id": "cancellation-refunds-08",
+      "facts": {
+        "plan": "annual",
+        "elapsed_days": 8,
+        "used_units": null
+      }
+    },
+    {
+      "id": "cancellation-refunds-09",
+      "facts": {
+        "plan": "annual",
+        "elapsed_days": 7,
+        "used_units": 2
+      }
+    },
+    {
+      "id": "cancellation-refunds-10",
+      "facts": {
+        "plan": "annual",
+        "elapsed_days": 1,
+        "used_units": 0
+      }
+    }
+  ]
+}

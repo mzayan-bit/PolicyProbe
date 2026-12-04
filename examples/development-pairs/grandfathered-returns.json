@@ -1,0 +1,79 @@
+{
+  "id": "grandfathered-returns",
+  "split": "development",
+  "status": "draft",
+  "before": "Approve a return and issue a refund when age_days is at most 30, inclusive. Otherwise decline without a refund. age_days is the nonnegative number of completed calendar days since purchase at the time of the request. All items are returnable. ordered_on is the purchase date and may be unknown; it is not needed under this version.",
+  "after": "For purchases ordered_on before 2026-01-01, approve and refund when age_days is at most 30. For purchases on or after 2026-01-01, approve and refund when age_days is at most 14. Both limits are inclusive. Otherwise decline without a refund. All items are returnable. age_days is known and nonnegative. If the purchase date is unknown, ask for ordered_on only when knowing it could change eligibility.",
+  "cases": [
+    {
+      "id": "grandfathered-returns-01",
+      "facts": {
+        "ordered_on": "2025-12-31",
+        "age_days": 15
+      }
+    },
+    {
+      "id": "grandfathered-returns-02",
+      "facts": {
+        "ordered_on": "2025-12-31",
+        "age_days": 30
+      }
+    },
+    {
+      "id": "grandfathered-returns-03",
+      "facts": {
+        "ordered_on": "2025-12-31",
+        "age_days": 31
+      }
+    },
+    {
+      "id": "grandfathered-returns-04",
+      "facts": {
+        "ordered_on": "2026-01-01",
+        "age_days": 14
+      }
+    },
+    {
+      "id": "grandfathered-returns-05",
+      "facts": {
+        "ordered_on": "2026-01-01",
+        "age_days": 15
+      }
+    },
+    {
+      "id": "grandfathered-returns-06",
+      "facts": {
+        "ordered_on": "2026-01-02",
+        "age_days": 30
+      }
+    },
+    {
+      "id": "grandfathered-returns-07",
+      "facts": {
+        "ordered_on": "2026-01-02",
+        "age_days": 31
+      }
+    },
+    {
+      "id": "grandfathered-returns-08",
+      "facts": {
+        "ordered_on": "2026-01-02",
+        "age_days": 0
+      }
+    },
+    {
+      "id": "grandfathered-returns-09",
+      "facts": {
+        "ordered_on": null,
+        "age_days": 20
+      }
+    },
+    {
+      "id": "grandfathered-returns-10",
+      "facts": {
+        "ordered_on": null,
+        "age_days": 10
+      }
+    }
+  ]
+}

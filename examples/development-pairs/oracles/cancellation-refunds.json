@@ -1,0 +1,184 @@
+{
+  "policy_id": "cancellation-refunds",
+  "labels": [
+    {
+      "case_id": "cancellation-refunds-01",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "cancel_refund",
+        "state": {
+          "active": false,
+          "refunded": true
+        }
+      },
+      "group": "change"
+    },
+    {
+      "case_id": "cancellation-refunds-02",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "cancel_refund",
+        "state": {
+          "active": false,
+          "refunded": true
+        }
+      },
+      "group": "change"
+    },
+    {
+      "case_id": "cancellation-refunds-03",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "cancellation-refunds-04",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "cancellation-refunds-05",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "cancellation-refunds-06",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "cancellation-refunds-07",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "clarify",
+        "state": {
+          "question": "used_units"
+        }
+      },
+      "group": "clarify"
+    },
+    {
+      "case_id": "cancellation-refunds-08",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "cancellation-refunds-09",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "cancellation-refunds-10",
+      "before": {
+        "action": "cancel",
+        "state": {
+          "active": false,
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "cancel_refund",
+        "state": {
+          "active": false,
+          "refunded": true
+        }
+      },
+      "group": "change"
+    }
+  ]
+}

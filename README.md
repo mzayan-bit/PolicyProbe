@@ -183,3 +183,11 @@ The first live integration protocol and evidence are under `results/local-pilot/
 To choose the opt-in development prompt, add `--prompt-version premium-return-v2` to the paired pilot command. The default remains `premium-return-v1`. New traces store exact prompt text and its SHA-256 hash. Both December 3 development runs and their negative findings are saved in `results/local-pilot/`; the balanced prompt did not resolve excessive clarification.
 
 To summarize matched reports, run `python -m policyprobe.prompt_comparison BEFORE.json AFTER.json --output comparison.json`. The comparison requires matching policies, customers, schedule, model digest and inference settings. It recomputes summary counts from saved executions, retaining incomplete runs in the denominator. This is a development diagnostic, not a selector benchmark.
+
+### Inspect target suitability
+
+Run `python -m policyprobe.input_check --model MODEL --output copy-check.json` to check whether a target can copy four supplied inputs with exact JSON types. It exits with status 2 on any failed check or unverified model identity. This diagnostic does not measure policy reasoning.
+
+`python -m policyprobe.target_comparison REPORT_A.json REPORT_B.json --output comparison.json` compares different models while requiring the same prompt version, policies, customers, schedule and inference settings. It retains invalid response and execution-error counts. December 4 evidence in `results/target-check/` covers 104 actual local calls: both models copied the inputs, and the 3B target produced varied policy behavior with remaining errors.
+
+Three draft development pairs (30 cases) are under `examples/development-pairs/`, with labels stored separately. They are not yet integrated into the live pilot; their README describes review and execution gates.

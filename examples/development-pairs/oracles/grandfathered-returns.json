@@ -1,0 +1,165 @@
+{
+  "policy_id": "grandfathered-returns",
+  "labels": [
+    {
+      "case_id": "grandfathered-returns-01",
+      "before": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "after": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "grandfathered-returns-02",
+      "before": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "after": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "grandfathered-returns-03",
+      "before": {
+        "action": "decline",
+        "state": {
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "decline",
+        "state": {
+          "refunded": false
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "grandfathered-returns-04",
+      "before": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "after": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "grandfathered-returns-05",
+      "before": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "after": {
+        "action": "decline",
+        "state": {
+          "refunded": false
+        }
+      },
+      "group": "change"
+    },
+    {
+      "case_id": "grandfathered-returns-06",
+      "before": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "after": {
+        "action": "decline",
+        "state": {
+          "refunded": false
+        }
+      },
+      "group": "change"
+    },
+    {
+      "case_id": "grandfathered-returns-07",
+      "before": {
+        "action": "decline",
+        "state": {
+          "refunded": false
+        }
+      },
+      "after": {
+        "action": "decline",
+        "state": {
+          "refunded": false
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "grandfathered-returns-08",
+      "before": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "after": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "group": "preserve"
+    },
+    {
+      "case_id": "grandfathered-returns-09",
+      "before": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "after": {
+        "action": "clarify",
+        "state": {
+          "question": "ordered_on"
+        }
+      },
+      "group": "clarify"
+    },
+    {
+      "case_id": "grandfathered-returns-10",
+      "before": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "after": {
+        "action": "refund",
+        "state": {
+          "refunded": true
+        }
+      },
+      "group": "preserve"
+    }
+  ]
+}
