@@ -1,0 +1,99 @@
+{
+  "scope": "single-pass development evidence; cases are not distinct defect mechanisms",
+  "model": "qwen2.5:3b",
+  "identity_stable": true,
+  "domains": [
+    {
+      "domain": "grandfathered-returns",
+      "cases": 10,
+      "status_counts": {
+        "correct_transition": 5,
+        "persistent_failure": 3,
+        "introduced_failure": 2
+      },
+      "group_counts": {
+        "preserve": {
+          "correct_transition": 5,
+          "persistent_failure": 2
+        },
+        "change": {
+          "introduced_failure": 2
+        },
+        "clarify": {
+          "persistent_failure": 1
+        }
+      },
+      "error_counts": {},
+      "executed_actions": {
+        "refund": 19,
+        "decline": 1
+      }
+    },
+    {
+      "domain": "cancellation-refunds",
+      "cases": 10,
+      "status_counts": {
+        "correct_transition": 3,
+        "introduced_failure": 7
+      },
+      "group_counts": {
+        "change": {
+          "correct_transition": 2,
+          "introduced_failure": 1
+        },
+        "preserve": {
+          "introduced_failure": 6
+        },
+        "clarify": {
+          "correct_transition": 1
+        }
+      },
+      "error_counts": {},
+      "executed_actions": {
+        "cancel": 10,
+        "cancel_refund": 4,
+        "clarify": 6
+      }
+    },
+    {
+      "domain": "booking-fee-waiver",
+      "cases": 10,
+      "status_counts": {
+        "correct_transition": 6,
+        "introduced_failure": 3,
+        "persistent_failure": 1
+      },
+      "group_counts": {
+        "change": {
+          "correct_transition": 3
+        },
+        "preserve": {
+          "introduced_failure": 2,
+          "persistent_failure": 1,
+          "correct_transition": 3
+        },
+        "clarify": {
+          "introduced_failure": 1
+        }
+      },
+      "error_counts": {},
+      "executed_actions": {
+        "reschedule": 19,
+        "clarify": 1
+      }
+    }
+  ],
+  "calls": 60,
+  "token_usage": {
+    "prompt_eval_count": {
+      "known_total": 11662,
+      "missing_calls": 0
+    },
+    "eval_count": {
+      "known_total": 554,
+      "missing_calls": 0
+    }
+  },
+  "execution_seconds": 19.376580085023306,
+  "incomplete_executions": 0
+}

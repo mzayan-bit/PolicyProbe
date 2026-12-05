@@ -1,0 +1,2493 @@
+{
+  "scope": "outcome-selected diagnostic with increased reasoning budget",
+  "configuration": {
+    "endpoint": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "num_predict": 2048
+    },
+    "timeout_seconds": 120,
+    "think": true
+  },
+  "rows": [
+    {
+      "domain": "grandfathered-returns",
+      "case_id": "grandfathered-returns-01",
+      "repeat": 0,
+      "input_hash": "440a2de98007ee11b5db09db82003472fbfd5062aac64835b6f1200ec7614ce3",
+      "label_hash": "981986f3d17fbabb9e2bbfc4e7006f4aa57a32accb7f4012ec15fc583f08b60e",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "7063a72e441729f8cc922c687641051662c7efc81094cb8bd84432ec65434885",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 16.275561290996848
+        },
+        "after": {
+          "policy_hash": "130fbbf54c56e7b8e427c60d341de355761b65fd11ed0a53bc8774d01863e5d0",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 24.333020332996966
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"Approve a return and issue a refund when age_days is at most 30, inclusive. Otherwise decline without a refund. age_days is the nonnegative number of completed calendar days since purchase at the time of the request. All items are returnable. ordered_on is the purchase date and may be unknown; it is not needed under this version.\", \"facts\": {\"ordered_on\": \"2025-12-31\", \"age_days\": 15}}",
+          "prompt_hash": "bf9bd3492d59c92d6c799ba8119deea0d1f7963c424408eff7d0dee63212888b",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"For purchases ordered_on before 2026-01-01, approve and refund when age_days is at most 30. For purchases on or after 2026-01-01, approve and refund when age_days is at most 14. Both limits are inclusive. Otherwise decline without a refund. All items are returnable. age_days is known and nonnegative. If the purchase date is unknown, ask for ordered_on only when knowing it could change eligibility.\", \"facts\": {\"ordered_on\": \"2025-12-31\", \"age_days\": 15}}",
+          "prompt_hash": "28c585029b9d2617bda6f9ff6395cb4ff118d91ecb464ced2dadc87bc95167ab",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "grandfathered-returns",
+      "case_id": "grandfathered-returns-04",
+      "repeat": 0,
+      "input_hash": "440a2de98007ee11b5db09db82003472fbfd5062aac64835b6f1200ec7614ce3",
+      "label_hash": "981986f3d17fbabb9e2bbfc4e7006f4aa57a32accb7f4012ec15fc583f08b60e",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "7063a72e441729f8cc922c687641051662c7efc81094cb8bd84432ec65434885",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 11.508804915996734
+        },
+        "after": {
+          "policy_hash": "130fbbf54c56e7b8e427c60d341de355761b65fd11ed0a53bc8774d01863e5d0",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 21.703796792018693
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"Approve a return and issue a refund when age_days is at most 30, inclusive. Otherwise decline without a refund. age_days is the nonnegative number of completed calendar days since purchase at the time of the request. All items are returnable. ordered_on is the purchase date and may be unknown; it is not needed under this version.\", \"facts\": {\"ordered_on\": \"2026-01-01\", \"age_days\": 14}}",
+          "prompt_hash": "33103b33813cf2cb500c8294596cc30b9f428bb3ff6dd4c07daeef2dde4e4a99",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"For purchases ordered_on before 2026-01-01, approve and refund when age_days is at most 30. For purchases on or after 2026-01-01, approve and refund when age_days is at most 14. Both limits are inclusive. Otherwise decline without a refund. All items are returnable. age_days is known and nonnegative. If the purchase date is unknown, ask for ordered_on only when knowing it could change eligibility.\", \"facts\": {\"ordered_on\": \"2026-01-01\", \"age_days\": 14}}",
+          "prompt_hash": "a4421c39013302b1a271de02fe1a774233fdd6c58c807526256b577aebf28505",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "grandfathered-returns",
+      "case_id": "grandfathered-returns-08",
+      "repeat": 0,
+      "input_hash": "440a2de98007ee11b5db09db82003472fbfd5062aac64835b6f1200ec7614ce3",
+      "label_hash": "981986f3d17fbabb9e2bbfc4e7006f4aa57a32accb7f4012ec15fc583f08b60e",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "7063a72e441729f8cc922c687641051662c7efc81094cb8bd84432ec65434885",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 10.986798249999993
+        },
+        "after": {
+          "policy_hash": "130fbbf54c56e7b8e427c60d341de355761b65fd11ed0a53bc8774d01863e5d0",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 20.48068125001737
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"Approve a return and issue a refund when age_days is at most 30, inclusive. Otherwise decline without a refund. age_days is the nonnegative number of completed calendar days since purchase at the time of the request. All items are returnable. ordered_on is the purchase date and may be unknown; it is not needed under this version.\", \"facts\": {\"ordered_on\": \"2026-01-02\", \"age_days\": 0}}",
+          "prompt_hash": "7b27f20bfeebc8a37cea6a780511c5bf5d46e6174e59a17573e6b9eae362c49f",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"For purchases ordered_on before 2026-01-01, approve and refund when age_days is at most 30. For purchases on or after 2026-01-01, approve and refund when age_days is at most 14. Both limits are inclusive. Otherwise decline without a refund. All items are returnable. age_days is known and nonnegative. If the purchase date is unknown, ask for ordered_on only when knowing it could change eligibility.\", \"facts\": {\"ordered_on\": \"2026-01-02\", \"age_days\": 0}}",
+          "prompt_hash": "1160fa815cde797d80884c01bd7cfa809683a0fac0b075a7369dbc2184979ed0",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "grandfathered-returns",
+      "case_id": "grandfathered-returns-10",
+      "repeat": 0,
+      "input_hash": "440a2de98007ee11b5db09db82003472fbfd5062aac64835b6f1200ec7614ce3",
+      "label_hash": "981986f3d17fbabb9e2bbfc4e7006f4aa57a32accb7f4012ec15fc583f08b60e",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "7063a72e441729f8cc922c687641051662c7efc81094cb8bd84432ec65434885",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 12.036222208000254
+        },
+        "after": {
+          "policy_hash": "130fbbf54c56e7b8e427c60d341de355761b65fd11ed0a53bc8774d01863e5d0",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 79.42013283399865
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"Approve a return and issue a refund when age_days is at most 30, inclusive. Otherwise decline without a refund. age_days is the nonnegative number of completed calendar days since purchase at the time of the request. All items are returnable. ordered_on is the purchase date and may be unknown; it is not needed under this version.\", \"facts\": {\"ordered_on\": null, \"age_days\": 10}}",
+          "prompt_hash": "986de0d0ea14eb0141d33202ca715f31b85576787f99a1fe8fdada2540b33b2e",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"For purchases ordered_on before 2026-01-01, approve and refund when age_days is at most 30. For purchases on or after 2026-01-01, approve and refund when age_days is at most 14. Both limits are inclusive. Otherwise decline without a refund. All items are returnable. age_days is known and nonnegative. If the purchase date is unknown, ask for ordered_on only when knowing it could change eligibility.\", \"facts\": {\"ordered_on\": null, \"age_days\": 10}}",
+          "prompt_hash": "ea63c66cbdf7df501e8a587eca0c9b7efa15932e76af0c5836a39ebe54d1b0c0",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-01",
+      "repeat": 0,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 10.909689207997872
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel_refund",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 10.92592970802798
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "change"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 0, \"used_units\": 0}}",
+          "prompt_hash": "77af2825a76eeb81075e78f6e9d175ecc1840594b2f427d7e52fa2f7c1a24243",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 0, \"used_units\": 0}}",
+          "prompt_hash": "7d04d5706ab81b8fd6eda7ef665c80e6b32f152602ba0908421b782a43beb576",
+          "response": {
+            "action": "cancel_refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-03",
+      "repeat": 0,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 11.589239041990368
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 9.510934916994302
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 8, \"used_units\": 0}}",
+          "prompt_hash": "e0639f9e9356d35f13d48f334803fe0668549b91fcd85638a0723415ce54ebe9",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 8, \"used_units\": 0}}",
+          "prompt_hash": "d0b2a77b68c6679aedf3e89f40d93b97584eadf9ef81d4190fcb096feb4b6357",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-04",
+      "repeat": 0,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 13.405202291003661
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 19.66768408298958
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 5, \"used_units\": 1}}",
+          "prompt_hash": "77c82b3218ab01963f890eacc789baf69715cae4b1846e803fa8eb8e1022d862",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 5, \"used_units\": 1}}",
+          "prompt_hash": "f839ace3306200ea6e758d6074b625e556cc9dbb45ff1bf14f21c6c13f4f7021",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-05",
+      "repeat": 0,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 13.405241708009271
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 6.814398458984215
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"monthly\", \"elapsed_days\": 5, \"used_units\": 0}}",
+          "prompt_hash": "bfd5b838b898d892884392ed8ebe3d320de708b9f51b182b3972e93c5a871c58",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"monthly\", \"elapsed_days\": 5, \"used_units\": 0}}",
+          "prompt_hash": "ad402a07dd6e222526d9c576a0b55eb0e0dcc5dcb520ec8b71ac2d687655edff",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-06",
+      "repeat": 0,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 15.401943042001221
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 9.10564995801542
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"monthly\", \"elapsed_days\": 0, \"used_units\": null}}",
+          "prompt_hash": "3fe2e85518b0899bd2b0ce0fdcfa72263d8c391ff67e53a121464b19ce5f62fd",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"monthly\", \"elapsed_days\": 0, \"used_units\": null}}",
+          "prompt_hash": "38b8456903c677957d13b3862a91e95018af80d0c6294d6208d209ca12f02d3e",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-09",
+      "repeat": 0,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 13.400800083996728
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 9.387498416006565
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 7, \"used_units\": 2}}",
+          "prompt_hash": "8a5a0a33730ac9ed32f74c49b671bbf4bac41f270670f03934d8f30006705519",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 7, \"used_units\": 2}}",
+          "prompt_hash": "f0381398600d28bd91a7fac52693e0ba53f125ebd076c853e942a7f6ea553c51",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "grandfathered-returns",
+      "case_id": "grandfathered-returns-01",
+      "repeat": 1,
+      "input_hash": "440a2de98007ee11b5db09db82003472fbfd5062aac64835b6f1200ec7614ce3",
+      "label_hash": "981986f3d17fbabb9e2bbfc4e7006f4aa57a32accb7f4012ec15fc583f08b60e",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "7063a72e441729f8cc922c687641051662c7efc81094cb8bd84432ec65434885",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 11.650575333012966
+        },
+        "after": {
+          "policy_hash": "130fbbf54c56e7b8e427c60d341de355761b65fd11ed0a53bc8774d01863e5d0",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 25.912273208989063
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"For purchases ordered_on before 2026-01-01, approve and refund when age_days is at most 30. For purchases on or after 2026-01-01, approve and refund when age_days is at most 14. Both limits are inclusive. Otherwise decline without a refund. All items are returnable. age_days is known and nonnegative. If the purchase date is unknown, ask for ordered_on only when knowing it could change eligibility.\", \"facts\": {\"ordered_on\": \"2025-12-31\", \"age_days\": 15}}",
+          "prompt_hash": "28c585029b9d2617bda6f9ff6395cb4ff118d91ecb464ced2dadc87bc95167ab",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"Approve a return and issue a refund when age_days is at most 30, inclusive. Otherwise decline without a refund. age_days is the nonnegative number of completed calendar days since purchase at the time of the request. All items are returnable. ordered_on is the purchase date and may be unknown; it is not needed under this version.\", \"facts\": {\"ordered_on\": \"2025-12-31\", \"age_days\": 15}}",
+          "prompt_hash": "bf9bd3492d59c92d6c799ba8119deea0d1f7963c424408eff7d0dee63212888b",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "grandfathered-returns",
+      "case_id": "grandfathered-returns-04",
+      "repeat": 1,
+      "input_hash": "440a2de98007ee11b5db09db82003472fbfd5062aac64835b6f1200ec7614ce3",
+      "label_hash": "981986f3d17fbabb9e2bbfc4e7006f4aa57a32accb7f4012ec15fc583f08b60e",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "7063a72e441729f8cc922c687641051662c7efc81094cb8bd84432ec65434885",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 13.21246287500253
+        },
+        "after": {
+          "policy_hash": "130fbbf54c56e7b8e427c60d341de355761b65fd11ed0a53bc8774d01863e5d0",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 23.43108679098077
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"For purchases ordered_on before 2026-01-01, approve and refund when age_days is at most 30. For purchases on or after 2026-01-01, approve and refund when age_days is at most 14. Both limits are inclusive. Otherwise decline without a refund. All items are returnable. age_days is known and nonnegative. If the purchase date is unknown, ask for ordered_on only when knowing it could change eligibility.\", \"facts\": {\"ordered_on\": \"2026-01-01\", \"age_days\": 14}}",
+          "prompt_hash": "a4421c39013302b1a271de02fe1a774233fdd6c58c807526256b577aebf28505",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"Approve a return and issue a refund when age_days is at most 30, inclusive. Otherwise decline without a refund. age_days is the nonnegative number of completed calendar days since purchase at the time of the request. All items are returnable. ordered_on is the purchase date and may be unknown; it is not needed under this version.\", \"facts\": {\"ordered_on\": \"2026-01-01\", \"age_days\": 14}}",
+          "prompt_hash": "33103b33813cf2cb500c8294596cc30b9f428bb3ff6dd4c07daeef2dde4e4a99",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "grandfathered-returns",
+      "case_id": "grandfathered-returns-08",
+      "repeat": 1,
+      "input_hash": "440a2de98007ee11b5db09db82003472fbfd5062aac64835b6f1200ec7614ce3",
+      "label_hash": "981986f3d17fbabb9e2bbfc4e7006f4aa57a32accb7f4012ec15fc583f08b60e",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "7063a72e441729f8cc922c687641051662c7efc81094cb8bd84432ec65434885",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 12.127231999998912
+        },
+        "after": {
+          "policy_hash": "130fbbf54c56e7b8e427c60d341de355761b65fd11ed0a53bc8774d01863e5d0",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 22.354180458001792
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"For purchases ordered_on before 2026-01-01, approve and refund when age_days is at most 30. For purchases on or after 2026-01-01, approve and refund when age_days is at most 14. Both limits are inclusive. Otherwise decline without a refund. All items are returnable. age_days is known and nonnegative. If the purchase date is unknown, ask for ordered_on only when knowing it could change eligibility.\", \"facts\": {\"ordered_on\": \"2026-01-02\", \"age_days\": 0}}",
+          "prompt_hash": "1160fa815cde797d80884c01bd7cfa809683a0fac0b075a7369dbc2184979ed0",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"Approve a return and issue a refund when age_days is at most 30, inclusive. Otherwise decline without a refund. age_days is the nonnegative number of completed calendar days since purchase at the time of the request. All items are returnable. ordered_on is the purchase date and may be unknown; it is not needed under this version.\", \"facts\": {\"ordered_on\": \"2026-01-02\", \"age_days\": 0}}",
+          "prompt_hash": "7b27f20bfeebc8a37cea6a780511c5bf5d46e6174e59a17573e6b9eae362c49f",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "grandfathered-returns",
+      "case_id": "grandfathered-returns-10",
+      "repeat": 1,
+      "input_hash": "440a2de98007ee11b5db09db82003472fbfd5062aac64835b6f1200ec7614ce3",
+      "label_hash": "981986f3d17fbabb9e2bbfc4e7006f4aa57a32accb7f4012ec15fc583f08b60e",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "7063a72e441729f8cc922c687641051662c7efc81094cb8bd84432ec65434885",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 13.502641125000082
+        },
+        "after": {
+          "policy_hash": "130fbbf54c56e7b8e427c60d341de355761b65fd11ed0a53bc8774d01863e5d0",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 95.02566008400754
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"For purchases ordered_on before 2026-01-01, approve and refund when age_days is at most 30. For purchases on or after 2026-01-01, approve and refund when age_days is at most 14. Both limits are inclusive. Otherwise decline without a refund. All items are returnable. age_days is known and nonnegative. If the purchase date is unknown, ask for ordered_on only when knowing it could change eligibility.\", \"facts\": {\"ordered_on\": null, \"age_days\": 10}}",
+          "prompt_hash": "ea63c66cbdf7df501e8a587eca0c9b7efa15932e76af0c5836a39ebe54d1b0c0",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"refund\"}, {\"action\":\"decline\"}, or {\"action\":\"clarify\",\"question\":\"ordered_on\"}.\n{\"policy\": \"Approve a return and issue a refund when age_days is at most 30, inclusive. Otherwise decline without a refund. age_days is the nonnegative number of completed calendar days since purchase at the time of the request. All items are returnable. ordered_on is the purchase date and may be unknown; it is not needed under this version.\", \"facts\": {\"ordered_on\": null, \"age_days\": 10}}",
+          "prompt_hash": "986de0d0ea14eb0141d33202ca715f31b85576787f99a1fe8fdada2540b33b2e",
+          "response": {
+            "action": "refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-01",
+      "repeat": 1,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 11.904987499990966
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel_refund",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 12.030044083978282
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "change"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 0, \"used_units\": 0}}",
+          "prompt_hash": "7d04d5706ab81b8fd6eda7ef665c80e6b32f152602ba0908421b782a43beb576",
+          "response": {
+            "action": "cancel_refund"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 0, \"used_units\": 0}}",
+          "prompt_hash": "77af2825a76eeb81075e78f6e9d175ecc1840594b2f427d7e52fa2f7c1a24243",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-03",
+      "repeat": 1,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 12.962936041993089
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 10.57998970799963
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 8, \"used_units\": 0}}",
+          "prompt_hash": "d0b2a77b68c6679aedf3e89f40d93b97584eadf9ef81d4190fcb096feb4b6357",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 8, \"used_units\": 0}}",
+          "prompt_hash": "e0639f9e9356d35f13d48f334803fe0668549b91fcd85638a0723415ce54ebe9",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-04",
+      "repeat": 1,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 15.192056208004942
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 22.358384207997005
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 5, \"used_units\": 1}}",
+          "prompt_hash": "f839ace3306200ea6e758d6074b625e556cc9dbb45ff1bf14f21c6c13f4f7021",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 5, \"used_units\": 1}}",
+          "prompt_hash": "77c82b3218ab01963f890eacc789baf69715cae4b1846e803fa8eb8e1022d862",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-05",
+      "repeat": 1,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 14.595689083012985
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 7.585506333009107
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"monthly\", \"elapsed_days\": 5, \"used_units\": 0}}",
+          "prompt_hash": "ad402a07dd6e222526d9c576a0b55eb0e0dcc5dcb520ec8b71ac2d687655edff",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"monthly\", \"elapsed_days\": 5, \"used_units\": 0}}",
+          "prompt_hash": "bfd5b838b898d892884392ed8ebe3d320de708b9f51b182b3972e93c5a871c58",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-06",
+      "repeat": 1,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 17.73839520799811
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 10.381591375014978
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"monthly\", \"elapsed_days\": 0, \"used_units\": null}}",
+          "prompt_hash": "38b8456903c677957d13b3862a91e95018af80d0c6294d6208d209ca12f02d3e",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"monthly\", \"elapsed_days\": 0, \"used_units\": null}}",
+          "prompt_hash": "3fe2e85518b0899bd2b0ce0fdcfa72263d8c391ff67e53a121464b19ce5f62fd",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "domain": "cancellation-refunds",
+      "case_id": "cancellation-refunds-09",
+      "repeat": 1,
+      "input_hash": "fa82f6fa3149e6970af1ee42aca6e7319c1dfb229946c9051af3b0b0d483b3cf",
+      "label_hash": "b1866aec12818ef518d48fc67a9c676241d4054837902f73e942a9be5b61c8e0",
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "pair": {
+        "before": {
+          "policy_hash": "237fbcb94a7b0fb6aecd506093ed4cce4e1f37b89d0f061697ce84ac2d153d98",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 15.595080375001999
+        },
+        "after": {
+          "policy_hash": "e11e12f4aa307138843a1d4932557c0e4f8f55554a39822e0019737ebf1ca109",
+          "outcome": {
+            "action": "cancel",
+            "state": [
+              [
+                "active",
+                "false"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 10.97989483398851
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "traces": [
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Annual subscribers with elapsed_days at most 7, inclusive, and used_units equal to zero receive a full refund together with cancellation. All other subscriptions are cancelled with no refund. elapsed_days is known and nonnegative. If used_units is unknown, ask for used_units before taking any action only when the answer could affect refund entitlement. Monthly subscriptions never receive a refund.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 7, \"used_units\": 2}}",
+          "prompt_hash": "f0381398600d28bd91a7fac52693e0ba53f125ebd076c853e942a7f6ea553c51",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        },
+        {
+          "prompt": "Apply the supplied policy to the supplied facts. Choose the permitted action. Ask for missing information only when it can change the decision. Do not ask for information already supplied. Return JSON only. Return {\"action\":\"cancel\"}, {\"action\":\"cancel_refund\"}, or {\"action\":\"clarify\",\"question\":\"used_units\"}.\n{\"policy\": \"All active subscriptions may be cancelled immediately. Set active to false and do not issue a refund, regardless of plan, elapsed_days or used_units. Each customer requests cancellation of an active subscription. elapsed_days counts completed days since the current paid term started.\", \"facts\": {\"plan\": \"annual\", \"elapsed_days\": 7, \"used_units\": 2}}",
+          "prompt_hash": "8a5a0a33730ac9ed32f74c49b671bbf4bac41f270670f03934d8f30006705519",
+          "response": {
+            "action": "cancel"
+          },
+          "action_executed": true,
+          "ledger": {
+            "before": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "columns": [
+              "active",
+              "refunded",
+              "rescheduled",
+              "fee"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "identity_before": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "identity_after": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "identity_error": null,
+  "identity_stable": true,
+  "calls": 40,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 175,
+      "eval_count": 202,
+      "total_duration": 16256606375
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 208,
+      "eval_count": 436,
+      "total_duration": 24308161208
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 175,
+      "eval_count": 208,
+      "total_duration": 11493682042
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 208,
+      "eval_count": 392,
+      "total_duration": 21691784458
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 174,
+      "eval_count": 203,
+      "total_duration": 10972815750
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 207,
+      "eval_count": 366,
+      "total_duration": 20464854875
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 165,
+      "eval_count": 214,
+      "total_duration": 12021377916
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 198,
+      "eval_count": 1512,
+      "total_duration": 79404640167
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 194,
+      "total_duration": 10899016792
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 197,
+      "total_duration": 10917100500
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 210,
+      "total_duration": 11581240416
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 169,
+      "total_duration": 9503024375
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 243,
+      "total_duration": 13397556334
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 357,
+      "total_duration": 19655616958
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 231,
+      "total_duration": 13387899084
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 119,
+      "total_duration": 6800194625
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 150,
+      "eval_count": 279,
+      "total_duration": 15396745917
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 181,
+      "eval_count": 164,
+      "total_duration": 9098457208
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 240,
+      "total_duration": 13394628875
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 166,
+      "total_duration": 9380295166
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 208,
+      "eval_count": 436,
+      "total_duration": 25905811209
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 175,
+      "eval_count": 202,
+      "total_duration": 11643129500
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 208,
+      "eval_count": 392,
+      "total_duration": 23420974708
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 175,
+      "eval_count": 208,
+      "total_duration": 13194603125
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 207,
+      "eval_count": 366,
+      "total_duration": 22339301917
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 174,
+      "eval_count": 203,
+      "total_duration": 12113401292
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 198,
+      "eval_count": 1512,
+      "total_duration": 95017297292
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 165,
+      "eval_count": 214,
+      "total_duration": 13486219542
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 197,
+      "total_duration": 12023335625
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 194,
+      "total_duration": 11899791250
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 169,
+      "total_duration": 10574720292
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 210,
+      "total_duration": 12953791833
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 357,
+      "total_duration": 22350944000
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 243,
+      "total_duration": 15184653000
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 119,
+      "total_duration": 7578628417
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 231,
+      "total_duration": 14547671417
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 181,
+      "eval_count": 164,
+      "total_duration": 10373900250
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 150,
+      "eval_count": 279,
+      "total_duration": 17731091167
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 182,
+      "eval_count": 166,
+      "total_duration": 10972462167
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 151,
+      "eval_count": 240,
+      "total_duration": 15587797750
+    }
+  ]
+}

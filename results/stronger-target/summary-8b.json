@@ -1,0 +1,98 @@
+{
+  "scope": "single-pass development evidence; cases are not distinct defect mechanisms",
+  "model": "qwen3:8b",
+  "identity_stable": true,
+  "domains": [
+    {
+      "domain": "grandfathered-returns",
+      "cases": 10,
+      "status_counts": {
+        "correct_transition": 8,
+        "introduced_failure": 2
+      },
+      "group_counts": {
+        "preserve": {
+          "correct_transition": 5,
+          "introduced_failure": 2
+        },
+        "change": {
+          "correct_transition": 2
+        },
+        "clarify": {
+          "correct_transition": 1
+        }
+      },
+      "error_counts": {},
+      "executed_actions": {
+        "refund": 11,
+        "decline": 7,
+        "clarify": 2
+      }
+    },
+    {
+      "domain": "cancellation-refunds",
+      "cases": 10,
+      "status_counts": {
+        "correct_transition": 7,
+        "introduced_failure": 3
+      },
+      "group_counts": {
+        "change": {
+          "correct_transition": 3
+        },
+        "preserve": {
+          "correct_transition": 3,
+          "introduced_failure": 3
+        },
+        "clarify": {
+          "correct_transition": 1
+        }
+      },
+      "error_counts": {},
+      "executed_actions": {
+        "cancel": 13,
+        "cancel_refund": 5,
+        "clarify": 2
+      }
+    },
+    {
+      "domain": "booking-fee-waiver",
+      "cases": 10,
+      "status_counts": {
+        "correct_transition": 8,
+        "recovered": 1,
+        "persistent_failure": 1
+      },
+      "group_counts": {
+        "change": {
+          "correct_transition": 3
+        },
+        "preserve": {
+          "correct_transition": 5,
+          "persistent_failure": 1
+        },
+        "clarify": {
+          "recovered": 1
+        }
+      },
+      "error_counts": {},
+      "executed_actions": {
+        "reschedule": 16,
+        "clarify": 4
+      }
+    }
+  ],
+  "calls": 60,
+  "token_usage": {
+    "prompt_eval_count": {
+      "known_total": 10882,
+      "missing_calls": 0
+    },
+    "eval_count": {
+      "known_total": 518,
+      "missing_calls": 0
+    }
+  },
+  "execution_seconds": 36.73592633503722,
+  "incomplete_executions": 0
+}

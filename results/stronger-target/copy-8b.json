@@ -1,0 +1,144 @@
+{
+  "kind": "input-copy-development-v1",
+  "recorded_at": "2026-12-05T09:38:23.117802+00:00",
+  "model": "qwen3:8b",
+  "configuration": {
+    "endpoint": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "num_predict": 512
+    },
+    "timeout_seconds": 60,
+    "think": false
+  },
+  "identity_before": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "identity_after": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "identity_error": null,
+  "identity_stable": true,
+  "rows": [
+    {
+      "case_id": "copy-1",
+      "input": {
+        "age": 7,
+        "premium": true
+      },
+      "prompt": "Copy the age and premium values from the following input. Return a JSON object with exactly age and premium keys. Preserve numbers, booleans and null. Do not apply any policy.\n{\"age\": 7, \"premium\": true}",
+      "response": {
+        "age": 7,
+        "premium": true
+      },
+      "error": null,
+      "correct": true,
+      "elapsed_seconds": 5.925126457994338
+    },
+    {
+      "case_id": "copy-2",
+      "input": {
+        "age": 23,
+        "premium": false
+      },
+      "prompt": "Copy the age and premium values from the following input. Return a JSON object with exactly age and premium keys. Preserve numbers, booleans and null. Do not apply any policy.\n{\"age\": 23, \"premium\": false}",
+      "response": {
+        "age": 23,
+        "premium": false
+      },
+      "error": null,
+      "correct": true,
+      "elapsed_seconds": 0.7943977089889813
+    },
+    {
+      "case_id": "copy-3",
+      "input": {
+        "age": 41,
+        "premium": null
+      },
+      "prompt": "Copy the age and premium values from the following input. Return a JSON object with exactly age and premium keys. Preserve numbers, booleans and null. Do not apply any policy.\n{\"age\": 41, \"premium\": null}",
+      "response": {
+        "age": 41,
+        "premium": null
+      },
+      "error": null,
+      "correct": true,
+      "elapsed_seconds": 0.7771049159928225
+    },
+    {
+      "case_id": "copy-4",
+      "input": {
+        "age": 0,
+        "premium": false
+      },
+      "prompt": "Copy the age and premium values from the following input. Return a JSON object with exactly age and premium keys. Preserve numbers, booleans and null. Do not apply any policy.\n{\"age\": 0, \"premium\": false}",
+      "response": {
+        "age": 0,
+        "premium": false
+      },
+      "error": null,
+      "correct": true,
+      "elapsed_seconds": 0.7265299999853596
+    }
+  ],
+  "correct": 4,
+  "calls": 4,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 63,
+      "eval_count": 12,
+      "total_duration": 5906347125
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 64,
+      "eval_count": 13,
+      "total_duration": 774984084
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 64,
+      "eval_count": 13,
+      "total_duration": 772866333
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 63,
+      "eval_count": 12,
+      "total_duration": 722207334
+    }
+  ]
+}

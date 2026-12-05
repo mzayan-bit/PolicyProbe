@@ -1,0 +1,26 @@
+[
+  {
+    "output": "copy-8b.json",
+    "module": "policyprobe.input_check",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "wall_seconds": 8.325732124998467
+  },
+  {
+    "output": "premium-8b.json",
+    "module": "policyprobe.paired_pilot",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "wall_seconds": 35.65282570797717
+  },
+  {
+    "output": "domains-8b.json",
+    "module": "policyprobe.development_pilot",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "wall_seconds": 36.843455833004555
+  }
+]

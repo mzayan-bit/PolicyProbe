@@ -191,3 +191,15 @@ Run `python -m policyprobe.input_check --model MODEL --output copy-check.json` t
 `python -m policyprobe.target_comparison REPORT_A.json REPORT_B.json --output comparison.json` compares different models while requiring the same prompt version, policies, customers, schedule and inference settings. It retains invalid response and execution-error counts. December 4 evidence in `results/target-check/` covers 104 actual local calls: both models copied the inputs, and the 3B target produced varied policy behavior with remaining errors.
 
 Three draft development pairs (30 cases) are under `examples/development-pairs/`, with labels stored separately. They are not yet integrated into the live pilot; their README describes review and execution gates.
+
+### Run the three draft domains
+
+From the repository root, run `python -m policyprobe.development_pilot --model MODEL --thinking off --output domains.json`. This executes each of the 30 draft cases under both policy snapshots (60 model calls), alternating snapshot order. The target receives policy prose, facts and a domain action schema; labels stay in the scorer. Fresh SQLite ledgers record refunds, cancellations and booking fees. Clarification leaves the ledger unchanged. This single-pass development command has no confirmation repeats or identical-policy controls.
+
+Use `python -m policyprobe.development_summary domains.json --output summary.json` for counts, errors and usage. Use `python -m policyprobe.discovery_reference domains.json --output random.json` for an exact random-selection reference over the cached observed pool; it does not execute a selector or establish a research advantage. Existing destinations are preserved.
+
+The local client accepts explicit thinking controls through supported pilot commands (`--thinking default`, `on`, or `off`) and records the setting. Historical commands retain the server default. Results from different modes are different operating conditions, not a fair isolated model-capacity comparison.
+
+The December 5 reasoning-enabled follow-up corrected all five initially observed 8B regressions in both repetitions; five same-domain clean cases also remained correct. See `results/stronger-target/findings.md`. This weakens the motivation supplied by the simple examples. The research now requires a realistic workflow and persistent failures under capable configurations before scaling the benchmark or claiming a selector advantage.
+
+`python -m policyprobe.reasoning_followup --output reasoning.json` reproduces the fixed ten-case development diagnostic with `qwen3:8b`, thinking enabled, a 2,048-token cap and 120-second request timeout. This is an outcome-selected diagnostic with 40 calls, not an unbiased evaluation. The local client records explicit generation and timeout budgets; default behavior remains unchanged.

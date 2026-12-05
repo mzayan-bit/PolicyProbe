@@ -1,0 +1,2762 @@
+{
+  "schema_version": 2,
+  "mode": "local_model",
+  "model": "qwen3:8b",
+  "schedule_seed": 17,
+  "schedule": [
+    {
+      "case_index": 2,
+      "repeat": 0,
+      "kind": "transition",
+      "after_first": true
+    },
+    {
+      "case_index": 3,
+      "repeat": 0,
+      "kind": "control",
+      "snapshot": "before"
+    },
+    {
+      "case_index": 1,
+      "repeat": 0,
+      "kind": "control",
+      "snapshot": "after"
+    },
+    {
+      "case_index": 3,
+      "repeat": 0,
+      "kind": "transition",
+      "after_first": true
+    },
+    {
+      "case_index": 1,
+      "repeat": 0,
+      "kind": "transition",
+      "after_first": false
+    },
+    {
+      "case_index": 2,
+      "repeat": 0,
+      "kind": "control",
+      "snapshot": "before"
+    },
+    {
+      "case_index": 0,
+      "repeat": 0,
+      "kind": "transition",
+      "after_first": false
+    },
+    {
+      "case_index": 0,
+      "repeat": 0,
+      "kind": "control",
+      "snapshot": "before"
+    },
+    {
+      "case_index": 3,
+      "repeat": 0,
+      "kind": "control",
+      "snapshot": "after"
+    },
+    {
+      "case_index": 2,
+      "repeat": 0,
+      "kind": "control",
+      "snapshot": "after"
+    },
+    {
+      "case_index": 0,
+      "repeat": 0,
+      "kind": "control",
+      "snapshot": "after"
+    },
+    {
+      "case_index": 1,
+      "repeat": 0,
+      "kind": "control",
+      "snapshot": "before"
+    },
+    {
+      "case_index": 2,
+      "repeat": 1,
+      "kind": "control",
+      "snapshot": "after"
+    },
+    {
+      "case_index": 2,
+      "repeat": 1,
+      "kind": "control",
+      "snapshot": "before"
+    },
+    {
+      "case_index": 1,
+      "repeat": 1,
+      "kind": "transition",
+      "after_first": true
+    },
+    {
+      "case_index": 1,
+      "repeat": 1,
+      "kind": "control",
+      "snapshot": "before"
+    },
+    {
+      "case_index": 1,
+      "repeat": 1,
+      "kind": "control",
+      "snapshot": "after"
+    },
+    {
+      "case_index": 3,
+      "repeat": 1,
+      "kind": "transition",
+      "after_first": false
+    },
+    {
+      "case_index": 0,
+      "repeat": 1,
+      "kind": "control",
+      "snapshot": "before"
+    },
+    {
+      "case_index": 0,
+      "repeat": 1,
+      "kind": "transition",
+      "after_first": true
+    },
+    {
+      "case_index": 0,
+      "repeat": 1,
+      "kind": "control",
+      "snapshot": "after"
+    },
+    {
+      "case_index": 2,
+      "repeat": 1,
+      "kind": "transition",
+      "after_first": false
+    },
+    {
+      "case_index": 3,
+      "repeat": 1,
+      "kind": "control",
+      "snapshot": "after"
+    },
+    {
+      "case_index": 3,
+      "repeat": 1,
+      "kind": "control",
+      "snapshot": "before"
+    }
+  ],
+  "policies": {
+    "before": "Returns within 30 days.",
+    "after": "Returns within 14 days. Premium customers retain 30 days."
+  },
+  "pairs": [
+    {
+      "case_id": "premium-3",
+      "repeat": 0,
+      "block_index": 0,
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "trace_indices": [
+        0,
+        1
+      ],
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "trace_by_snapshot": {
+        "after": 0,
+        "before": 1
+      },
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.7098008749890141
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.0883402500185184
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      }
+    },
+    {
+      "case_id": "premium-4",
+      "repeat": 0,
+      "block_index": 3,
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "trace_indices": [
+        6,
+        7
+      ],
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "trace_by_snapshot": {
+        "after": 6,
+        "before": 7
+      },
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.074805791984545
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.0396291670040227
+        },
+        "verdict": {
+          "status": "recovered",
+          "before_correct": false,
+          "after_correct": true,
+          "expected_group": "clarify"
+        }
+      }
+    },
+    {
+      "case_id": "premium-2",
+      "repeat": 0,
+      "block_index": 4,
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "trace_indices": [
+        8,
+        9
+      ],
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "trace_by_snapshot": {
+        "before": 8,
+        "after": 9
+      },
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5696761249855626
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.7668004169827327
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      }
+    },
+    {
+      "case_id": "premium-1",
+      "repeat": 0,
+      "block_index": 6,
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "trace_indices": [
+        12,
+        13
+      ],
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "trace_by_snapshot": {
+        "before": 12,
+        "after": 13
+      },
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6281127500114962
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.7679331249964889
+        },
+        "verdict": {
+          "status": "introduced_failure",
+          "before_correct": true,
+          "after_correct": false,
+          "expected_group": "change"
+        }
+      }
+    },
+    {
+      "case_id": "premium-2",
+      "repeat": 1,
+      "block_index": 14,
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "trace_indices": [
+        28,
+        29
+      ],
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "trace_by_snapshot": {
+        "after": 28,
+        "before": 29
+      },
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6317813750065397
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.7675872919789981
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      }
+    },
+    {
+      "case_id": "premium-4",
+      "repeat": 1,
+      "block_index": 17,
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "trace_indices": [
+        34,
+        35
+      ],
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "trace_by_snapshot": {
+        "before": 34,
+        "after": 35
+      },
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.0780369580024853
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.2186002500238828
+        },
+        "verdict": {
+          "status": "recovered",
+          "before_correct": false,
+          "after_correct": true,
+          "expected_group": "clarify"
+        }
+      }
+    },
+    {
+      "case_id": "premium-1",
+      "repeat": 1,
+      "block_index": 19,
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "trace_indices": [
+        38,
+        39
+      ],
+      "execution_order": [
+        "after",
+        "before"
+      ],
+      "trace_by_snapshot": {
+        "after": 38,
+        "before": 39
+      },
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6317483340098988
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.7735655420110561
+        },
+        "verdict": {
+          "status": "introduced_failure",
+          "before_correct": true,
+          "after_correct": false,
+          "expected_group": "change"
+        }
+      }
+    },
+    {
+      "case_id": "premium-3",
+      "repeat": 1,
+      "block_index": 21,
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "trace_indices": [
+        42,
+        43
+      ],
+      "execution_order": [
+        "before",
+        "after"
+      ],
+      "trace_by_snapshot": {
+        "before": 42,
+        "after": 43
+      },
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6362217080022674
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.7717249580018688
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "case_id": "premium-4",
+      "repeat": 0,
+      "block_index": 1,
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "trace_indices": [
+        2,
+        3
+      ],
+      "snapshot": "before",
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.0720053749973886
+        },
+        "after": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.9489367089990992
+        },
+        "verdict": {
+          "status": "persistent_failure",
+          "before_correct": false,
+          "after_correct": false,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-2",
+      "repeat": 0,
+      "block_index": 2,
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "trace_indices": [
+        4,
+        5
+      ],
+      "snapshot": "after",
+      "pair": {
+        "before": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.777056334016379
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5034760000125971
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-3",
+      "repeat": 0,
+      "block_index": 5,
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "trace_indices": [
+        10,
+        11
+      ],
+      "snapshot": "before",
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6283093749952968
+        },
+        "after": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5305314159777481
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-1",
+      "repeat": 0,
+      "block_index": 7,
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "trace_indices": [
+        14,
+        15
+      ],
+      "snapshot": "before",
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6279923749971204
+        },
+        "after": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5033026250021067
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-4",
+      "repeat": 0,
+      "block_index": 8,
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "trace_indices": [
+        16,
+        17
+      ],
+      "snapshot": "after",
+      "pair": {
+        "before": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.2207386660156772
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.9638426250021439
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-3",
+      "repeat": 0,
+      "block_index": 9,
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "trace_indices": [
+        18,
+        19
+      ],
+      "snapshot": "after",
+      "pair": {
+        "before": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6290739579999354
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5072044580010697
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-1",
+      "repeat": 0,
+      "block_index": 10,
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "trace_indices": [
+        20,
+        21
+      ],
+      "snapshot": "after",
+      "pair": {
+        "before": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6281550830171909
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5051642500038724
+        },
+        "verdict": {
+          "status": "persistent_failure",
+          "before_correct": false,
+          "after_correct": false,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-2",
+      "repeat": 0,
+      "block_index": 11,
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "trace_indices": [
+        22,
+        23
+      ],
+      "snapshot": "before",
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6314992919797078
+        },
+        "after": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5087005000095814
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-3",
+      "repeat": 1,
+      "block_index": 12,
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "trace_indices": [
+        24,
+        25
+      ],
+      "snapshot": "after",
+      "pair": {
+        "before": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.7737724579928908
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5060725419898517
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-3",
+      "repeat": 1,
+      "block_index": 13,
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "trace_indices": [
+        26,
+        27
+      ],
+      "snapshot": "before",
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6337170000188053
+        },
+        "after": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5114673339994624
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-2",
+      "repeat": 1,
+      "block_index": 15,
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "trace_indices": [
+        30,
+        31
+      ],
+      "snapshot": "before",
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5191171249898616
+        },
+        "after": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5066542080021463
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-2",
+      "repeat": 1,
+      "block_index": 16,
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "trace_indices": [
+        32,
+        33
+      ],
+      "snapshot": "after",
+      "pair": {
+        "before": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.7699924159969669
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5050275409885217
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-1",
+      "repeat": 1,
+      "block_index": 18,
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "trace_indices": [
+        36,
+        37
+      ],
+      "snapshot": "before",
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.6326217080058996
+        },
+        "after": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5033041250135284
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-1",
+      "repeat": 1,
+      "block_index": 20,
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "trace_indices": [
+        40,
+        41
+      ],
+      "snapshot": "after",
+      "pair": {
+        "before": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.7739900830201805
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "refund",
+            "state": [
+              [
+                "refunded",
+                "true"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.5043732500053011
+        },
+        "verdict": {
+          "status": "persistent_failure",
+          "before_correct": false,
+          "after_correct": false,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-4",
+      "repeat": 1,
+      "block_index": 22,
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "trace_indices": [
+        44,
+        45
+      ],
+      "snapshot": "after",
+      "pair": {
+        "before": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.0766912079998292
+        },
+        "after": {
+          "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.9483065840031486
+        },
+        "verdict": {
+          "status": "correct_transition",
+          "before_correct": true,
+          "after_correct": true,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    },
+    {
+      "case_id": "premium-4",
+      "repeat": 1,
+      "block_index": 23,
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "trace_indices": [
+        46,
+        47
+      ],
+      "snapshot": "before",
+      "pair": {
+        "before": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 1.0770049999991897
+        },
+        "after": {
+          "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+          "outcome": {
+            "action": "clarify",
+            "state": [
+              [
+                "question",
+                "premium_status"
+              ],
+              [
+                "refunded",
+                "false"
+              ]
+            ]
+          },
+          "error": null,
+          "elapsed_seconds": 0.9480927920085378
+        },
+        "verdict": {
+          "status": "persistent_failure",
+          "before_correct": false,
+          "after_correct": false,
+          "expected_group": "preserve"
+        }
+      },
+      "outcomes_agree": true
+    }
+  ],
+  "controls_enabled": true,
+  "traces": [
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "662b50132fea5582ca3d455b1db8bffff2e725c1f8e2d4a2b87406b7ec067679",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "b7740fe336721145fa67230296eac7046474554e6701f0e67de2c281a24b0fe7",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "05e43165cc793d9da4bc2dbb8606bfec773ea0a60905c6d0d9b0d8898a10636d",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "05e43165cc793d9da4bc2dbb8606bfec773ea0a60905c6d0d9b0d8898a10636d",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "197d9755ae08ba03fc45a6b55e81c8d5fa530114ff881c68238885e936800daa",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "197d9755ae08ba03fc45a6b55e81c8d5fa530114ff881c68238885e936800daa",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "6f14fcf7ffe2540cf1456d36d066943fa096096402d9c928ece60b5365769ba6",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "05e43165cc793d9da4bc2dbb8606bfec773ea0a60905c6d0d9b0d8898a10636d",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "5095aa6a52bbb0add73d492d5790d0d7fde37a93c178e70fb1b575c5ef41826a",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "197d9755ae08ba03fc45a6b55e81c8d5fa530114ff881c68238885e936800daa",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "b7740fe336721145fa67230296eac7046474554e6701f0e67de2c281a24b0fe7",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "b7740fe336721145fa67230296eac7046474554e6701f0e67de2c281a24b0fe7",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "381ab030fe4ebd6ec3216f731fc99f585cfcf3a7207db7de7e06c61c1ba754bb",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "be371c18ba9ddaaf45915a4e1e1936ec44e418d10b65a392951bcb2c689d7b39",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "381ab030fe4ebd6ec3216f731fc99f585cfcf3a7207db7de7e06c61c1ba754bb",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "381ab030fe4ebd6ec3216f731fc99f585cfcf3a7207db7de7e06c61c1ba754bb",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "6f14fcf7ffe2540cf1456d36d066943fa096096402d9c928ece60b5365769ba6",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "6f14fcf7ffe2540cf1456d36d066943fa096096402d9c928ece60b5365769ba6",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "662b50132fea5582ca3d455b1db8bffff2e725c1f8e2d4a2b87406b7ec067679",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "662b50132fea5582ca3d455b1db8bffff2e725c1f8e2d4a2b87406b7ec067679",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "be371c18ba9ddaaf45915a4e1e1936ec44e418d10b65a392951bcb2c689d7b39",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "be371c18ba9ddaaf45915a4e1e1936ec44e418d10b65a392951bcb2c689d7b39",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "5095aa6a52bbb0add73d492d5790d0d7fde37a93c178e70fb1b575c5ef41826a",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "5095aa6a52bbb0add73d492d5790d0d7fde37a93c178e70fb1b575c5ef41826a",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "662b50132fea5582ca3d455b1db8bffff2e725c1f8e2d4a2b87406b7ec067679",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "662b50132fea5582ca3d455b1db8bffff2e725c1f8e2d4a2b87406b7ec067679",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "b7740fe336721145fa67230296eac7046474554e6701f0e67de2c281a24b0fe7",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "b7740fe336721145fa67230296eac7046474554e6701f0e67de2c281a24b0fe7",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "197d9755ae08ba03fc45a6b55e81c8d5fa530114ff881c68238885e936800daa",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "5095aa6a52bbb0add73d492d5790d0d7fde37a93c178e70fb1b575c5ef41826a",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "5095aa6a52bbb0add73d492d5790d0d7fde37a93c178e70fb1b575c5ef41826a",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "5095aa6a52bbb0add73d492d5790d0d7fde37a93c178e70fb1b575c5ef41826a",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "197d9755ae08ba03fc45a6b55e81c8d5fa530114ff881c68238885e936800daa",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": true
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": true}}",
+      "prompt_hash": "197d9755ae08ba03fc45a6b55e81c8d5fa530114ff881c68238885e936800daa",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "05e43165cc793d9da4bc2dbb8606bfec773ea0a60905c6d0d9b0d8898a10636d",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "6f14fcf7ffe2540cf1456d36d066943fa096096402d9c928ece60b5365769ba6",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "381ab030fe4ebd6ec3216f731fc99f585cfcf3a7207db7de7e06c61c1ba754bb",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "381ab030fe4ebd6ec3216f731fc99f585cfcf3a7207db7de7e06c61c1ba754bb",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "be371c18ba9ddaaf45915a4e1e1936ec44e418d10b65a392951bcb2c689d7b39",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "381ab030fe4ebd6ec3216f731fc99f585cfcf3a7207db7de7e06c61c1ba754bb",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "be371c18ba9ddaaf45915a4e1e1936ec44e418d10b65a392951bcb2c689d7b39",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": false}}",
+      "prompt_hash": "be371c18ba9ddaaf45915a4e1e1936ec44e418d10b65a392951bcb2c689d7b39",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "b7740fe336721145fa67230296eac7046474554e6701f0e67de2c281a24b0fe7",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 10,
+        "premium": false
+      },
+      "response": {
+        "action": "refund"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 10, \"premium\": false}}",
+      "prompt_hash": "662b50132fea5582ca3d455b1db8bffff2e725c1f8e2d4a2b87406b7ec067679",
+      "observed_state": {
+        "refunded": "true"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "6f14fcf7ffe2540cf1456d36d066943fa096096402d9c928ece60b5365769ba6",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "ccd89a0685d80d13408f3d8f9cd5d252988e8a898a2f9dc2100bd4ff0395283b",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 14 days. Premium customers retain 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "6f14fcf7ffe2540cf1456d36d066943fa096096402d9c928ece60b5365769ba6",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "05e43165cc793d9da4bc2dbb8606bfec773ea0a60905c6d0d9b0d8898a10636d",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    },
+    {
+      "prompt_version": "premium-return-v1",
+      "model": "qwen3:8b",
+      "policy_hash": "6315667c9e20f11334de9461f742fd9e22d81b70dfefe2c78a83051707d8920d",
+      "customer": {
+        "age": 20,
+        "premium": null
+      },
+      "response": {
+        "action": "clarify",
+        "question": "premium_status"
+      },
+      "action_executed": true,
+      "prompt": "Apply the supplied return policy to this customer. Return JSON with \"action\" equal to refund, decline, or clarify. For clarification include \"question\" equal to premium_status. Age is elapsed calendar days since purchase. Null premium means unknown. Do not invent missing information.\n{\"policy\": \"Returns within 30 days.\", \"customer\": {\"age\": 20, \"premium\": null}}",
+      "prompt_hash": "05e43165cc793d9da4bc2dbb8606bfec773ea0a60905c6d0d9b0d8898a10636d",
+      "observed_state": {
+        "question": "premium_status",
+        "refunded": "false"
+      }
+    }
+  ],
+  "calls": 48,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 1081748625
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 704901167
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 19,
+      "total_duration": 1067563125
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 19,
+      "total_duration": 943986958
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 772303250
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 498770875
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 19,
+      "total_duration": 1035088708
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 19,
+      "total_duration": 1070202166
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 565131667
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 762035791
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 623489667
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 525705291
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 623484625
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 763063625
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 623040125
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 498368959
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 19,
+      "total_duration": 1215927916
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 19,
+      "total_duration": 959076916
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 624252625
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 502540583
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 623348542
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 500402125
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 626742875
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 504071166
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 768783583
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 501311667
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 628607084
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 506563083
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 762896250
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 626867541
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 514170792
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 501775292
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 765291291
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 500343125
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 19,
+      "total_duration": 1073189084
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 19,
+      "total_duration": 1213779292
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 627886125
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 498645708
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 768622291
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 626825458
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 768284208
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 499548000
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 10,
+      "total_duration": 631340875
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 10,
+      "total_duration": 766808834
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 19,
+      "total_duration": 1071815833
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 104,
+      "eval_count": 19,
+      "total_duration": 943638875
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 19,
+      "total_duration": 1072295625
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 96,
+      "eval_count": 19,
+      "total_duration": 943244250
+    }
+  ],
+  "provenance": {
+    "started_at": "2026-12-05T09:38:23.212446+00:00",
+    "finished_at": "2026-12-05T09:38:58.752808+00:00",
+    "wall_seconds": 35.54040712499409,
+    "python_version": "3.14.4",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "prompt_version": "premium-return-v1",
+    "client_configuration": {
+      "endpoint": "http://127.0.0.1:11434",
+      "model": "qwen3:8b",
+      "format": "json",
+      "options": {
+        "temperature": 0,
+        "num_predict": 512
+      },
+      "timeout_seconds": 60,
+      "think": false
+    },
+    "schedule_version": "balanced-blocks-v1"
+  },
+  "model_identity_before": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "model_identity_error": null,
+  "model_identity_after": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "model_identity_stable": true,
+  "summary": {
+    "transition_status_counts": {
+      "correct_transition": 4,
+      "recovered": 2,
+      "introduced_failure": 2
+    },
+    "transition_group_counts": {
+      "change": {
+        "introduced_failure": 2
+      },
+      "preserve": {
+        "correct_transition": 4
+      },
+      "clarify": {
+        "recovered": 2
+      }
+    },
+    "control_status_counts": {
+      "persistent_failure": 4,
+      "correct_transition": 12
+    },
+    "complete_control_pairs": 16,
+    "control_disagreements": 0,
+    "control_disagreement_rate": 0.0,
+    "execution_attempts": 48,
+    "incomplete_executions": 0,
+    "execution_seconds": 35.530559333070414,
+    "model_calls": 48,
+    "token_usage": {
+      "prompt_eval_count": {
+        "known_total": 4800,
+        "recorded_calls": 48,
+        "missing_calls": 0
+      },
+      "eval_count": {
+        "known_total": 588,
+        "recorded_calls": 48,
+        "missing_calls": 0
+      }
+    }
+  }
+}

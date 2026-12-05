@@ -66,3 +66,22 @@ def test_thinking_control_is_explicit_and_preserves_default(thinking):
     else:
         assert sent['think'] is thinking
         assert client.configuration()['think'] is thinking
+
+
+def test_reasoning_budget_is_sent_and_recorded():
+    opener = Mock()
+    opener.open.return_value = io.BytesIO(json.dumps({
+        'done':True,'message':{'content':'{"action":"refund"}'}}).encode())
+    with patch('policyprobe.local_model.build_opener',return_value=opener):
+        client = LocalModel('local',think=True,max_tokens=2048,timeout=120)
+        client.complete('policy')
+    sent = json.loads(opener.open.call_args.args[0].data)
+    assert sent['options']['num_predict'] == 2048
+    assert opener.open.call_args.kwargs['timeout'] == 120
+    assert client.configuration()['options']['num_predict'] == 2048
+
+
+@pytest.mark.parametrize('options',[{'max_tokens':0},{'max_tokens':True},{'timeout':float('inf')}])
+def test_invalid_budgets_rejected(options):
+    with pytest.raises(ValueError):
+        LocalModel('local',**options)

@@ -1,0 +1,53 @@
+{
+  "scope": "outcome-selected diagnostic with increased reasoning budget",
+  "case_statuses": {
+    "grandfathered-returns-01": [
+      "correct_transition",
+      "correct_transition"
+    ],
+    "grandfathered-returns-04": [
+      "correct_transition",
+      "correct_transition"
+    ],
+    "grandfathered-returns-08": [
+      "correct_transition",
+      "correct_transition"
+    ],
+    "grandfathered-returns-10": [
+      "correct_transition",
+      "correct_transition"
+    ],
+    "cancellation-refunds-01": [
+      "correct_transition",
+      "correct_transition"
+    ],
+    "cancellation-refunds-03": [
+      "correct_transition",
+      "correct_transition"
+    ],
+    "cancellation-refunds-04": [
+      "correct_transition",
+      "correct_transition"
+    ],
+    "cancellation-refunds-05": [
+      "correct_transition",
+      "correct_transition"
+    ],
+    "cancellation-refunds-06": [
+      "correct_transition",
+      "correct_transition"
+    ],
+    "cancellation-refunds-09": [
+      "correct_transition",
+      "correct_transition"
+    ]
+  },
+  "status_counts": {
+    "correct_transition": 20
+  },
+  "calls": 40,
+  "identity_stable": true,
+  "input_tokens": 7012,
+  "output_tokens": 12204,
+  "execution_seconds": 719.389895623026
+}
