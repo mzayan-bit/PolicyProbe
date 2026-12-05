@@ -97,11 +97,12 @@ def main():
                         help="run old/old and new/new controls for each case")
     parser.add_argument("--prompt-version", choices=sorted(PROMPTS), default=PROMPT_VERSION)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--thinking", choices=["default", "on", "off"], default="default")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("output already exists")
     try:
-        result = pilot(LocalModel(args.model, args.endpoint), args.repeats, args.controls, args.schedule_seed, args.prompt_version)
+        result = pilot(LocalModel(args.model, args.endpoint, think={"default": None, "on": True, "off": False}[args.thinking]), args.repeats, args.controls, args.schedule_seed, args.prompt_version)
         write_report(args.output, result)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

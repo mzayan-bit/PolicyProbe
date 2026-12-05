@@ -11,7 +11,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class LocalModel:
-    def __init__(self, model, endpoint="http://127.0.0.1:11434"):
+    def __init__(self, model, endpoint="http://127.0.0.1:11434", *, think=None):
         parsed = urlsplit(endpoint)
         if parsed.scheme != "http" or parsed.hostname not in ("127.0.0.1", "::1"):
             raise ValueError("use an HTTP endpoint on a literal loopback address")
@@ -19,14 +19,20 @@ class LocalModel:
             raise ValueError("endpoint must contain only host and port")
         if not model.strip():
             raise ValueError("model name is required")
+        if think is not None and type(think) is not bool:
+            raise ValueError("think must be a boolean or None")
+        self.think = think
         self.model = model
         self.endpoint = endpoint.rstrip("/")
         self.calls = 0
         self.usage = []
 
     def configuration(self):
-        return {"endpoint": self.endpoint, "model": self.model, "format": "json",
-                "options": {"temperature": 0, "num_predict": 512}, "timeout_seconds": 60}
+        config = {"endpoint": self.endpoint, "model": self.model, "format": "json",
+                  "options": {"temperature": 0, "num_predict": 512}, "timeout_seconds": 60}
+        if self.think is not None:
+            config["think"] = self.think
+        return config
 
     def identity(self):
         opener = build_opener(ProxyHandler({}), NoRedirect())
@@ -40,15 +46,21 @@ class LocalModel:
         return {key: entry.get(key) for key in ("name", "digest", "size", "details")}
 
     def complete(self, prompt):
-        request = Request(self.endpoint + "/api/chat", data=json.dumps({
+        body = {
             "model": self.model, "stream": False, "format": "json",
             "messages": [{"role": "user", "content": prompt}],
             "options": self.configuration()["options"],
-        }).encode(), headers={"Content-Type": "application/json"})
+        }
+        if self.think is not None:
+            body["think"] = self.think
+        request = Request(self.endpoint + "/api/chat", data=json.dumps(body).encode(),
+                          headers={"Content-Type": "application/json"})
         self.calls += 1
         opener = build_opener(ProxyHandler({}), NoRedirect())
         with opener.open(request, timeout=60) as response:
             payload = json.load(response)
+        if not isinstance(payload, dict):
+            raise ValueError("server response must be a JSON object")
         self.usage.append({key: payload.get(key) for key in
                            ("model", "prompt_eval_count", "eval_count", "total_duration")})
         if payload.get("done") is not True:

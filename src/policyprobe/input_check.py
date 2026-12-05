@@ -54,11 +54,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument("--thinking", choices=["default", "on", "off"], default="default")
     args = parser.parse_args()
     if args.output.exists():
         parser.error('output already exists')
     try:
-        result = check(LocalModel(args.model))
+        result = check(LocalModel(args.model, think={"default": None, "on": True, "off": False}[args.thinking]))
         write_report(args.output, result)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

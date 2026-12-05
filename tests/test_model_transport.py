@@ -50,3 +50,19 @@ def test_identity_rejects_missing_artifact(models):
     with patch("policyprobe.local_model.build_opener", return_value=opener):
         with pytest.raises(ValueError, match="digest"):
             LocalModel("local").identity()
+
+
+@pytest.mark.parametrize('thinking', [None, False, True])
+def test_thinking_control_is_explicit_and_preserves_default(thinking):
+    opener = Mock()
+    opener.open.return_value = io.BytesIO(json.dumps({
+        'done': True, 'message': {'content': '{"action":"refund"}'}}).encode())
+    with patch('policyprobe.local_model.build_opener', return_value=opener):
+        client = LocalModel('local', think=thinking)
+        client.complete('policy')
+    sent = json.loads(opener.open.call_args.args[0].data)
+    if thinking is None:
+        assert 'think' not in sent and 'think' not in client.configuration()
+    else:
+        assert sent['think'] is thinking
+        assert client.configuration()['think'] is thinking
