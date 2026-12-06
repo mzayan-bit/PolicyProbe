@@ -4,7 +4,9 @@ PolicyProbe tests whether customer-support agents apply a changed store policy t
 
 ## Research question
 
-With a fixed conversation budget, does choosing the next shopper in response to earlier outcomes uncover more distinct policy failures than generating every shopper up front? The planned comparison includes handwritten boundary tests, full-policy generation, fixed retrieval, and adaptive retrieval. The scorer will check order records independently from the shopper.
+Can the meaning of a policy change help choose tests that find incorrect action transitions more cheaply than strong simple selectors? The scorer checks actual actions and order state under both policy versions. Adaptive selection is conditional on simpler methods showing a useful signal.
+
+**Research status, December 6:** the harness and local-model pilots work, but a research advantage is unproven. Reasoning-enabled follow-up resolved all five simple 8B regressions. Existing commercial regression tools also overlap with the original product idea. We are now checking whether a realistic multi-step workflow supplies a defensible problem before expanding the benchmark. See the [evidence review](docs/workflow-evidence.md), [next experiment](docs/workflow-validity-protocol.md) and [research plan](docs/research-plan.md). The next experiment is specified but not yet implemented or run.
 
 ## First checkpoint
 
@@ -17,7 +19,7 @@ python -m pip install '.[test]'
 python -m pytest -q
 ```
 
-The initial test exercises a handwritten retail reference rule and an isolated SQLite store. It requires no model credentials. The interactive shopper, replay CLI, and research results are later milestones.
+The initial test exercises a handwritten retail reference rule and an isolated SQLite store. It requires no model credentials. Implemented demos, replay and local-model diagnostics are described below; these are separate from a demonstrated research contribution.
 
 ## Run the offline demo
 
@@ -190,7 +192,7 @@ Run `python -m policyprobe.input_check --model MODEL --output copy-check.json` t
 
 `python -m policyprobe.target_comparison REPORT_A.json REPORT_B.json --output comparison.json` compares different models while requiring the same prompt version, policies, customers, schedule and inference settings. It retains invalid response and execution-error counts. December 4 evidence in `results/target-check/` covers 104 actual local calls: both models copied the inputs, and the 3B target produced varied policy behavior with remaining errors.
 
-Three draft development pairs (30 cases) are under `examples/development-pairs/`, with labels stored separately. They are not yet integrated into the live pilot; their README describes review and execution gates.
+Three draft development pairs (30 cases) are under `examples/development-pairs/`, with labels stored separately. They are integrated into the domain pilot below; the December 5 evidence records actual executions. They remain development fixtures, not a held-out benchmark.
 
 ### Run the three draft domains
 

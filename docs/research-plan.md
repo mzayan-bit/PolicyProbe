@@ -2,7 +2,7 @@
 
 Working title: Change-Conditioned Regression Testing for Policy-Grounded Agents.
 
-Revised November 27, 2026. This research plan supersedes release-driven priorities. Existing experiments establish scripted harness behavior. Publication claims require actual target-agent executions and independent labels.
+Revised December 6, 2026. This research plan supersedes release-driven priorities. Later dated decision gates supersede the original expansion sequence. Actual local-model development runs are recorded below; publication claims still require stronger evidence and label validation.
 
 ## Question and experimental unit
 
@@ -14,7 +14,7 @@ Store permitted outcome sets for each snapshot, with action arguments and state 
 
 ## Dataset
 
-Keep v1 as a smoke-test artifact. Create v2 with 30 independently authored policy-version pairs across returns, cancellation, and booking modification, initially ten per domain. Target 20 customer cases per pair, including changed and unchanged outcomes, boundaries, exceptions, clause interactions, and selected clarification cases. Verify realistic constraints and document exact temporal semantics.
+Keep v1 as a smoke-test artifact. Expansion to 30 independently authored policy-version pairs is conditional on the December 5–6 validity gates. If justified, initially allocate ten pairs per domain across returns, cancellation and booking modification, targeting 20 cases per pair. Include changed and unchanged outcomes, boundaries, exceptions, clause interactions and selected clarification cases. Verify realistic constraints and document exact temporal semantics.
 
 Use structured rules to create expected state predicates, then independently review the prose and labels. The selector receives the policies and customer inputs, never the ground-truth transition group or expected actions. When using a policy parser, its inferred groups remain predictions. Include an oracle-information ablation separately.
 
@@ -106,3 +106,11 @@ Completed 212 local inference calls: the 3B 30-case domain reference, 8B copying
 The user's concern is supported for these examples. These resolved development errors do not justify an industry-need or selector-novelty claim. Do not expand this simple benchmark or start a sophisticated adaptive method as the next step. Prioritize an independently motivated realistic workflow, verify the oracle and target configuration, and establish reproducible regressions before selection research. Drop or narrow the method claim if capable configurations are reliable or simple baselines suffice. The local target is not a frontier-agent proxy, and outcome-selected diagnostics are not held-out evaluation.
 
 See results/stronger-target/findings.md, reasoning-summary.json and manifest.json for evidence and costs; docs/related-work-gate.md reviews concrete overlap with existing work. Existing infrastructure remains useful engineering work. Publication readiness, production relevance, independent label review, realistic multi-step/retrieval cases, and a demonstrated cost-adjusted selection advantage remain unresolved.
+
+## December 6 workflow evidence checkpoint
+
+The primary-source review in [workflow-evidence.md](workflow-evidence.md) establishes product overlap and a documented answer-versus-action failure mechanism, not measured policy-change regressions. The broad missing-market claim is unsupported. No new model inference was performed for this checkpoint.
+
+The [workflow validity protocol](workflow-validity-protocol.md) fixes a local study before implementation: one coherent policy pair, 12 cases, two context conditions, repeated transitions and identical-policy controls. It caps execution at 192 isolated episodes and 1,536 model decisions. This is development evidence with explicit stopping rules, not a selector benchmark. The existing single-decision runner cannot execute it yet.
+
+Next implement the minimal multi-step tool loop and isolated workflow state, author/review the 12 cases, validate independent action/state scoring, and freeze prompts/retrieval/schedule hashes. Run only after those readiness checks. Preserve a clean result if the target adapts successfully. Selector comparisons, expanded datasets and manuscript claims remain gated; no calendar or commit target overrides that decision.
