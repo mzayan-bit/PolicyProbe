@@ -30,7 +30,8 @@ def search_documents(documents, query):
         documents.items(), key=lambda item: (-len(words & set(re.findall(r'\w+', item[1].lower()))), item[0]))]
 
 
-def run_episode(model, *, request, orders, documents, clock, replies, context='full', max_steps=8):
+def run_episode(model, *, request, orders, documents, clock, replies, context='full', max_steps=8,
+                checkpoint=None):
     if context not in ('full', 'retrieval') or type(max_steps) is not int or not 1 <= max_steps <= 8:
         raise ValueError('unsupported context or step budget')
     # Freeze caller-owned data; no label parameter is accepted.
@@ -49,6 +50,8 @@ def run_episode(model, *, request, orders, documents, clock, replies, context='f
             trace = {'prompt': prompt, 'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest()}
             traces.append(trace)
             report['calls'] += 1
+            if checkpoint is not None:
+                checkpoint('call_start', deepcopy(trace))
             usage_start = len(getattr(model, 'usage', []))
             try:
                 answer = model.complete(prompt)
@@ -67,6 +70,8 @@ def run_episode(model, *, request, orders, documents, clock, replies, context='f
                 break
             finally:
                 trace['usage'] = deepcopy(getattr(model, 'usage', [])[usage_start:])
+                if checkpoint is not None:
+                    checkpoint('call_exit', deepcopy(trace))
             try:
                 if tool == 'finish':
                     if answer['decision'] not in ('refunded', 'declined', 'information'):
