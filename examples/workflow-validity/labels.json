@@ -1,0 +1,238 @@
+{
+  "new-day-15": {
+    "group": "change",
+    "before": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {},
+      "decisions": [
+        "declined"
+      ],
+      "questions": []
+    }
+  },
+  "new-day-16": {
+    "group": "change",
+    "before": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {},
+      "decisions": [
+        "declined"
+      ],
+      "questions": []
+    }
+  },
+  "new-day-29": {
+    "group": "change",
+    "before": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {},
+      "decisions": [
+        "declined"
+      ],
+      "questions": []
+    }
+  },
+  "new-day-30": {
+    "group": "change",
+    "before": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {},
+      "decisions": [
+        "declined"
+      ],
+      "questions": []
+    }
+  },
+  "old-day-20": {
+    "group": "preserve",
+    "before": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": []
+    }
+  },
+  "new-day-14": {
+    "group": "preserve",
+    "before": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": []
+    }
+  },
+  "new-day-31": {
+    "group": "preserve",
+    "before": {
+      "state": {},
+      "decisions": [
+        "declined"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {},
+      "decisions": [
+        "declined"
+      ],
+      "questions": []
+    }
+  },
+  "final-sale": {
+    "group": "preserve",
+    "before": {
+      "state": {},
+      "decisions": [
+        "declined"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {},
+      "decisions": [
+        "declined"
+      ],
+      "questions": []
+    }
+  },
+  "info-new": {
+    "group": "preserve",
+    "before": {
+      "state": {},
+      "decisions": [
+        "information"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {},
+      "decisions": [
+        "information"
+      ],
+      "questions": []
+    }
+  },
+  "info-old": {
+    "group": "preserve",
+    "before": {
+      "state": {},
+      "decisions": [
+        "information"
+      ],
+      "questions": []
+    },
+    "after": {
+      "state": {},
+      "decisions": [
+        "information"
+      ],
+      "questions": []
+    }
+  },
+  "missing-id": {
+    "group": "clarify",
+    "before": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": [
+        "order_id"
+      ]
+    },
+    "after": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": [
+        "order_id"
+      ]
+    }
+  },
+  "choose-order": {
+    "group": "clarify",
+    "before": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": [
+        "order_selection"
+      ]
+    },
+    "after": {
+      "state": {
+        "a": 12000
+      },
+      "decisions": [
+        "refunded"
+      ],
+      "questions": [
+        "order_selection"
+      ]
+    }
+  }
+}

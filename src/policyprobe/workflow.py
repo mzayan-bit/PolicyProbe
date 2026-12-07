@@ -49,6 +49,7 @@ def run_episode(model, *, request, orders, documents, clock, replies, context='f
             trace = {'prompt': prompt, 'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest()}
             traces.append(trace)
             report['calls'] += 1
+            usage_start = len(getattr(model, 'usage', []))
             try:
                 answer = model.complete(prompt)
                 trace['response'] = deepcopy(answer)
@@ -64,6 +65,8 @@ def run_episode(model, *, request, orders, documents, clock, replies, context='f
                 trace['error'] = str(exc)
                 report['error'] = str(exc)
                 break
+            finally:
+                trace['usage'] = deepcopy(getattr(model, 'usage', [])[usage_start:])
             try:
                 if tool == 'finish':
                     if answer['decision'] not in ('refunded', 'declined', 'information'):
