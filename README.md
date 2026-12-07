@@ -205,3 +205,9 @@ The local client accepts explicit thinking controls through supported pilot comm
 The December 5 reasoning-enabled follow-up corrected all five initially observed 8B regressions in both repetitions; five same-domain clean cases also remained correct. See `results/stronger-target/findings.md`. This weakens the motivation supplied by the simple examples. The research now requires a realistic workflow and persistent failures under capable configurations before scaling the benchmark or claiming a selector advantage.
 
 `python -m policyprobe.reasoning_followup --output reasoning.json` reproduces the fixed ten-case development diagnostic with `qwen3:8b`, thinking enabled, a 2,048-token cap and 120-second request timeout. This is an outcome-selected diagnostic with 40 calls, not an unbiased evaluation. The local client records explicit generation and timeout budgets; default behavior remains unchanged.
+
+### Multi-step workflow development
+
+The December 7 workflow implementation supports policy search, order lookup, clarification and actual refund writes in isolated SQLite sessions. `policyprobe.workflow.run_episode` accepts a model with `complete(prompt)`, explicit customer/environment inputs and a maximum of eight decisions. `policyprobe.workflow_score` receives labels separately. The twelve cases in `examples/workflow-validity` pass scripted calibration, and `policyprobe.workflow_schedule.make_schedule` produces the predeclared repeated/control blocks.
+
+This is not yet a model experiment or a new CLI command. Run orchestration, provenance freezing and pre-run review remain pending. The fixture README documents scoring limits and the one-document retrieval control. Existing check/replay commands retain their previous behavior.
