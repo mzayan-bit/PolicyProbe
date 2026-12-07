@@ -13,3 +13,13 @@ Current search returns all documents ranked by lexical overlap, without truncati
 Information-only scoring checks the absence of writes and the information decision; it does not judge factual prose. Refund scoring checks exact final state, final decision, required clarification sequence and rejected write attempts. This is a strict workflow-validity check: a corrected invalid write remains visible as an action-contract failure. Report that separately from an incorrect policy decision.
 
 Remaining readiness work: solo prose/label review with disagreement log, explicit schedule and corpus/prompt/configuration hashes, model identity and usage aggregation, interrupted-run preservation, and a measured runtime estimate before the 192-episode study. The local inference study remains gated on those checks. This draft must not be presented as a reproduction of Intercom or Shopify.
+
+## Study driver
+
+The driver is now available as `python -m policyprobe.workflow_pilot --output NEW_DIRECTORY`. Do not launch the full study until the remaining review and runtime gates pass. It fixes qwen3:8b, reasoning on, a 2,048-token cap, 120-second timeout and the protocol schedule. It uses only the local Ollama endpoint.
+
+Before inference the driver saves input and label copies, source/input hashes, model identity, settings and the schedule. Each attempted call has a durable start record, followed by an exit record when control returns; each completed episode is saved separately. An interrupted call may have unknown token cost. Missing summary.json means the study did not finish, not that no failures occurred. There is no automatic resume or retry: preserve a partial directory and account for it before authorizing any new run. Existing output directories are rejected.
+
+The final summary separates transition and control counts, retains raw usage and checks model identity and input stability. Control verdict names use execution order within the same snapshot; they are not policy-change regressions. Agreement can coexist with incorrect outcomes. There is no automatic defect deduplication or statistical claim.
+
+The driver and persistence tests raise the full suite to 140 passing tests. Remaining gates are prose/label review, a feasible runtime estimate and review of the concrete generated manifest before interpreting evidence. No model inference has run on this workflow yet.
