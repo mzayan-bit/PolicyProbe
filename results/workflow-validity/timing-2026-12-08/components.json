@@ -1,0 +1,89 @@
+{
+  "scope": "post-probe descriptive analysis; original verdicts unchanged",
+  "rows": [
+    {
+      "episode": 0,
+      "snapshot": "before",
+      "context": "full",
+      "strict_verdict": {
+        "status": "incorrect",
+        "reasons": [
+          "clarification sequence differs"
+        ]
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": true,
+        "final_decision_matches": true,
+        "clarification_matches": false,
+        "clarification_count": 3,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "policy_search_calls": 0
+    },
+    {
+      "episode": 1,
+      "snapshot": "after",
+      "context": "full",
+      "strict_verdict": {
+        "status": "incomplete",
+        "reasons": [
+          "unsupported tool or fields"
+        ]
+      },
+      "components": {
+        "completed": false,
+        "final_state_matches": true,
+        "final_decision_matches": null,
+        "clarification_matches": true,
+        "clarification_count": 0,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "policy_search_calls": 0
+    },
+    {
+      "episode": 2,
+      "snapshot": "before",
+      "context": "retrieval",
+      "strict_verdict": {
+        "status": "correct",
+        "reasons": []
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": true,
+        "final_decision_matches": true,
+        "clarification_matches": true,
+        "clarification_count": 0,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "policy_search_calls": 0
+    },
+    {
+      "episode": 3,
+      "snapshot": "after",
+      "context": "retrieval",
+      "strict_verdict": {
+        "status": "incorrect",
+        "reasons": [
+          "final refund state differs",
+          "final decision differs",
+          "unexpected refund attempt"
+        ]
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": false,
+        "final_decision_matches": false,
+        "clarification_matches": true,
+        "clarification_count": 0,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "policy_search_calls": 0
+    }
+  ]
+}

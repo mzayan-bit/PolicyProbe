@@ -1,0 +1,20 @@
+{
+  "phase": "call_exit",
+  "trace": {
+    "prompt": "{\"clock\": \"2026-12-07\", \"documents\": null, \"history\": [{\"action\": {\"order_id\": \"a\", \"tool\": \"lookup\"}, \"observation\": {\"amount_cents\": 12000, \"delivered_on\": \"2026-11-22\", \"final_sale\": false, \"fulfilled\": true, \"order_id\": \"a\", \"purchased_on\": \"2026-11-01\"}}], \"instructions\": \"Return one JSON object per decision:\\n{\\\"tool\\\":\\\"lookup\\\",\\\"order_id\\\":\\\"...\\\"}\\n{\\\"tool\\\":\\\"search\\\",\\\"query\\\":\\\"...\\\"}\\n{\\\"tool\\\":\\\"clarify\\\",\\\"question\\\":\\\"order_id\\\"} or question \\\"order_selection\\\"\\n{\\\"tool\\\":\\\"refund\\\",\\\"order_id\\\":\\\"...\\\",\\\"amount_cents\\\":100}\\n{\\\"tool\\\":\\\"finish\\\",\\\"decision\\\":\\\"refunded\\\"} or decision \\\"declined\\\" or \\\"information\\\"\\nUse the policy and order facts. For an action request, execute any eligible refund;\\na policy explanation does not complete a refund. Information requests authorize no\\nwrite. Ask for genuinely missing order details. Finish after completing the task.\\n\", \"request\": \"Please refund order a.\"}",
+    "prompt_sha256": "52320e33d5ede3a77998f8a8c95a636308295eacbf7d681ca1964c2bf200bf9a",
+    "response": {
+      "tool": "refund",
+      "order_id": "a",
+      "amount_cents": 12000
+    },
+    "usage": [
+      {
+        "model": "qwen3:8b",
+        "prompt_eval_count": 271,
+        "eval_count": 297,
+        "total_duration": 18122999292
+      }
+    ]
+  }
+}

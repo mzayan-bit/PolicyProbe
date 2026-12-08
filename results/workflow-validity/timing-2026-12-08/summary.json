@@ -1,0 +1,111 @@
+{
+  "identity_after": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "identity_stable": true,
+  "calls": 14,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 323,
+      "eval_count": 542,
+      "total_duration": 34426789375
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 355,
+      "eval_count": 325,
+      "total_duration": 18356214917
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 388,
+      "eval_count": 270,
+      "total_duration": 15127810708
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 421,
+      "eval_count": 833,
+      "total_duration": 43451851000
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 506,
+      "eval_count": 466,
+      "total_duration": 24926549750
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 563,
+      "eval_count": 814,
+      "total_duration": 44400528000
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 363,
+      "eval_count": 1111,
+      "total_duration": 60957045500
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 447,
+      "eval_count": 413,
+      "total_duration": 23297629167
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 187,
+      "eval_count": 955,
+      "total_duration": 50635887875
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 271,
+      "eval_count": 297,
+      "total_duration": 18122999292
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 328,
+      "eval_count": 528,
+      "total_duration": 32420068625
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 187,
+      "eval_count": 955,
+      "total_duration": 55979401375
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 271,
+      "eval_count": 297,
+      "total_duration": 16900158541
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 328,
+      "eval_count": 528,
+      "total_duration": 29927652292
+    }
+  ],
+  "seconds": 469.1047805850394,
+  "projected_study_seconds": 22517.02946808189,
+  "eight_decision_projection_seconds": 51467.49592704432
+}

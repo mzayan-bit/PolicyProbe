@@ -1,0 +1,19 @@
+{
+  "scope": "timing probe excluded from study",
+  "expected_episodes": 4,
+  "saved_episodes": 4,
+  "missing_episodes": [],
+  "summary_present": true,
+  "identity_verified": true,
+  "attempted_calls": 14,
+  "call_exit_records": 14,
+  "calls_without_usage": 0,
+  "known_input_tokens": 4938,
+  "known_output_tokens": 8334,
+  "input_usage_complete": true,
+  "output_usage_complete": true,
+  "incomplete_episode_errors": {
+    "unsupported tool or fields": 1
+  },
+  "note": "Token totals are known subtotals when usage is missing. Call exit precedes tool execution; a missing episode has no complete ledger evidence."
+}

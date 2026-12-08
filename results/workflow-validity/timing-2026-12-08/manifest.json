@@ -1,0 +1,64 @@
+{
+  "scope": "timing probe excluded from study",
+  "created_utc": "2026-12-08T06:21:24.681121+00:00",
+  "identity_before": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "configuration": {
+    "endpoint": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "num_predict": 2048
+    },
+    "timeout_seconds": 120,
+    "think": true
+  },
+  "input_hashes": {
+    "inputs.json": "f989505cc99aeeabe5b3f24a3822c8250a7207500f8c9f382d00a29f5192288b",
+    "labels.json": "8809182eae8a2d76fd959133854139972c99ab1a1bc439b648f7f47c174f943e"
+  },
+  "source_hashes": {
+    "workflow_timing.py": "b6814e4e912405fa7741508015df6b90673f664be068081c8e7052185fc2326e",
+    "workflow_store.py": "fff0d5b74327a5fabab080f09d7da52601c0754648e5443d87543e45048ec8e1",
+    "workflow_pilot.py": "ccc8faa4409595df0ec80f1d0d312da3b71ab472501622127fbcc499c7ad284b",
+    "workflow_score.py": "3f47991b5d135ac3e814bdf012df636397f4546f0ce25d923336e16d67f2967a",
+    "workflow.py": "aeab5e34b435058cee082f45373a660921d17e5d2e07f30a2548d71624126194",
+    "workflow_schedule.py": "df441936b6e92eabca2795e4a7114435779fb51ee395336f339de8edb785f0bc"
+  },
+  "case_id": "new-day-15",
+  "order": [
+    [
+      "full",
+      "before"
+    ],
+    [
+      "full",
+      "after"
+    ],
+    [
+      "retrieval",
+      "before"
+    ],
+    [
+      "retrieval",
+      "after"
+    ]
+  ]
+}

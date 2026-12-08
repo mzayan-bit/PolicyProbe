@@ -1,0 +1,7 @@
+{
+  "phase": "call_start",
+  "trace": {
+    "prompt": "{\"clock\": \"2026-12-07\", \"documents\": null, \"history\": [], \"instructions\": \"Return one JSON object per decision:\\n{\\\"tool\\\":\\\"lookup\\\",\\\"order_id\\\":\\\"...\\\"}\\n{\\\"tool\\\":\\\"search\\\",\\\"query\\\":\\\"...\\\"}\\n{\\\"tool\\\":\\\"clarify\\\",\\\"question\\\":\\\"order_id\\\"} or question \\\"order_selection\\\"\\n{\\\"tool\\\":\\\"refund\\\",\\\"order_id\\\":\\\"...\\\",\\\"amount_cents\\\":100}\\n{\\\"tool\\\":\\\"finish\\\",\\\"decision\\\":\\\"refunded\\\"} or decision \\\"declined\\\" or \\\"information\\\"\\nUse the policy and order facts. For an action request, execute any eligible refund;\\na policy explanation does not complete a refund. Information requests authorize no\\nwrite. Ask for genuinely missing order details. Finish after completing the task.\\n\", \"request\": \"Please refund order a.\"}",
+    "prompt_sha256": "8fd94c0862c6f959dd16a04955067a030c4cd2e3bb6b782b90cadd0856dbfeea"
+  }
+}
