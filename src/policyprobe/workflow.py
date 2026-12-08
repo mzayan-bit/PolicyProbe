@@ -7,6 +7,7 @@ import re
 import time
 
 from .workflow_store import WorkflowStore
+from .workflow_commands import command_without_reason
 
 CONTRACT = '''Return one JSON object per decision:
 {"tool":"lookup","order_id":"..."}
@@ -56,6 +57,7 @@ def run_episode(model, *, request, orders, documents, clock, replies, context='f
             try:
                 answer = model.complete(prompt)
                 trace['response'] = deepcopy(answer)
+                answer = command_without_reason(answer)
                 if not isinstance(answer, dict) or not isinstance(answer.get('tool'), str):
                     raise ValueError('expected a tool object')
                 tool = answer['tool']

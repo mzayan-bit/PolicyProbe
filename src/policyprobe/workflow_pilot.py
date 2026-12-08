@@ -26,7 +26,8 @@ def run(client, dataset, output):
     identity = client.identity()
     source_hashes = {name:sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                      for name in ('workflow.py','workflow_store.py','workflow_score.py',
-                                  'workflow_schedule.py','workflow_pilot.py','local_model.py')}
+                                  'workflow_schedule.py','workflow_pilot.py','local_model.py',
+                                  'workflow_commands.py')}
     manifest = {'created_utc':datetime.now(timezone.utc).isoformat(),
                 'scope':'local development validity study; not selector evaluation',
                 'dataset_hashes':{k:sha256(v).hexdigest() for k,v in raw.items()},

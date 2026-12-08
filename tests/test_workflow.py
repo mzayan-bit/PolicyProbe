@@ -65,3 +65,16 @@ def test_cap_and_fixed_clarification_reply():
 def test_search_preserves_all_documents_and_stable_ties():
     docs = {'b':'other', 'a':'other', 'c':'refund policy'}
     assert [x['id'] for x in search_documents(docs, 'refund')] == ['c','a','b']
+
+
+def test_finish_reason_is_retained_but_not_executed():
+    raw={'tool':'finish','decision':'declined','reason':'outside the window'}
+    result=run(Script(raw))
+    assert result['status']=='completed'
+    assert result['trace'][0]['response']==raw
+    assert result['state']=={}
+
+
+def test_explanation_does_not_allow_extra_action_arguments():
+    result=run(Script({'tool':'finish','decision':'declined','reason':'no','amount_cents':100}))
+    assert result['status']=='incomplete'
