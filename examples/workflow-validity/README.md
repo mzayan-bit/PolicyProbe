@@ -23,3 +23,9 @@ Before inference the driver saves input and label copies, source/input hashes, m
 The final summary separates transition and control counts, retains raw usage and checks model identity and input stability. Control verdict names use execution order within the same snapshot; they are not policy-change regressions. Agreement can coexist with incorrect outcomes. There is no automatic defect deduplication or statistical claim.
 
 The driver and persistence tests raise the full suite to 140 passing tests. Remaining gates are prose/label review, a feasible runtime estimate and review of the concrete generated manifest before interpreting evidence. No model inference has run on this workflow yet.
+
+## December 8 readiness result
+
+Solo review is recorded in review-2026-12-08.md. The four-episode live timing probe and its original verdicts are in results/workflow-validity. It found absent policy search, unnecessary clarification and rejection of an otherwise correct decline explanation. Optional text reason is now accepted only on finish commands; every other executable-field check remains strict. The full study is still gated on a competent policy-access configuration and feasible execution scheduling. See the protocol amendment and findings before any new inference.
+
+Use `python -m policyprobe.workflow_audit RUN_DIRECTORY --output NEW_JSON` to inspect completed or partial workflow runs without inference. Token totals are marked incomplete if any attempted call lacks usage. Component diagnostics do not replace the original strict verdict. All 152 tests pass at this checkpoint.
