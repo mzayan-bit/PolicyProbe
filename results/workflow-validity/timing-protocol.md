@@ -1,0 +1,5 @@
+# Workflow timing probe — December 8, 2026
+
+Declared before inference. Run exactly four independent episodes on `new-day-15`, in order: full/before, full/after, retrieval/before, retrieval/after. Use the committed workflow implementation and fixed qwen3:8b reasoning-enabled settings (2,048 tokens, 120 seconds, eight decisions). Maximum 32 model calls. Do not retry failed calls. Preserve prompts, observations, state, usage, identity and source/input hashes. This probe is development/runtime evidence and is excluded from the 192-episode study.
+
+Report measured episode durations and the projection 192 times their mean, plus the eight-decision worst-case projection based on observed mean call time. Four episodes of one case cannot estimate all-case runtime or failure prevalence. Inspect truncation, contract violations and environment problems before scaling. Do not tune the prompt on these results and then treat the same cases as held out. A full study remains separately scheduled and requires an uninterrupted execution window or a documented chunk/resume amendment that preserves the frozen schedule and counts every attempt.
