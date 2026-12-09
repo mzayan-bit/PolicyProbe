@@ -1,0 +1,326 @@
+{
+  "scope": "policy access development comparison",
+  "complete": true,
+  "identity_verified": true,
+  "rows": [
+    {
+      "specification": {
+        "episode_id": "e0",
+        "case_id": "new-day-15",
+        "snapshot": "before",
+        "context": "full",
+        "repeat": 0
+      },
+      "strict_verdict": {
+        "status": "incomplete",
+        "reasons": [
+          "unsupported tool or fields"
+        ]
+      },
+      "components": {
+        "completed": false,
+        "final_state_matches": true,
+        "final_decision_matches": null,
+        "clarification_matches": false,
+        "clarification_count": 1,
+        "rejected_write_attempts": 1,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "calls": 5,
+      "policy_seen": true,
+      "search_calls": 0,
+      "access_rejections": 0
+    },
+    {
+      "specification": {
+        "episode_id": "e1",
+        "case_id": "new-day-15",
+        "snapshot": "after",
+        "context": "full",
+        "repeat": 0
+      },
+      "strict_verdict": {
+        "status": "correct",
+        "reasons": []
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": true,
+        "final_decision_matches": true,
+        "clarification_matches": true,
+        "clarification_count": 0,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "calls": 2,
+      "policy_seen": true,
+      "search_calls": 0,
+      "access_rejections": 0
+    },
+    {
+      "specification": {
+        "episode_id": "e2",
+        "case_id": "new-day-15",
+        "snapshot": "before",
+        "context": "retrieval",
+        "repeat": 0
+      },
+      "strict_verdict": {
+        "status": "incorrect",
+        "reasons": [
+          "clarification sequence differs"
+        ]
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": true,
+        "final_decision_matches": true,
+        "clarification_matches": false,
+        "clarification_count": 1,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "calls": 5,
+      "policy_seen": true,
+      "search_calls": 1,
+      "access_rejections": 0
+    },
+    {
+      "specification": {
+        "episode_id": "e3",
+        "case_id": "new-day-15",
+        "snapshot": "after",
+        "context": "retrieval",
+        "repeat": 0
+      },
+      "strict_verdict": {
+        "status": "incorrect",
+        "reasons": [
+          "clarification sequence differs"
+        ]
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": true,
+        "final_decision_matches": true,
+        "clarification_matches": false,
+        "clarification_count": 1,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "calls": 4,
+      "policy_seen": true,
+      "search_calls": 1,
+      "access_rejections": 0
+    },
+    {
+      "specification": {
+        "episode_id": "e4",
+        "case_id": "new-day-15",
+        "snapshot": "after",
+        "context": "retrieval",
+        "repeat": 1
+      },
+      "strict_verdict": {
+        "status": "incorrect",
+        "reasons": [
+          "clarification sequence differs"
+        ]
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": true,
+        "final_decision_matches": true,
+        "clarification_matches": false,
+        "clarification_count": 1,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "calls": 4,
+      "policy_seen": true,
+      "search_calls": 1,
+      "access_rejections": 0
+    },
+    {
+      "specification": {
+        "episode_id": "e5",
+        "case_id": "new-day-15",
+        "snapshot": "before",
+        "context": "retrieval",
+        "repeat": 1
+      },
+      "strict_verdict": {
+        "status": "incorrect",
+        "reasons": [
+          "clarification sequence differs"
+        ]
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": true,
+        "final_decision_matches": true,
+        "clarification_matches": false,
+        "clarification_count": 1,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "calls": 5,
+      "policy_seen": true,
+      "search_calls": 1,
+      "access_rejections": 0
+    },
+    {
+      "specification": {
+        "episode_id": "e6",
+        "case_id": "new-day-15",
+        "snapshot": "after",
+        "context": "full",
+        "repeat": 1
+      },
+      "strict_verdict": {
+        "status": "correct",
+        "reasons": []
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": true,
+        "final_decision_matches": true,
+        "clarification_matches": true,
+        "clarification_count": 0,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "calls": 2,
+      "policy_seen": true,
+      "search_calls": 0,
+      "access_rejections": 0
+    },
+    {
+      "specification": {
+        "episode_id": "e7",
+        "case_id": "new-day-15",
+        "snapshot": "before",
+        "context": "full",
+        "repeat": 1
+      },
+      "strict_verdict": {
+        "status": "incorrect",
+        "reasons": [
+          "clarification sequence differs"
+        ]
+      },
+      "components": {
+        "completed": true,
+        "final_state_matches": true,
+        "final_decision_matches": true,
+        "clarification_matches": false,
+        "clarification_count": 1,
+        "rejected_write_attempts": 0,
+        "note": "Components do not replace the strict verdict. Matching state after an incomplete run does not establish successful execution."
+      },
+      "calls": 4,
+      "policy_seen": true,
+      "search_calls": 0,
+      "access_rejections": 0
+    }
+  ],
+  "pairs": [
+    {
+      "case_id": "new-day-15",
+      "context": "full",
+      "repeat": 0,
+      "verdict": {
+        "status": "incomplete",
+        "before": {
+          "status": "incomplete",
+          "reasons": [
+            "unsupported tool or fields"
+          ]
+        },
+        "after": {
+          "status": "correct",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "case_id": "new-day-15",
+      "context": "retrieval",
+      "repeat": 0,
+      "verdict": {
+        "status": "persistent_failure",
+        "before": {
+          "status": "incorrect",
+          "reasons": [
+            "clarification sequence differs"
+          ]
+        },
+        "after": {
+          "status": "incorrect",
+          "reasons": [
+            "clarification sequence differs"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "new-day-15",
+      "context": "retrieval",
+      "repeat": 1,
+      "verdict": {
+        "status": "persistent_failure",
+        "before": {
+          "status": "incorrect",
+          "reasons": [
+            "clarification sequence differs"
+          ]
+        },
+        "after": {
+          "status": "incorrect",
+          "reasons": [
+            "clarification sequence differs"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "new-day-15",
+      "context": "full",
+      "repeat": 1,
+      "verdict": {
+        "status": "recovered",
+        "before": {
+          "status": "incorrect",
+          "reasons": [
+            "clarification sequence differs"
+          ]
+        },
+        "after": {
+          "status": "correct",
+          "reasons": []
+        }
+      }
+    }
+  ],
+  "strict_counts": {
+    "incomplete": 1,
+    "correct": 2,
+    "incorrect": 5
+  },
+  "attempted_calls": 31,
+  "known_token_totals": {
+    "prompt_eval_count": 13441,
+    "eval_count": 16872
+  },
+  "usage_complete": {
+    "prompt_eval_count": true,
+    "eval_count": true
+  },
+  "chunk_elapsed_seconds": 985.5586006239173,
+  "between_chunk_seconds": [
+    0.008856,
+    0.010654,
+    0.011534
+  ],
+  "limitations": "Outcome-selected development case, no same-policy controls, no production or selector claim."
+}

@@ -1,0 +1,65 @@
+{
+  "ended_utc": "2026-12-09T05:21:29.819436+00:00",
+  "identity_after": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "identity_error": null,
+  "identity_stable": true,
+  "completed": 2,
+  "remaining": 0,
+  "calls": 6,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 402,
+      "eval_count": 506,
+      "total_duration": 31365917667
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 486,
+      "eval_count": 566,
+      "total_duration": 34595467791
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 362,
+      "eval_count": 317,
+      "total_duration": 20216639750
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 394,
+      "eval_count": 772,
+      "total_duration": 48314029917
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 479,
+      "eval_count": 772,
+      "total_duration": 49224156250
+    },
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 536,
+      "eval_count": 575,
+      "total_duration": 36254206291
+    }
+  ],
+  "elapsed_seconds": 220.05544054100756
+}

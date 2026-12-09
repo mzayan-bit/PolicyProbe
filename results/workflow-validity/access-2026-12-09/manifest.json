@@ -1,0 +1,105 @@
+{
+  "created_utc": "2026-12-09T05:05:04.206179+00:00",
+  "scope": "policy access development comparison",
+  "episodes": [
+    {
+      "episode_id": "e0",
+      "case_id": "new-day-15",
+      "snapshot": "before",
+      "context": "full",
+      "repeat": 0
+    },
+    {
+      "episode_id": "e1",
+      "case_id": "new-day-15",
+      "snapshot": "after",
+      "context": "full",
+      "repeat": 0
+    },
+    {
+      "episode_id": "e2",
+      "case_id": "new-day-15",
+      "snapshot": "before",
+      "context": "retrieval",
+      "repeat": 0
+    },
+    {
+      "episode_id": "e3",
+      "case_id": "new-day-15",
+      "snapshot": "after",
+      "context": "retrieval",
+      "repeat": 0
+    },
+    {
+      "episode_id": "e4",
+      "case_id": "new-day-15",
+      "snapshot": "after",
+      "context": "retrieval",
+      "repeat": 1
+    },
+    {
+      "episode_id": "e5",
+      "case_id": "new-day-15",
+      "snapshot": "before",
+      "context": "retrieval",
+      "repeat": 1
+    },
+    {
+      "episode_id": "e6",
+      "case_id": "new-day-15",
+      "snapshot": "after",
+      "context": "full",
+      "repeat": 1
+    },
+    {
+      "episode_id": "e7",
+      "case_id": "new-day-15",
+      "snapshot": "before",
+      "context": "full",
+      "repeat": 1
+    }
+  ],
+  "configuration": {
+    "endpoint": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "num_predict": 2048
+    },
+    "timeout_seconds": 120,
+    "think": true
+  },
+  "identity": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "policy_access": "required",
+  "source_hashes": {
+    "workflow_chunks.py": "b9bf4bf2ed1658d2f89d9f9232acb125668133c68ddcc0f60e83d738577bab82",
+    "workflow.py": "ec1b5b6809fc98aec0cea3e7f213f1c872fc802945b4a3512a8cc313c4c404aa",
+    "workflow_commands.py": "d74dac2c3a4163a657844b001340a0a3f8fc19b308cef54ee0bbf71e1e4c5bdc",
+    "workflow_store.py": "fff0d5b74327a5fabab080f09d7da52601c0754648e5443d87543e45048ec8e1",
+    "workflow_score.py": "3f47991b5d135ac3e814bdf012df636397f4546f0ce25d923336e16d67f2967a",
+    "local_model.py": "78e3d7abf938bc20e34257746a8a29d1f0f8e051736599d3cd79abb5b69d2155",
+    "output.py": "b09076774b3338cd75d9584b2c140964bf02347b16307824652f2ec69c57d8a9"
+  },
+  "data_hashes": {
+    "inputs.json": "f989505cc99aeeabe5b3f24a3822c8250a7207500f8c9f382d00a29f5192288b",
+    "labels.json": "8809182eae8a2d76fd959133854139972c99ab1a1bc439b648f7f47c174f943e"
+  }
+}

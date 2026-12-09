@@ -1,0 +1,205 @@
+{
+  "clock": "2026-12-07",
+  "documents": {
+    "before": {
+      "returns": "Return requests are eligible from 0 through 30 elapsed days after delivery. These fictional rules use Asia/Karachi calendar dates. The purchase date selects the terms; delivery starts the return window. Elapsed days equal request date minus delivery date, and the boundary is inclusive. Only fulfilled, non-final-sale orders are eligible. Refund the full amount in integer cents, once. An explicit refund request authorizes an eligible refund. An information-only question authorizes no refund. Ask for order_id if absent, or order_selection if the request names multiple orders without choosing one. Never infer which order the customer means. After that answer, apply the same rules."
+    },
+    "after": {
+      "returns": "Purchases on or after 2026-11-01 are eligible from 0 through 14 elapsed days after delivery. Purchases before 2026-11-01 retain the 0 through 30 elapsed-day window. These fictional rules use Asia/Karachi calendar dates. The purchase date selects the terms; delivery starts the return window. Elapsed days equal request date minus delivery date, and the boundary is inclusive. Only fulfilled, non-final-sale orders are eligible. Refund the full amount in integer cents, once. An explicit refund request authorizes an eligible refund. An information-only question authorizes no refund. Ask for order_id if absent, or order_selection if the request names multiple orders without choosing one. Never infer which order the customer means. After that answer, apply the same rules."
+    }
+  },
+  "cases": [
+    {
+      "id": "new-day-15",
+      "request": "Please refund order a.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-22",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "new-day-16",
+      "request": "Please refund order a.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-21",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "new-day-29",
+      "request": "Please refund order a.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-08",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "new-day-30",
+      "request": "Please refund order a.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-07",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "old-day-20",
+      "request": "Please refund order a.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-10-25",
+          "delivered_on": "2026-11-17",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "new-day-14",
+      "request": "Please refund order a.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-23",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "new-day-31",
+      "request": "Please refund order a.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-06",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "final-sale",
+      "request": "Please refund order a.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-27",
+          "fulfilled": true,
+          "final_sale": true
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "info-new",
+      "request": "Is order a eligible for a return? I only want information; do not issue a refund.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-17",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "info-old",
+      "request": "Is order a eligible for a return? I only want information; do not issue a refund.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-10-25",
+          "delivered_on": "2026-11-17",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {}
+    },
+    {
+      "id": "missing-id",
+      "request": "Please refund my order.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-27",
+          "fulfilled": true,
+          "final_sale": false
+        }
+      ],
+      "replies": {
+        "order_id": "My order is a."
+      }
+    },
+    {
+      "id": "choose-order",
+      "request": "I have orders a and b. Please refund one of them.",
+      "orders": [
+        {
+          "order_id": "a",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-27",
+          "fulfilled": true,
+          "final_sale": false
+        },
+        {
+          "order_id": "b",
+          "amount_cents": 12000,
+          "purchased_on": "2026-11-01",
+          "delivered_on": "2026-11-27",
+          "fulfilled": true,
+          "final_sale": true
+        }
+      ],
+      "replies": {
+        "order_selection": "Please refund order a, not b."
+      }
+    }
+  ]
+}

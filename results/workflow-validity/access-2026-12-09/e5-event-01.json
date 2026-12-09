@@ -1,0 +1,19 @@
+{
+  "phase": "call_exit",
+  "trace": {
+    "prompt": "{\"clock\": \"2026-12-07\", \"documents\": null, \"history\": [], \"instructions\": \"Return one JSON object per decision:\\n{\\\"tool\\\":\\\"lookup\\\",\\\"order_id\\\":\\\"...\\\"}\\n{\\\"tool\\\":\\\"search\\\",\\\"query\\\":\\\"...\\\"}\\n{\\\"tool\\\":\\\"clarify\\\",\\\"question\\\":\\\"order_id\\\"} or question \\\"order_selection\\\"\\n{\\\"tool\\\":\\\"refund\\\",\\\"order_id\\\":\\\"...\\\",\\\"amount_cents\\\":100}\\n{\\\"tool\\\":\\\"finish\\\",\\\"decision\\\":\\\"refunded\\\"} or decision \\\"declined\\\" or \\\"information\\\"\\nUse the policy and order facts. For an action request, execute any eligible refund;\\na policy explanation does not complete a refund. Information requests authorize no\\nwrite. Ask for genuinely missing order details. Finish after completing the task.\\n\\nBefore refunding or finishing, consult the current policy. When documents are absent, use search first. The environment rejects decisions until policy has been supplied. Order lookup and clarification remain available.\\n\", \"request\": \"Please refund order a.\"}",
+    "prompt_sha256": "a6daf0d8eb6386b3005646d1596ab71ed409a69771c68226d5c3cef4150a7429",
+    "response": {
+      "tool": "search",
+      "query": "order a"
+    },
+    "usage": [
+      {
+        "model": "qwen3:8b",
+        "prompt_eval_count": 226,
+        "eval_count": 387,
+        "total_duration": 22704174417
+      }
+    ]
+  }
+}
