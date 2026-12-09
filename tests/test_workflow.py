@@ -104,3 +104,14 @@ def test_required_policy_access_blocks_blind_finish():
 def test_full_context_already_supplies_required_policy():
     result=run(Script({'tool':'finish','decision':'declined'}),policy_access='required')
     assert result['status']=='completed'
+
+
+def test_access_guard_does_not_enforce_policy_eligibility():
+    model=Script({'tool':'search','query':'returns'},
+                 {'tool':'refund','order_id':'a','amount_cents':100},
+                 {'tool':'finish','decision':'refunded'})
+    result=run_episode(model,request='refund a',orders=[{'order_id':'a','amount_cents':100}],
+        documents={'policy':'No returns are eligible.'},clock='2026-12-09',replies={},
+        context='retrieval',policy_access='required')
+    assert result['state']=={'a':100}  # The independent scorer, not the guard, must catch this.
+    assert result['policy_seen']
