@@ -6,7 +6,7 @@ PolicyProbe tests whether customer-support agents apply a changed store policy t
 
 Can the meaning of a policy change help choose tests that find incorrect action transitions more cheaply than strong simple selectors? The scorer checks actual actions and order state under both policy versions. Adaptive selection is conditional on simpler methods showing a useful signal.
 
-**Research status, December 6:** the harness and local-model pilots work, but a research advantage is unproven. Reasoning-enabled follow-up resolved all five simple 8B regressions. Existing commercial regression tools also overlap with the original product idea. We are now checking whether a realistic multi-step workflow supplies a defensible problem before expanding the benchmark. See the [evidence review](docs/workflow-evidence.md), [next experiment](docs/workflow-validity-protocol.md) and [research plan](docs/research-plan.md). The next experiment is specified but not yet implemented or run.
+**Research status, December 9:** completed an eight-episode policy-access comparison with 31 real local model calls. The earlier ineligible refund did not recur after policy access was made explicit. All observed ledgers matched expectations, but conversation/tool failures remain; this is not eight successful episodes or a research-advantage result. The case is retired as support for a semantic-regression claim. See the [findings](results/workflow-validity/findings-2026-12-09.md), [resumable execution guide](docs/workflow-chunks.md) and [research plan](docs/research-plan.md). The larger study remains unstarted pending a defensible problem and target.
 
 ## First checkpoint
 
