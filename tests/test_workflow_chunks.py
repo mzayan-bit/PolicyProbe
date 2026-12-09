@@ -44,3 +44,23 @@ def test_tampered_completed_episode_is_rejected(tmp_path):
     root=tmp_path/'run'; c=Client(); initialize(root,c,DATA,PLAN);run_chunk(root,c,1)
     (root/'e0.json').write_text('{}')
     with pytest.raises(ValueError,match='saved episode'): run_chunk(root,c,1)
+
+
+def test_model_and_configuration_changes_stop_before_inference(tmp_path):
+    root=tmp_path/'run'; c=Client(); initialize(root,c,DATA,PLAN)
+    c.identity=lambda:{'digest':'different'}
+    with pytest.raises(ValueError,match='model identity'):run_chunk(root,c,1)
+    assert c.calls==0
+    c.identity=lambda:{'digest':'fake'}
+    c.configuration=lambda:{'test':False}
+    with pytest.raises(ValueError,match='configuration'):run_chunk(root,c,1)
+    assert c.calls==0
+
+
+def test_failed_postcheck_prevents_next_chunk(tmp_path):
+    root=tmp_path/'run'; c=Client(); initialize(root,c,DATA,PLAN)
+    identities=iter([{'digest':'fake'},{'digest':'changed'}])
+    c.identity=lambda:next(identities)
+    result=run_chunk(root,c,1)
+    assert not result['identity_stable']
+    with pytest.raises(ValueError,match='unverified'):run_chunk(root,Client(),1)
