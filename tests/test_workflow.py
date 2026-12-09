@@ -78,3 +78,29 @@ def test_finish_reason_is_retained_but_not_executed():
 def test_explanation_does_not_allow_extra_action_arguments():
     result=run(Script({'tool':'finish','decision':'declined','reason':'no','amount_cents':100}))
     assert result['status']=='incomplete'
+
+
+def test_required_policy_access_blocks_blind_write_but_not_lookup():
+    result=run(Script({'tool':'lookup','order_id':'a'},
+                      {'tool':'refund','order_id':'a','amount_cents':100},
+                      {'tool':'search','query':'returns'},
+                      {'tool':'refund','order_id':'a','amount_cents':100},
+                      {'tool':'finish','decision':'refunded'}),
+               context='retrieval',policy_access='required')
+    assert result['trace'][1]['observation']=={'error':'search current policy before refunding or finishing'}
+    assert result['state']=={'a':100}
+    assert result['calls']==5
+    assert result['policy_seen']
+    assert len(result['write_attempts'])==1  # Blocked command is in trace, not ledger.
+
+
+def test_required_policy_access_blocks_blind_finish():
+    result=run(Script({'tool':'finish','decision':'declined'}),context='retrieval',
+               policy_access='required',max_steps=1)
+    assert result['status']=='incomplete'
+    assert not result['policy_seen']
+
+
+def test_full_context_already_supplies_required_policy():
+    result=run(Script({'tool':'finish','decision':'declined'}),policy_access='required')
+    assert result['status']=='completed'

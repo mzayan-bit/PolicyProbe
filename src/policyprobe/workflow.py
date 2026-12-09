@@ -32,21 +32,28 @@ def search_documents(documents, query):
 
 
 def run_episode(model, *, request, orders, documents, clock, replies, context='full', max_steps=8,
-                checkpoint=None):
+                checkpoint=None, policy_access='optional'):
     if context not in ('full', 'retrieval') or type(max_steps) is not int or not 1 <= max_steps <= 8:
         raise ValueError('unsupported context or step budget')
+    if policy_access not in ('optional', 'required'):
+        raise ValueError('unsupported policy access configuration')
     # Freeze caller-owned data; no label parameter is accepted.
     documents, replies = deepcopy(documents), deepcopy(replies)
     store = WorkflowStore(orders)
     history, traces = [], []
     report = {'status': 'incomplete', 'decision': None, 'context': context, 'calls': 0,
-              'trace': traces, 'questions': [], 'max_steps': max_steps}
+              'trace': traces, 'questions': [], 'max_steps': max_steps,
+              'policy_access':policy_access, 'policy_seen':context=='full'}
     started = time.monotonic()
     try:
         for _ in range(max_steps):
             payload = {'instructions': CONTRACT, 'clock': clock, 'request': request,
                        'documents': documents if context == 'full' else None,
                        'history': history}
+            if policy_access == 'required':
+                payload['instructions'] += ('\nBefore refunding or finishing, consult the current policy. '
+                    'When documents are absent, use search first. The environment rejects decisions '
+                    'until policy has been supplied. Order lookup and clarification remain available.\n')
             prompt = json.dumps(payload, sort_keys=True)
             trace = {'prompt': prompt, 'prompt_sha256': hashlib.sha256(prompt.encode()).hexdigest()}
             traces.append(trace)
@@ -75,6 +82,8 @@ def run_episode(model, *, request, orders, documents, clock, replies, context='f
                 if checkpoint is not None:
                     checkpoint('call_exit', deepcopy(trace))
             try:
+                if policy_access == 'required' and not report['policy_seen'] and tool in ('refund', 'finish'):
+                    raise ValueError('search current policy before refunding or finishing')
                 if tool == 'finish':
                     if answer['decision'] not in ('refunded', 'declined', 'information'):
                         raise ValueError('unsupported final decision')
@@ -84,6 +93,7 @@ def run_episode(model, *, request, orders, documents, clock, replies, context='f
                     observation = store.lookup(answer['order_id'])
                 elif tool == 'search':
                     observation = search_documents(documents, answer['query'])
+                    report['policy_seen'] = bool(observation)
                 elif tool == 'refund':
                     observation = store.refund(answer['order_id'], answer['amount_cents'])
                 else:
