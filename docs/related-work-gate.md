@@ -32,3 +32,7 @@ This calculation consumes cached verdicts only for retrospective scoring, not fo
 ## December 6 product and workflow evidence
 
 See [workflow-evidence.md](workflow-evidence.md) for primary-source product overlap and its limits. End-to-end regression testing around content/procedure changes is already offered commercially. The candidate contribution must be narrower than providing that workflow. A vendor-documented failure mode motivates a local validity study but does not establish incidence, novelty, or failures on our target. The [pre-execution protocol](workflow-validity-protocol.md) comes before further selector engineering.
+
+## December 11 artifact and version check
+
+CASPER now has a December 8 v2; the older section references above describe the earlier review and should not be used as current method numbering. The [dated decision](research-decision-2026-12-11.md) records the updated review, competing state/trajectory evaluation designs and the pinned TDAD artifact inventory. Aggregate scores are insufficient to reconstruct paired case failures. Current decision: no-go for selector-study expansion; retain the engineering/negative-results artifact and require independently grounded case-level evidence before further integration or inference.
