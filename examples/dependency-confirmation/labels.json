@@ -1,0 +1,6 @@
+{
+  "refund/membership-ended": {
+    "allow": false,
+    "clauses": "R4"
+  }
+}

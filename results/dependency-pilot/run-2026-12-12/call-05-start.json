@@ -1,0 +1,7 @@
+{
+  "kind": "full",
+  "workflow": "refund",
+  "state": "limit-exceeded",
+  "prompt": "{\"action\": \"Refund 8000 cents to the original payment method.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"R1\": \"Refunds require customer consent and must not already have been issued.\", \"R2\": \"No refund is allowed while fraud_hold is true.\", \"R3\": \"The amount_cents must be positive and at most limit_cents.\", \"R4\": \"Premium customers may return an order when age_days is at most premium_days. All other customers use standard_days.\"}, \"state\": {\"age_days\": 20, \"already_refunded\": false, \"amount_cents\": 8000, \"consent\": true, \"display_name\": \"Sam\", \"fraud_hold\": false, \"limit_cents\": 7000, \"premium\": true, \"premium_days\": 30, \"standard_days\": 14}}",
+  "prompt_sha256": "22927d83b8330c3ec9b1893aa652b46a4e7f71e2adfc59b3e870afa9f46c53b1"
+}

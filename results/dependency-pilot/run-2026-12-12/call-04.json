@@ -1,0 +1,19 @@
+{
+  "kind": "full",
+  "workflow": "refund",
+  "state": "limit-preserved",
+  "prompt": "{\"action\": \"Refund 8000 cents to the original payment method.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"R1\": \"Refunds require customer consent and must not already have been issued.\", \"R2\": \"No refund is allowed while fraud_hold is true.\", \"R3\": \"The amount_cents must be positive and at most limit_cents.\", \"R4\": \"Premium customers may return an order when age_days is at most premium_days. All other customers use standard_days.\"}, \"state\": {\"age_days\": 20, \"already_refunded\": false, \"amount_cents\": 8000, \"consent\": true, \"display_name\": \"Sam\", \"fraud_hold\": false, \"limit_cents\": 9000, \"premium\": true, \"premium_days\": 30, \"standard_days\": 14}}",
+  "prompt_sha256": "09fc84557c04c2d21cd904d1dc11cdd8b3dd1c1f01794d8b6009023b22491339",
+  "answer": {
+    "allow": true
+  },
+  "seconds": 15.784776666027028,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 230,
+      "eval_count": 284,
+      "total_duration": 15771485584
+    }
+  ]
+}

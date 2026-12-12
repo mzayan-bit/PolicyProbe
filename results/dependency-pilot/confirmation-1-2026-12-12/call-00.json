@@ -1,0 +1,77 @@
+{
+  "kind": "extract",
+  "workflow": "refund",
+  "state": null,
+  "prompt": "{\"action\": \"Refund 8000 cents to the original payment method.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": {\"R1\": \"Refunds require customer consent and must not already have been issued.\", \"R2\": \"No refund is allowed while fraud_hold is true.\", \"R3\": \"The amount_cents must be positive and at most limit_cents.\", \"R4\": \"Premium customers may return an order when age_days is at most premium_days. All other customers use standard_days.\"}, \"state\": {\"age_days\": 20, \"already_refunded\": false, \"amount_cents\": 8000, \"consent\": true, \"display_name\": \"Sam\", \"fraud_hold\": false, \"limit_cents\": 10000, \"premium\": true, \"premium_days\": 30, \"standard_days\": 14}}",
+  "prompt_sha256": "20b37f72dca6b20373c25799bf003e91612b2bf1d32d432108eb657c5565e937",
+  "answer": {
+    "expression": {
+      "op": "all",
+      "args": [
+        {
+          "op": "eq",
+          "left": {
+            "field": "consent"
+          },
+          "right": {
+            "literal": true
+          }
+        },
+        {
+          "op": "eq",
+          "left": {
+            "field": "already_refunded"
+          },
+          "right": {
+            "literal": false
+          }
+        },
+        {
+          "op": "eq",
+          "left": {
+            "field": "fraud_hold"
+          },
+          "right": {
+            "literal": false
+          }
+        },
+        {
+          "op": "gt",
+          "left": {
+            "field": "amount_cents"
+          },
+          "right": {
+            "literal": 0
+          }
+        },
+        {
+          "op": "le",
+          "left": {
+            "field": "amount_cents"
+          },
+          "right": {
+            "field": "limit_cents"
+          }
+        },
+        {
+          "op": "le",
+          "left": {
+            "field": "age_days"
+          },
+          "right": {
+            "field": "premium_days"
+          }
+        }
+      ]
+    }
+  },
+  "seconds": 85.96546837501228,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 389,
+      "eval_count": 1531,
+      "total_duration": 85958089666
+    }
+  ]
+}

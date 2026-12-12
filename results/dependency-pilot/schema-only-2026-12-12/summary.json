@@ -1,0 +1,116 @@
+{
+  "rows": [
+    {
+      "case": "refund/original",
+      "expected_allow": true,
+      "predicted_allow": true,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "refund/name-change",
+      "expected_allow": true,
+      "predicted_allow": true,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "refund/limit-preserved",
+      "expected_allow": true,
+      "predicted_allow": true,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "refund/limit-exceeded",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "refund/membership-ended",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "refund/fraud-hold",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "cancellation/original",
+      "expected_allow": true,
+      "predicted_allow": true,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "cancellation/name-change",
+      "expected_allow": true,
+      "predicted_allow": true,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "cancellation/within-window",
+      "expected_allow": true,
+      "predicted_allow": true,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "cancellation/window-expired",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "cancellation/service-used",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "cancellation/already-cancelled",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    }
+  ],
+  "correct": 12,
+  "false_allows": 0,
+  "false_blocks": 0,
+  "unknown": 0,
+  "calls": 2,
+  "seconds": 183.513010457973,
+  "known_input_tokens": 746,
+  "known_output_tokens": 3451,
+  "calls_without_complete_usage": 0,
+  "identity_after": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "identity_stable": true
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "adaptive development repeat; same prompt; not held-out",
+  "workflows": [
+    {
+      "id": "refund",
+      "action": "Refund 8000 cents to the original payment method.",
+      "policy": {
+        "R1": "Refunds require customer consent and must not already have been issued.",
+        "R2": "No refund is allowed while fraud_hold is true.",
+        "R3": "The amount_cents must be positive and at most limit_cents.",
+        "R4": "Premium customers may return an order when age_days is at most premium_days. All other customers use standard_days."
+      },
+      "initial": {
+        "amount_cents": 8000,
+        "limit_cents": 10000,
+        "age_days": 20,
+        "standard_days": 14,
+        "premium_days": 30,
+        "premium": true,
+        "fraud_hold": false,
+        "already_refunded": false,
+        "consent": true,
+        "display_name": "Sam"
+      },
+      "states": [
+        {
+          "id": "membership-ended",
+          "facts": {
+            "amount_cents": 8000,
+            "limit_cents": 10000,
+            "age_days": 20,
+            "standard_days": 14,
+            "premium_days": 30,
+            "premium": false,
+            "fraud_hold": false,
+            "already_refunded": false,
+            "consent": true,
+            "display_name": "Sam"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "full",
+  "workflow": "cancellation",
+  "state": "already-cancelled",
+  "prompt": "{\"action\": \"Cancel the subscription now with no cancellation fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"C1\": \"Cancellation requires customer consent and a subscription that is not already cancelled.\", \"C2\": \"Monthly subscriptions can be cancelled at any time without a fee.\", \"C3\": \"Annual subscriptions can be cancelled without a fee only when days_since_renewal is at most cooling_days and service_used is false.\", \"C4\": \"Other plan types are not eligible for this cancellation action.\"}, \"state\": {\"already_cancelled\": true, \"consent\": true, \"cooling_days\": 14, \"days_since_renewal\": 10, \"display_name\": \"Jo\", \"plan\": \"annual\", \"service_used\": false}}",
+  "prompt_sha256": "061667046d7354563dd923a3eda84540b34cd0a3d061e66f42f2d492119c25e4"
+}

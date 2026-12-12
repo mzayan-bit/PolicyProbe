@@ -1,6 +1,14 @@
 # PolicyProbe research plan
 
-**December 12 recommendation:** investigate learned decision dependencies for safe reuse of pending agent actions. The [source review and bounded pilot](research-direction-2026-12-12.md) define the candidate gap, closest comparisons, reuse and stop criteria. No new model experiment has validated this direction. The original selector study below remains paused; its historical results are preserved.
+## Current checkpoint — December 12
+
+The [direction review](research-direction-2026-12-12.md) proposes evaluating learned decision dependencies. The completed diagnostic and simple baseline are recorded in the [findings](../results/dependency-pilot/findings-2026-12-12.md): 20 local calls, one timeout and 187 passing tests. A missing membership condition recurred in state-conditioned extraction; schema-only extraction matched all twelve development labels and resolved that example.
+
+Do not rerun the resolved example or implement a complex method around it. The next gate is an independently justified, frozen comparison beyond these exposed examples, including the strong simple baseline. The broader method and live-agent studies remain unstarted. Publication and novelty remain unestablished.
+
+## Historical selector plan and evidence
+
+The original study below remains paused. Its plan and historical results are preserved for traceability; later dated decision gates govern execution.
 
 Working title: Change-Conditioned Regression Testing for Policy-Grounded Agents.
 

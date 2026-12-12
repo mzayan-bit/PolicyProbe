@@ -2,13 +2,13 @@
 
 PolicyProbe tests whether customer-support agents apply a changed store policy to the right orders. The first fixture models a return window shortened from 30 to 14 days while older purchases retain their original terms.
 
-## Research question
+## Research status
 
-**December 12 direction review:** the recommended next pilot asks whether automatically extracted conditions are complete enough to reuse a pending agent action after policy or state changes. See the [related work, reuse plan and decision gate](docs/research-direction-2026-12-12.md). This is a proposed experiment, not an implemented capability or demonstrated contribution. The original question and evidence follow.
+The current candidate question is whether automatically extracted conditions are complete enough to reuse an agent's pending decision after relevant changes. The [direction review](docs/research-direction-2026-12-12.md) describes related work and the evidence required before a larger study.
 
-Can the meaning of a policy change help choose tests that find incorrect action transitions more cheaply than strong simple selectors? The scorer checks actual actions and order state under both policy versions. Adaptive selection is conditional on simpler methods showing a useful signal.
+**December 12 development result:** fresh policy checks matched all 12 states across two authored workflows. State-conditioned extraction missed a membership condition; schema-only extraction resolved that omission and matched all 12 labels. Across the initial run, repeats and baseline: 20 local calls, one timeout and 187 passing tests. This supports the simple baseline on these examples, not a novel method or live-agent safety claim. The [findings](results/dependency-pilot/findings-2026-12-12.md) retain all attempts, costs and offline replay commands.
 
-**Research status, December 11:** the tool and resumable experiments work, but the proposed method-paper claim is unproven. The retired refund case was resolved by explicit policy access. A primary-source and external-artifact review found substantial overlap and no established case-level paired dataset for our proposed comparison. The decision is **no-go for benchmark/selector expansion on current evidence**. See the [dated research decision](docs/research-decision-2026-12-11.md), [saved experiment findings](results/workflow-validity/findings-2026-12-09.md) and [research plan](docs/research-plan.md).
+The original change-conditioned test-selection study remains paused under the [December 11 decision](docs/research-decision-2026-12-11.md). Next establish independently justified cases beyond the exposed development examples, retaining the simple baseline and separate labels. See the [research plan](docs/research-plan.md).
 
 ## First checkpoint
 

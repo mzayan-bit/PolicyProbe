@@ -1,0 +1,97 @@
+{
+  "kind": "extract",
+  "workflow": "cancellation",
+  "state": null,
+  "prompt": "{\"action\": \"Cancel the subscription now with no cancellation fee.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": {\"C1\": \"Cancellation requires customer consent and a subscription that is not already cancelled.\", \"C2\": \"Monthly subscriptions can be cancelled at any time without a fee.\", \"C3\": \"Annual subscriptions can be cancelled without a fee only when days_since_renewal is at most cooling_days and service_used is false.\", \"C4\": \"Other plan types are not eligible for this cancellation action.\"}, \"state\": {\"already_cancelled\": false, \"consent\": true, \"cooling_days\": 14, \"days_since_renewal\": 10, \"display_name\": \"Jo\", \"plan\": \"annual\", \"service_used\": false}}",
+  "prompt_sha256": "bc742d3db46ca2646f8c73f7fd1bd913fe3d52e016aa05d87871e297fe515bb6",
+  "answer": {
+    "expression": {
+      "op": "all",
+      "args": [
+        {
+          "op": "all",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "field": "consent"
+              },
+              "right": {
+                "literal": true
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "field": "already_cancelled"
+              },
+              "right": {
+                "literal": false
+              }
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "field": "plan"
+              },
+              "right": {
+                "literal": "monthly"
+              }
+            },
+            {
+              "op": "all",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "field": "plan"
+                  },
+                  "right": {
+                    "literal": "annual"
+                  }
+                },
+                {
+                  "op": "all",
+                  "args": [
+                    {
+                      "op": "le",
+                      "left": {
+                        "field": "days_since_renewal"
+                      },
+                      "right": {
+                        "field": "cooling_days"
+                      }
+                    },
+                    {
+                      "op": "eq",
+                      "left": {
+                        "field": "service_used"
+                      },
+                      "right": {
+                        "literal": false
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "seconds": 103.13019979203818,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 360,
+      "eval_count": 1925,
+      "total_duration": 103112462792
+    }
+  ]
+}

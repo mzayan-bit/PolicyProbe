@@ -5,6 +5,7 @@ import pytest
 
 from policyprobe.dependencies import evaluate
 from policyprobe.dependency_pilot import prompt_for, run, schedule, summarize
+from policyprobe.dependency_audit import audit
 
 
 def cmp(field, op, value):
@@ -104,3 +105,24 @@ def test_error_gate_preserves_attempts_and_refuses_overwrite(tmp_path):
     with pytest.raises(FileExistsError):
         run(client, Path('examples/dependency-pilot'), output)
     assert client.calls == 10
+
+
+def test_offline_audit_detects_changed_prompt_and_score(tmp_path):
+    output = tmp_path/'run'
+    dataset = Path('examples/dependency-pilot')
+    run(BrokenModel(), dataset, output)
+    assert audit(output, dataset)['scores_reproduced']
+    target = output/'call-00.json'
+    original = target.read_text()
+    changed = json.loads(original)
+    changed['prompt'] += 'modified'
+    target.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match='prompt'):
+        audit(output, dataset)
+    target.write_text(original)
+    target = output/'summary.json'
+    changed = json.loads(target.read_text())
+    changed['false_allows'] = 99
+    target.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match='scores'):
+        audit(output, dataset)

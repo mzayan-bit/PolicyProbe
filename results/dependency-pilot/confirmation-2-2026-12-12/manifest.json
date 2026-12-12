@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-12-12T10:26:12.352927+00:00",
+  "identity_before": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "configuration": {
+    "endpoint": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "num_predict": 2048
+    },
+    "timeout_seconds": 120,
+    "think": true
+  },
+  "input_hashes": {
+    "inputs.json": "a2fd97d95dad8cd5fcb667d5a2d7de8d58e6269210785c3de622e3c57f56343d",
+    "labels.json": "849e7d7a54c16693573cb28f07d955cc50b15d41be843b90a5bfd2f6681fadb4"
+  },
+  "source_hashes": {
+    "dependencies.py": "32b26001fa9fa9bb6a87ffc9c58f9becc3510851b4e56b79753aa67936064229",
+    "dependency_pilot.py": "04a6448e6d84d116ac34fbe88c829302568f543c83b8bf4a9ab48f25c78de2d7",
+    "local_model.py": "78e3d7abf938bc20e34257746a8a29d1f0f8e051736599d3cd79abb5b69d2155",
+    "output.py": "b09076774b3338cd75d9584b2c140964bf02347b16307824652f2ec69c57d8a9"
+  },
+  "schedule": [
+    [
+      "extract",
+      "refund",
+      null
+    ],
+    [
+      "full",
+      "refund",
+      "membership-ended"
+    ]
+  ]
+}
