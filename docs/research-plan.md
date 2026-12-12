@@ -1,5 +1,7 @@
 # PolicyProbe research plan
 
+**December 12 recommendation:** investigate learned decision dependencies for safe reuse of pending agent actions. The [source review and bounded pilot](research-direction-2026-12-12.md) define the candidate gap, closest comparisons, reuse and stop criteria. No new model experiment has validated this direction. The original selector study below remains paused; its historical results are preserved.
+
 Working title: Change-Conditioned Regression Testing for Policy-Grounded Agents.
 
 Revised December 6, 2026. This research plan supersedes release-driven priorities. Later dated decision gates supersede the original expansion sequence. Actual local-model development runs are recorded below; publication claims still require stronger evidence and label validation.

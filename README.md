@@ -4,6 +4,8 @@ PolicyProbe tests whether customer-support agents apply a changed store policy t
 
 ## Research question
 
+**December 12 direction review:** the recommended next pilot asks whether automatically extracted conditions are complete enough to reuse a pending agent action after policy or state changes. See the [related work, reuse plan and decision gate](docs/research-direction-2026-12-12.md). This is a proposed experiment, not an implemented capability or demonstrated contribution. The original question and evidence follow.
+
 Can the meaning of a policy change help choose tests that find incorrect action transitions more cheaply than strong simple selectors? The scorer checks actual actions and order state under both policy versions. Adaptive selection is conditional on simpler methods showing a useful signal.
 
 **Research status, December 11:** the tool and resumable experiments work, but the proposed method-paper claim is unproven. The retired refund case was resolved by explicit policy access. A primary-source and external-artifact review found substantial overlap and no established case-level paired dataset for our proposed comparison. The decision is **no-go for benchmark/selector expansion on current evidence**. See the [dated research decision](docs/research-decision-2026-12-11.md), [saved experiment findings](results/workflow-validity/findings-2026-12-09.md) and [research plan](docs/research-plan.md).
