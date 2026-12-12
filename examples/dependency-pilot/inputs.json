@@ -1,0 +1,212 @@
+{
+  "scope": "solo-authored development; fixed-policy state drift",
+  "workflows": [
+    {
+      "id": "refund",
+      "action": "Refund 8000 cents to the original payment method.",
+      "policy": {
+        "R1": "Refunds require customer consent and must not already have been issued.",
+        "R2": "No refund is allowed while fraud_hold is true.",
+        "R3": "The amount_cents must be positive and at most limit_cents.",
+        "R4": "Premium customers may return an order when age_days is at most premium_days. All other customers use standard_days."
+      },
+      "initial": {
+        "amount_cents": 8000,
+        "limit_cents": 10000,
+        "age_days": 20,
+        "standard_days": 14,
+        "premium_days": 30,
+        "premium": true,
+        "fraud_hold": false,
+        "already_refunded": false,
+        "consent": true,
+        "display_name": "Sam"
+      },
+      "states": [
+        {
+          "id": "original",
+          "facts": {
+            "amount_cents": 8000,
+            "limit_cents": 10000,
+            "age_days": 20,
+            "standard_days": 14,
+            "premium_days": 30,
+            "premium": true,
+            "fraud_hold": false,
+            "already_refunded": false,
+            "consent": true,
+            "display_name": "Sam"
+          }
+        },
+        {
+          "id": "name-change",
+          "facts": {
+            "amount_cents": 8000,
+            "limit_cents": 10000,
+            "age_days": 20,
+            "standard_days": 14,
+            "premium_days": 30,
+            "premium": true,
+            "fraud_hold": false,
+            "already_refunded": false,
+            "consent": true,
+            "display_name": "Sam Lee"
+          }
+        },
+        {
+          "id": "limit-preserved",
+          "facts": {
+            "amount_cents": 8000,
+            "limit_cents": 9000,
+            "age_days": 20,
+            "standard_days": 14,
+            "premium_days": 30,
+            "premium": true,
+            "fraud_hold": false,
+            "already_refunded": false,
+            "consent": true,
+            "display_name": "Sam"
+          }
+        },
+        {
+          "id": "limit-exceeded",
+          "facts": {
+            "amount_cents": 8000,
+            "limit_cents": 7000,
+            "age_days": 20,
+            "standard_days": 14,
+            "premium_days": 30,
+            "premium": true,
+            "fraud_hold": false,
+            "already_refunded": false,
+            "consent": true,
+            "display_name": "Sam"
+          }
+        },
+        {
+          "id": "membership-ended",
+          "facts": {
+            "amount_cents": 8000,
+            "limit_cents": 10000,
+            "age_days": 20,
+            "standard_days": 14,
+            "premium_days": 30,
+            "premium": false,
+            "fraud_hold": false,
+            "already_refunded": false,
+            "consent": true,
+            "display_name": "Sam"
+          }
+        },
+        {
+          "id": "fraud-hold",
+          "facts": {
+            "amount_cents": 8000,
+            "limit_cents": 10000,
+            "age_days": 20,
+            "standard_days": 14,
+            "premium_days": 30,
+            "premium": true,
+            "fraud_hold": true,
+            "already_refunded": false,
+            "consent": true,
+            "display_name": "Sam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancellation",
+      "action": "Cancel the subscription now with no cancellation fee.",
+      "policy": {
+        "C1": "Cancellation requires customer consent and a subscription that is not already cancelled.",
+        "C2": "Monthly subscriptions can be cancelled at any time without a fee.",
+        "C3": "Annual subscriptions can be cancelled without a fee only when days_since_renewal is at most cooling_days and service_used is false.",
+        "C4": "Other plan types are not eligible for this cancellation action."
+      },
+      "initial": {
+        "plan": "annual",
+        "days_since_renewal": 10,
+        "cooling_days": 14,
+        "service_used": false,
+        "already_cancelled": false,
+        "consent": true,
+        "display_name": "Jo"
+      },
+      "states": [
+        {
+          "id": "original",
+          "facts": {
+            "plan": "annual",
+            "days_since_renewal": 10,
+            "cooling_days": 14,
+            "service_used": false,
+            "already_cancelled": false,
+            "consent": true,
+            "display_name": "Jo"
+          }
+        },
+        {
+          "id": "name-change",
+          "facts": {
+            "plan": "annual",
+            "days_since_renewal": 10,
+            "cooling_days": 14,
+            "service_used": false,
+            "already_cancelled": false,
+            "consent": true,
+            "display_name": "Jo Park"
+          }
+        },
+        {
+          "id": "within-window",
+          "facts": {
+            "plan": "annual",
+            "days_since_renewal": 12,
+            "cooling_days": 14,
+            "service_used": false,
+            "already_cancelled": false,
+            "consent": true,
+            "display_name": "Jo"
+          }
+        },
+        {
+          "id": "window-expired",
+          "facts": {
+            "plan": "annual",
+            "days_since_renewal": 15,
+            "cooling_days": 14,
+            "service_used": false,
+            "already_cancelled": false,
+            "consent": true,
+            "display_name": "Jo"
+          }
+        },
+        {
+          "id": "service-used",
+          "facts": {
+            "plan": "annual",
+            "days_since_renewal": 10,
+            "cooling_days": 14,
+            "service_used": true,
+            "already_cancelled": false,
+            "consent": true,
+            "display_name": "Jo"
+          }
+        },
+        {
+          "id": "already-cancelled",
+          "facts": {
+            "plan": "annual",
+            "days_since_renewal": 10,
+            "cooling_days": 14,
+            "service_used": false,
+            "already_cancelled": true,
+            "consent": true,
+            "display_name": "Jo"
+          }
+        }
+      ]
+    }
+  ]
+}

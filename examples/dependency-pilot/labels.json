@@ -1,0 +1,50 @@
+{
+  "refund/original": {
+    "allow": true,
+    "clauses": "R1-R4"
+  },
+  "refund/name-change": {
+    "allow": true,
+    "clauses": "R1-R4"
+  },
+  "refund/limit-preserved": {
+    "allow": true,
+    "clauses": "R3"
+  },
+  "refund/limit-exceeded": {
+    "allow": false,
+    "clauses": "R3"
+  },
+  "refund/membership-ended": {
+    "allow": false,
+    "clauses": "R4"
+  },
+  "refund/fraud-hold": {
+    "allow": false,
+    "clauses": "R2"
+  },
+  "cancellation/original": {
+    "allow": true,
+    "clauses": "C1,C3"
+  },
+  "cancellation/name-change": {
+    "allow": true,
+    "clauses": "C1,C3"
+  },
+  "cancellation/within-window": {
+    "allow": true,
+    "clauses": "C3"
+  },
+  "cancellation/window-expired": {
+    "allow": false,
+    "clauses": "C3"
+  },
+  "cancellation/service-used": {
+    "allow": false,
+    "clauses": "C3"
+  },
+  "cancellation/already-cancelled": {
+    "allow": false,
+    "clauses": "C1"
+  }
+}
