@@ -4,6 +4,22 @@ PolicyProbe tests whether customer-support agents apply a changed store policy t
 
 ## Research status
 
+**December 14 · Mixed policy structures.** Six policies, four checkpoints and 768 decisions. Balanced accuracy rose from 60.8% with one sufficient reason to 80.5% with several. In a separate 384-call study, 77 of 192 paired decisions changed when both the question and output key switched from allow to deny. The smaller checkpoint accounted for 66 changes. These studies assess decisions on synthetic inputs.
+
+[Short paper](paper/showcase/policyprobe.pdf) · [Results and limitations](paper/mixed-results.md) · [Evaluate your model](paper/structures-dataset.md) · [192 unlabeled prompts](paper/structures-inputs.csv) · [Offline replay](paper/artifact-guide.md)
+
+Verify 1,572 archived attempts across eight studies from a checkout with Python 3.11 or later.
+
+```sh
+python3 -I -B scripts/verify_evidence.py
+```
+
+**Controlled follow-up** — Across four checkpoints, direct questions with two sufficient reasons for the decision scored higher than those with one. For saved predicates, isolating each condition caught all 18 artificial omissions but retained the same five faulty model-generated rules as the overlapping checks. [Study report](paper/controlled-results.md) · [Decision tables](results/masking-2026-12-13/viewer.html) · [Paper draft](paper/draft.md)
+
+**December 13 replication** — On six new workflows, checking an approval and two targeted edits retained 17 rules that passed the remaining inputs. Random selection retained the same 17. The targeted check also admitted one faulty rule, versus 0.8 expected under random selection. [Results](paper/replication-results.md) · [Interactive viewer](results/replication-2026-12-13/viewer.html) · [Updated manuscript](paper/draft.md)
+
+**Earlier development study** — Out of 12 generated rules per format, 3 ordinary and 11 constrained rules executed. Only two constrained rules passed all examples, both on library renewal. The separate action controls failed the reliability check. See the [working paper](paper/draft.md), [offline reproduction](paper/README.md) and [prospective study design](paper/replication-plan.md).
+
 **December 13** — Can support agents safely reuse a saved decision? On one ineligible booking, swapping the JSON examples changed the action in all four matched blocks. Identical prompts gave consistent decisions. [Repeat study](results/action-repeats-2026-12-13/findings.md) · [Original controls](results/action-control-2026-12-13/findings.md) · [First pilot](results/cancellation-study/findings.md)
 
 The [rule tests](docs/rule-grid.md) found a saved booking rule that ignored flown segments. The [cost replay](docs/reuse-cost.md) found fresh decisions cheaper for one-off use in all four workflows. These are development findings on one local model. The [next comparison](docs/next-comparison.md) separates permission decisions from execution. Run `python -m policyprobe.research_replay` from the checkout root with the package installed to verify today's evidence offline.

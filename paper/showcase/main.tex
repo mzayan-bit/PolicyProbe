@@ -1,0 +1,146 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{booktabs,url,graphicx}
+\begin{document}
+\title{PolicyProbe: Decision Tables for Testing How Case Mix Changes Language Model Scores}
+\author{\IEEEauthorblockN{Working draft for author review}
+\IEEEauthorblockA{Author, affiliation and contact details pending confirmation}}
+\maketitle
+\begin{abstract}
+A test can credit a correct decision even when a system overlooks a decisive requirement. PolicyProbe pairs short policies with exhaustive Boolean decision tables. Testers can vary the number of sufficient reasons for the answer while keeping the policy and expected decision fixed. The core dataset contains 96 states across six policy structures, two fact orders and 768 local model responses. In a comparison balanced by policy, checkpoint, fact order and reference label, accuracy rose from 60.8\% with one sufficient reason to 80.5\% with several. The contrast remained positive in every policy but differed sharply between approvals and denials. In a separate crossover, changing the question and output key from allow to deny changed 77 of 192 normalized decisions, with 66 changes concentrated in one checkpoint. We provide an answer-free exchange format, an offline scorer, explicit failure records and sensitivity checks. The data help diagnose how test composition affects observed performance.
+\end{abstract}
+\begin{IEEEkeywords}
+policy testing, decision tables, language models, test selection
+\end{IEEEkeywords}
+
+\section{Motivation}
+A studio requires a signed agreement, either membership or a day ticket, and no suspension. A suspended member who has not signed must be denied. A system can reach the right decision by checking only the signature. A signed request from the same suspended member tests the suspension rule more directly. Both requests are legitimate tests, yet a suite dominated by the first kind can conceal an omission.
+
+PolicyProbe grew out of an analogous failure in a simulated review workflow. A model-generated predicate checked whether a reviewer authored a change or contributed commits. It omitted the base eligibility check. A denial combining all three disqualifications passed, whereas an ineligible reviewer who did neither exposed the error. How much can a test score change when several facts independently or jointly support the same decision? How can a second team reproduce that comparison without regenerating the original responses?
+
+Work on coverage-based policy testing already uses conditions and decisions to evaluate access rules~\cite{xu}. Multiple-proof reasoning~\cite{saha} studies alternative derivations. Diagnostic evaluation exposes shortcut behavior~\cite{mccoy}, and premise order can affect model responses~\cite{chen}. Our contribution is a finite, inspectable dataset linking policy text, minimal sufficient field sets, matched presentations and raw responses. The decision tables let researchers construct alternative suites without assuming that model explanations reveal the decision process.
+
+\section{Data construction}
+\subsection{Scope and reference decisions}
+We authored six fictional policies with four named Boolean facts apiece. Each permits enumeration of all 16 states. Conflicting inputs are included where the policy resolves the conflict. For instance, an event venue closure overrides an otherwise applicable exception. The six tables contain 37 permitted and 59 denied states. These counts characterize the design space rather than the prevalence of customer requests.
+
+\begin{table}[t]
+\caption{Core policies. Each row covers 16 states. The last column counts states with several sufficient reasons across both labels.}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy structure & Allow & Deny & Several\\
+\midrule
+Studio pass, overriding veto & 3 & 13 & 7\\
+Article, quorum and embargo & 4 & 12 & 6\\
+Course, alternative routes & 7 & 9 & 6\\
+Festival, branch and exemption & 12 & 4 & 8\\
+Delivery, exclusive choice & 6 & 10 & 4\\
+Event, ordered priorities & 5 & 11 & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each policy we recorded an explicit list of permitted state indices. A separate executable predicate reconstructed the labels before collection. A further test implementation checked each decision by named fields and recovered the sufficient sets by enumerating sets that intersect every change to an opposite-label state. These checks caught no disagreement across the 96 states. Authoring and checking used AI assistance. Independent human adjudication remains open.
+
+\subsection{What counts as a reason?}
+For a state $x$ and reference decision function $f$, a field set $S$ is sufficient if every state $z$ agreeing with $x$ on $S$ satisfies $f(z)=f(x)$. We keep $S$ only if no proper subset is sufficient. We enumerate all 16 field subsets, then count the surviving sets for each state. This counts minimal sufficient sets even when they overlap or differ in size.
+
+For the suspended member without a signature, either suspension alone or the missing signature alone forces denial. For a signed and unsuspended member holding a day ticket, two sufficient sets share the signature and suspension fields. One adds membership, the other adds the ticket. Multiple reasons need not be independent, and one reason may require several facts. Nothing in the prompt names the sufficient sets.
+
+\subsection{Collection and integrity}
+We ran Qwen3 8B with thinking disabled, Granite 3.3 2B, Qwen2.5 1.5B and Qwen2.5 3B on a local Ollama endpoint. Model digests and settings accompany each run. We used JSON mode, temperature zero, a ceiling of 512 generated tokens and a 90-second request timeout. Each call used a fresh chat. Each checkpoint received 96 states twice, once with the fact keys in the authored order and once reversed. A hash-based permutation ordered the states. We alternated first presentation and switched the order after 96 calls. Policy text and true-first response examples stayed fixed.
+
+The local manifest fixed the inputs, analysis code, model identities and schedule before collection. It records an internal freeze without public preregistration. We retained all attempts without replacement. The parser requires exactly one Boolean field. Unknown responses count as incorrect for accuracy. Pairwise disagreement uses only pairs with two valid answers.
+
+\section{Evaluation and results}
+\subsection{A balanced comparison}
+For each policy, checkpoint, fact order and reference label, we computed mean correctness separately among states with one versus several sufficient sets. Each of the 96 strata contained both groups. We averaged each group's accuracy over strata with equal weights and subtracted the one-reason score from the several-reason score. This prevents a system that always denies requests from gaining an advantage simply because denials are more frequent.
+
+\begin{table}[t]
+\caption{Balanced accuracy by structure, in percent. Differences use unrounded rates and are in percentage points.}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Structure & One & Several & Difference\\
+\midrule
+Veto & 73.7 & 87.5 & +13.8\\
+Quorum & 59.5 & 76.3 & +16.7\\
+Alternative routes & 52.1 & 88.8 & +36.7\\
+Conditional branch & 62.5 & 74.0 & +11.5\\
+Exclusive choice & 58.6 & 68.8 & +10.2\\
+Priority list & 58.3 & 87.5 & +29.2\\
+\midrule
+Equal-weight mean & 60.8 & 80.5 & +19.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Errors and sensitivity}
+Of 768 calls, 528 were correct, 19 incorrectly approved a request, 145 incorrectly denied it and 76 were unknown. The unknowns comprised 44 truncated outputs, 18 invalid answers and 14 server errors. The last group had no token counts. Qwen2.5 3B accounted for 74 unknowns. Among the 338 complete presentation pairs, 28 changed decisions. Six of 48 checkpoint--policy--order tables were constant and two were entirely correct. Single observations cannot separate order effects from run variability.
+
+The balanced accuracy gap was positive for all six structures. Dropping one policy at a time gave gaps from 16.3 to 20.9 points. Matching the size of the shortest sufficient set within each stratum retained 94 of 96 states and yielded a 20.7-point gap. In a post hoc check limited to the two checkpoints with no unknowns, the gap was 16.7 points. Assigning every unknown one-reason response a correct answer and every unknown multiple-reason response an incorrect answer still gave a 13.4-point difference. The reverse assignment gave 28.6 points. These bounds describe sensitivity to missing outcomes, without estimating population uncertainty.
+
+\subsection{Separating decision directions}
+An exploratory split showed 41.1\% versus 79.9\% accuracy on eligible states and 80.4\% versus 81.0\% on ineligible states. This asymmetry prompted a separate response-polarity study.
+
+\begin{table}[t]
+\caption{Paired question wording. Each row uses the same 96 states. Errors are counts after mapping answers to permissions.}
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Checkpoint & Ask & Correct & False allow & False deny\\
+\midrule
+Qwen3 8B & Allow & 88 & 6 & 2\\
+ & Deny & 87 & 9 & 0\\
+Qwen2.5 1.5B & Allow & 65 & 1 & 30\\
+ & Deny & 47 & 43 & 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We selected the two checkpoints with complete responses in the original run. For each of the 96 states we used the original forward presentation twice per checkpoint. One question requested an allow Boolean. The other asked for a deny Boolean, which we inverted before scoring. We alternated the first question and switched after 96 calls. The 384 follow-up calls all returned valid answers. This contrast changes the wording and output key together.
+
+All 192 new allow answers reproduced the earlier forward decisions. Switching the question changed 77 of 192 normalized answers. Qwen2.5 1.5B accounted for 66 changes, all toward approval. Qwen3 8B changed 11 answers, eight toward approval. On the latter checkpoint, total correct decisions differed by just one despite the 11 individual changes. Thus similar aggregate scores can mask different decisions on the same cases.
+
+The prespecified follow-up contrast subtracted the gap on ineligible cases from the gap on eligible cases. The aggregate contrast switched from $+13.3$ points for the allow question to $-19.1$ for the deny question. Only Qwen2.5 1.5B exhibited a sign change individually. The two checkpoints share a model family and the comparison reuses earlier policies. We cannot separate the effects of wording and key naming, or infer general sensitivity to negation.
+
+
+\section{Using the dataset}
+The source checkout includes authored facts and policies, exact prompts, a reference scorer, SHA-256 identities, paired decisions and failure records. Each numbered start file holds the request. A matching response file includes the attempt index, duration, available usage and parsed result or error. The manifest joins indices to the checkpoint, policy, state and presentation order. The end record identifies the response files by digest.
+
+The exchange CSV contains 192 rows for one system with a prompt hash, full JSON prompt and blank answer. A user submits each prompt independently, records allow, deny or unknown, and runs the offline scorer. The scorer rejects missing, duplicate or altered prompts. A diagnostic always-deny system scores 118/192 raw, but exactly 50\% in each balanced group. Researchers can replace this baseline with another agent or vary which states enter an evaluation. Public answer keys should be isolated from systems under test.
+
+\subsection{A reproducible disagreement}
+Consider the article policy with no approvals and no embargo. This case must be denied because it lacks a quorum. In the follow-up directory, files 038 and 134 record the Qwen3 responses for this state. Both outputs contain the Boolean false. The first rejects permission, while the second rejects the statement that the request should be denied. An evaluator comparing raw Boolean values would miss the disagreement. Keeping the question, key and normalized decision permits an independent check.
+
+A researcher can use this pair to test whether a new model behaves consistently under logically complementary questions. The original experiment supplies a further control by repeating the forward allow question. It does not repeat the deny question. A replication could cross both wordings with a neutral output key and repeat each prompt on different seeds.
+
+\subsection{Replay and extension}
+The verifier reconstructs prompts, hashes input and response files, checks recorded model identities, and compares the recomputed metrics with archived summaries. Offline replay uses Python 3.11 or later and its standard library. It requires neither model weights nor an inference server. Replaying the saved records establishes their internal consistency. Regenerating them can yield different outputs.
+
+For a new policy, a contributor supplies an ordered list of facts, a decision rule and a reference list of allowed states. Each state index is the integer represented by the four fact bits in order. A second checker should derive the decision using the named fields and review whether every state is meaningful. Exhaustive enumeration limits the workflow to small domains. Sampling larger domains would also require revisiting which sufficient sets can be verified.
+
+The full archive also contains development studies of generated predicates. In one comparison across six other policy adaptations, three selected checks retained 17 grid-correct predicates and one faulty predicate. Uniform choice at the same budget retained the same 17 and an expected 0.8 faulty predicates. An apparent advantage on a small development set therefore did not establish a general selection strategy. The development data are separate from the 768 core calls.
+
+\section{Limitations and next steps}
+The policies are small authored truth tables with no distributional guarantees. Several shortcuts can score well. A system checking one of three conditions sees a decisive fact in one third of all isolated changes and two thirds of all double changes. A positive gap alone cannot establish a reasoning mechanism. In the mixed policies, the matched groups can also differ in which facts and values appear. We sampled one response per presentation and used four local checkpoints from two model families. We make no population significance claims.
+
+The current dataset evaluates decisions under fixed policy text. Future extensions should collect independently authored policies, repeat unchanged prompts and evaluate interactions with actual tool execution.
+
+\section*{Artifact availability}
+The development repository is available at
+\begin{center}
+\url{https://github.com/mzayan-bit/PolicyProbe}
+\end{center}
+\noindent The accompanying source snapshot includes offline replay instructions and the CSV exchange. A persistent identifier and redistribution licenses are pending author review.
+
+\section*{Acknowledgment}
+OpenAI Codex and ChatGPT assisted throughout the study with question design, synthetic fixtures, software, analysis, literature review and manuscript drafting. The evaluated Qwen and Granite checkpoints generated experimental responses. Human author verification is pending.
+
+\begin{thebibliography}{4}
+\bibitem{xu} D. Xu, R. Shrestha, and N. Shen, Automated coverage-based testing of XACML policies, \emph{Proc. SACMAT}, 2018, pp. 3--14.
+\bibitem{saha} S. Saha, P. Yadav, and M. Bansal, multiPRover: Generating multiple proofs for improved interpretability in rule reasoning, \emph{Proc. NAACL}, 2021.
+\bibitem{mccoy} T. McCoy, E. Pavlick, and T. Linzen, Right for the wrong reasons: Diagnosing syntactic heuristics in natural language inference, \emph{Proc. ACL}, 2019.
+\bibitem{chen} X. Chen, R. A. Chi, X. Wang, and D. Zhou, Premise order matters in reasoning with large language models, \emph{Proc. ICML}, 2024.
+\end{thebibliography}
+\end{document}
