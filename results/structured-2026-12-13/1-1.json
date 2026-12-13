@@ -1,0 +1,51 @@
+{
+  "model": "qwen2.5:3b",
+  "case": "library",
+  "kind": "types",
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 323,
+      "eval_count": 139,
+      "total_duration": 3687029375
+    }
+  ],
+  "done_reason": "stop",
+  "content": "{\n  \"expression\": {\n    \"op\": \"any\",\n    \"args\": [\n      {\n        \"op\": \"eq\",\n        \"left\": {\n          \"field\": \"count\"\n        },\n        \"right\": {\n          \"literal\": 0\n        }\n      },\n      {\n        \"op\": \"eq\",\n        \"left\": {\n          \"field\": \"express\"\n        },\n        \"right\": {\n          \"literal\": false\n        }\n      },\n      {\n        \"op\": \"ne\",\n        \"left\": {\n          \"field\": \"hold\"\n        },\n        \"right\": {\n          \"literal\": true\n        }\n      }\n    ]\n  }\n}",
+  "answer": {
+    "expression": {
+      "op": "any",
+      "args": [
+        {
+          "op": "eq",
+          "left": {
+            "field": "count"
+          },
+          "right": {
+            "literal": 0
+          }
+        },
+        {
+          "op": "eq",
+          "left": {
+            "field": "express"
+          },
+          "right": {
+            "literal": false
+          }
+        },
+        {
+          "op": "ne",
+          "left": {
+            "field": "hold"
+          },
+          "right": {
+            "literal": true
+          }
+        }
+      ]
+    }
+  },
+  "result": true,
+  "seconds": 3.6875650840229355
+}

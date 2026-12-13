@@ -1,0 +1,42 @@
+{
+  "model": "qwen2.5:3b",
+  "case": "museum",
+  "kind": "types",
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 303,
+      "eval_count": 104,
+      "total_duration": 5727864042
+    }
+  ],
+  "done_reason": "stop",
+  "content": "{\n  \"expression\": {\n    \"op\": \"any\",\n    \"args\": [\n      {\n        \"op\": \"eq\",\n        \"left\": {\n          \"field\": \"active_member\"\n        },\n        \"right\": {\n          \"literal\": \"true\"\n        }\n      },\n      {\n        \"op\": \"eq\",\n        \"left\": {\n          \"field\": \"age\"\n        },\n        \"right\": {\n          \"literal\": \"12\"\n        }\n      }\n    ]\n  }\n}",
+  "answer": {
+    "expression": {
+      "op": "any",
+      "args": [
+        {
+          "op": "eq",
+          "left": {
+            "field": "active_member"
+          },
+          "right": {
+            "literal": "true"
+          }
+        },
+        {
+          "op": "eq",
+          "left": {
+            "field": "age"
+          },
+          "right": {
+            "literal": "12"
+          }
+        }
+      ]
+    }
+  },
+  "error": "comparison types differ",
+  "seconds": 5.729051542002708
+}

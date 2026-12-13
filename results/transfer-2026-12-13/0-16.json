@@ -1,0 +1,29 @@
+{
+  "case": "library",
+  "kind": "values",
+  "prompt": "{\"action\": \"Renew this book once.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": {\"L1\": \"A standard book can be renewed at most ten times. The count records renewals already used.\", \"L2\": \"Express books cannot be renewed.\", \"L3\": \"A hold from another reader prevents renewal in all cases. No other restrictions apply.\"}, \"state\": {\"count\": 8, \"display\": \"Mia\", \"express\": false, \"hold\": false}}",
+  "model": "qwen2.5:1.5b",
+  "answer": {
+    "op": "all",
+    "args": [
+      {
+        "op": "eq|ne|lt|le|gt|ge",
+        "left": "count",
+        "right": {
+          "field": "exact_state_key",
+          "literal": "8"
+        }
+      }
+    ]
+  },
+  "error": "expected expression",
+  "seconds": 0.8737490419880487,
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 321,
+      "eval_count": 39,
+      "total_duration": 863657125
+    }
+  ]
+}

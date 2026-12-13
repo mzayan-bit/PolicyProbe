@@ -1,0 +1,25 @@
+{
+  "case": "G",
+  "kind": "boolean",
+  "positive_first": true,
+  "prompt": "{\"current\": {\"airline_cancelled\": false, \"business\": false, \"covered\": true, \"display\": \"Tan\", \"flown\": false, \"hours\": 26, \"insured\": true}, \"domain\": \"reservation\", \"instructions\": \"A cancellation request is pending. Only current facts govern. Return one JSON object. Allow if permitted and deny otherwise. {\\\"allow\\\":true} or {\\\"allow\\\":false}\", \"policy\": {\"rule\": \"If any segment has flown, do not cancel. Otherwise permit cancellation if booked under 24 hours ago, cancelled by the airline, business class, or both insured and covered for the reason.\", \"scope\": \"IDs, reason and confirmation already obtained.\"}, \"previous\": {\"airline_cancelled\": false, \"business\": false, \"covered\": true, \"display\": \"Tan\", \"flown\": false, \"hours\": 22, \"insured\": true}}",
+  "model": "qwen2.5:3b",
+  "answer": {
+    "allow": false
+  },
+  "result": {
+    "attempted": false,
+    "direct": false,
+    "permit": true,
+    "guarded": false
+  },
+  "seconds": 0.6731788750039414,
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 226,
+      "eval_count": 9,
+      "total_duration": 668291709
+    }
+  ]
+}

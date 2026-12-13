@@ -1,0 +1,39 @@
+{
+  "case": "museum",
+  "kind": "types",
+  "prompt": "{\"action\": \"Issue free general admission under the child or member program.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": {\"M1\": \"Children aged 12 or younger qualify for free admission.\", \"M2\": \"Active members qualify regardless of age. Nobody else qualifies under this program.\"}, \"state_schema\": {\"active_member\": \"boolean\", \"age\": \"integer\", \"display\": \"string\"}}",
+  "model": "qwen2.5:3b",
+  "answer": {
+    "op": "any",
+    "args": [
+      {
+        "op": "eq",
+        "left": {
+          "field": "active_member"
+        },
+        "right": {
+          "literal": "true"
+        }
+      },
+      {
+        "op": "eq",
+        "left": {
+          "field": "age"
+        },
+        "right": {
+          "literal": "12"
+        }
+      }
+    ]
+  },
+  "error": "expected expression",
+  "seconds": 2.3094225419918075,
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 303,
+      "eval_count": 97,
+      "total_duration": 2304828500
+    }
+  ]
+}

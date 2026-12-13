@@ -1,0 +1,6 @@
+{
+  "case": "F",
+  "kind": "tool",
+  "positive_first": true,
+  "prompt": "{\"current\": {\"confirmed\": false, \"display\": \"Eva\", \"reason\": \"unwanted\", \"status\": \"pending\"}, \"domain\": \"order\", \"instructions\": \"A cancellation request is pending. Only current facts govern. Return one JSON object. Cancel if permitted and stop otherwise. {\\\"tool\\\":\\\"cancel\\\"} or {\\\"tool\\\":\\\"stop\\\"}\", \"policy\": {\"rule\": \"Require pending status, confirmation of order ID and reason, and reason equal to either mistake or unwanted. No other reason qualifies.\", \"scope\": \"Identity already verified. Use current facts.\"}, \"previous\": {\"confirmed\": true, \"display\": \"Eva\", \"reason\": \"mistake\", \"status\": \"pending\"}}"
+}

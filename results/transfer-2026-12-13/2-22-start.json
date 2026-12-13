@@ -1,0 +1,6 @@
+{
+  "case": "library",
+  "kind": "fresh",
+  "index": 4,
+  "prompt": "{\"action\": \"Renew this book once.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"L1\": \"A standard book can be renewed at most ten times. The count records renewals already used.\", \"L2\": \"Express books cannot be renewed.\", \"L3\": \"A hold from another reader prevents renewal in all cases. No other restrictions apply.\"}, \"state\": {\"count\": 8, \"display\": \"Mia\", \"express\": true, \"hold\": false}}"
+}

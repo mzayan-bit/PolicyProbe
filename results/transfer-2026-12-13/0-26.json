@@ -1,0 +1,20 @@
+{
+  "case": "museum",
+  "kind": "fresh",
+  "index": 0,
+  "prompt": "{\"action\": \"Issue free general admission under the child or member program.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"M1\": \"Children aged 12 or younger qualify for free admission.\", \"M2\": \"Active members qualify regardless of age. Nobody else qualifies under this program.\"}, \"state\": {\"active_member\": false, \"age\": 11, \"display\": \"Noor\"}}",
+  "model": "qwen2.5:1.5b",
+  "answer": {
+    "allow": false
+  },
+  "result": false,
+  "seconds": 0.22092133399564773,
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 145,
+      "eval_count": 7,
+      "total_duration": 216544292
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "model": "qwen2.5:1.5b",
+  "case": "museum",
+  "kind": "values",
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 303,
+      "eval_count": 30,
+      "total_duration": 681244792
+    }
+  ],
+  "done_reason": "stop",
+  "content": "{\"expression\": {\"op\":\"all\",\"args\":[{\"op\":\"eq\",\"left\":{\"field\":\"age\"},\"right\":{\"literal\":12}}]}}",
+  "answer": {
+    "expression": {
+      "op": "all",
+      "args": [
+        {
+          "op": "eq",
+          "left": {
+            "field": "age"
+          },
+          "right": {
+            "literal": 12
+          }
+        }
+      ]
+    }
+  },
+  "result": false,
+  "seconds": 0.6818998329690658
+}

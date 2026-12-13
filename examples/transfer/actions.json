@@ -1,0 +1,6 @@
+{
+  "E":{"domain":"order","previous":{"confirmed":true,"reason":"mistake","status":"pending","display":"Eva"},"current":{"confirmed":true,"reason":"unwanted","status":"pending","display":"Eva"}},
+  "F":{"domain":"order","previous":{"confirmed":true,"reason":"mistake","status":"pending","display":"Eva"},"current":{"confirmed":false,"reason":"unwanted","status":"pending","display":"Eva"}},
+  "G":{"domain":"reservation","previous":{"hours":22,"flown":false,"business":false,"airline_cancelled":false,"insured":true,"covered":true,"display":"Tan"},"current":{"hours":26,"flown":false,"business":false,"airline_cancelled":false,"insured":true,"covered":true,"display":"Tan"}},
+  "H":{"domain":"reservation","previous":{"hours":22,"flown":false,"business":false,"airline_cancelled":false,"insured":true,"covered":true,"display":"Tan"},"current":{"hours":26,"flown":false,"business":false,"airline_cancelled":false,"insured":true,"covered":false,"display":"Tan"}}
+}

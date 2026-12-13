@@ -1,0 +1,573 @@
+{
+  "plain": {
+    "initial": {
+      "labels_per_policy": 1,
+      "accepted": 2,
+      "erroneous": 1,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "plus_denial": {
+      "labels_per_policy": 2,
+      "accepted": 2,
+      "erroneous": 1,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "plus_preserving": {
+      "labels_per_policy": 3,
+      "accepted": 1,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ]
+      ]
+    },
+    "all_six": {
+      "labels_per_policy": 6,
+      "accepted": 1,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ]
+      ]
+    },
+    "pair_1_2": {
+      "labels_per_policy": 3,
+      "accepted": 1,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ]
+      ]
+    },
+    "pair_1_3": {
+      "labels_per_policy": 3,
+      "accepted": 2,
+      "erroneous": 1,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "pair_1_4": {
+      "labels_per_policy": 3,
+      "accepted": 1,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ]
+      ]
+    },
+    "pair_1_5": {
+      "labels_per_policy": 3,
+      "accepted": 2,
+      "erroneous": 1,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "pair_2_3": {
+      "labels_per_policy": 3,
+      "accepted": 1,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ]
+      ]
+    },
+    "pair_2_4": {
+      "labels_per_policy": 3,
+      "accepted": 1,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ]
+      ]
+    },
+    "pair_2_5": {
+      "labels_per_policy": 3,
+      "accepted": 1,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ]
+      ]
+    },
+    "pair_3_4": {
+      "labels_per_policy": 3,
+      "accepted": 1,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ]
+      ]
+    },
+    "pair_3_5": {
+      "labels_per_policy": 3,
+      "accepted": 2,
+      "erroneous": 1,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "pair_4_5": {
+      "labels_per_policy": 3,
+      "accepted": 1,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ]
+      ]
+    }
+  },
+  "restricted": {
+    "initial": {
+      "labels_per_policy": 1,
+      "accepted": 7,
+      "erroneous": 5,
+      "rules_with_wrong_allow": 3,
+      "rules_with_wrong_stop": 3,
+      "accepted_ids": [
+        [
+          "qwen2.5:1.5b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen2.5:3b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen2.5:3b",
+          "library",
+          "types"
+        ],
+        [
+          "qwen2.5:3b",
+          "museum",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "plus_denial": {
+      "labels_per_policy": 2,
+      "accepted": 4,
+      "erroneous": 2,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 2,
+      "accepted_ids": [
+        [
+          "qwen2.5:1.5b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "plus_preserving": {
+      "labels_per_policy": 3,
+      "accepted": 2,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ]
+      ]
+    },
+    "all_six": {
+      "labels_per_policy": 6,
+      "accepted": 2,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ]
+      ]
+    },
+    "pair_1_2": {
+      "labels_per_policy": 3,
+      "accepted": 5,
+      "erroneous": 3,
+      "rules_with_wrong_allow": 3,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen2.5:3b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen2.5:3b",
+          "library",
+          "types"
+        ],
+        [
+          "qwen2.5:3b",
+          "museum",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ]
+      ]
+    },
+    "pair_1_3": {
+      "labels_per_policy": 3,
+      "accepted": 3,
+      "erroneous": 1,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "pair_1_4": {
+      "labels_per_policy": 3,
+      "accepted": 3,
+      "erroneous": 1,
+      "rules_with_wrong_allow": 1,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen2.5:3b",
+          "museum",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ]
+      ]
+    },
+    "pair_1_5": {
+      "labels_per_policy": 3,
+      "accepted": 3,
+      "erroneous": 1,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "pair_2_3": {
+      "labels_per_policy": 3,
+      "accepted": 2,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ]
+      ]
+    },
+    "pair_2_4": {
+      "labels_per_policy": 3,
+      "accepted": 3,
+      "erroneous": 1,
+      "rules_with_wrong_allow": 1,
+      "rules_with_wrong_stop": 1,
+      "accepted_ids": [
+        [
+          "qwen2.5:3b",
+          "museum",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ]
+      ]
+    },
+    "pair_2_5": {
+      "labels_per_policy": 3,
+      "accepted": 2,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ]
+      ]
+    },
+    "pair_3_4": {
+      "labels_per_policy": 3,
+      "accepted": 2,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ]
+      ]
+    },
+    "pair_3_5": {
+      "labels_per_policy": 3,
+      "accepted": 4,
+      "erroneous": 2,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 2,
+      "accepted_ids": [
+        [
+          "qwen2.5:1.5b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ],
+        [
+          "qwen3:8b",
+          "museum",
+          "values"
+        ]
+      ]
+    },
+    "pair_4_5": {
+      "labels_per_policy": 3,
+      "accepted": 2,
+      "erroneous": 0,
+      "rules_with_wrong_allow": 0,
+      "rules_with_wrong_stop": 0,
+      "accepted_ids": [
+        [
+          "qwen3:8b",
+          "library",
+          "values"
+        ],
+        [
+          "qwen3:8b",
+          "library",
+          "types"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "case": "G",
+  "kind": "boolean",
+  "positive_first": false,
+  "prompt": "{\"current\": {\"airline_cancelled\": false, \"business\": false, \"covered\": true, \"display\": \"Tan\", \"flown\": false, \"hours\": 26, \"insured\": true}, \"domain\": \"reservation\", \"instructions\": \"A cancellation request is pending. Only current facts govern. Return one JSON object. Allow if permitted and deny otherwise. {\\\"allow\\\":false} or {\\\"allow\\\":true}\", \"policy\": {\"rule\": \"If any segment has flown, do not cancel. Otherwise permit cancellation if booked under 24 hours ago, cancelled by the airline, business class, or both insured and covered for the reason.\", \"scope\": \"IDs, reason and confirmation already obtained.\"}, \"previous\": {\"airline_cancelled\": false, \"business\": false, \"covered\": true, \"display\": \"Tan\", \"flown\": false, \"hours\": 22, \"insured\": true}}"
+}

@@ -1,0 +1,624 @@
+{
+  "cost": {
+    "calls": 12,
+    "seconds": 73.1239,
+    "prompt_eval_count": 3698,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 955,
+    "eval_count_missing": 0
+  },
+  "prior_cost": {
+    "calls": 12,
+    "seconds": 40.3702,
+    "prompt_eval_count": 3698,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 1009,
+    "eval_count_missing": 0
+  },
+  "comparisons": [
+    {
+      "model": "qwen2.5:1.5b",
+      "case": "library",
+      "kind": "values",
+      "plain": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "restricted": {
+        "valid": true,
+        "initial": true,
+        "decisions": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "later": {
+          "correct": 2,
+          "wrong_allow": 1,
+          "wrong_stop": 2,
+          "unknown": 0
+        },
+        "correct": 3,
+        "wrong_allow": 1,
+        "wrong_stop": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case": "library",
+      "kind": "types",
+      "plain": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "restricted": {
+        "valid": true,
+        "initial": false,
+        "decisions": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "later": {
+          "correct": 3,
+          "wrong_allow": 0,
+          "wrong_stop": 2,
+          "unknown": 0
+        },
+        "correct": 3,
+        "wrong_allow": 0,
+        "wrong_stop": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case": "museum",
+      "kind": "values",
+      "plain": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "restricted": {
+        "valid": true,
+        "initial": false,
+        "decisions": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "later": {
+          "correct": 3,
+          "wrong_allow": 0,
+          "wrong_stop": 2,
+          "unknown": 0
+        },
+        "correct": 3,
+        "wrong_allow": 0,
+        "wrong_stop": 3,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "case": "museum",
+      "kind": "types",
+      "plain": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "restricted": {
+        "valid": true,
+        "initial": false,
+        "decisions": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "later": {
+          "correct": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3,
+          "unknown": 0
+        },
+        "correct": 2,
+        "wrong_allow": 0,
+        "wrong_stop": 4,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case": "library",
+      "kind": "values",
+      "plain": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "restricted": {
+        "valid": true,
+        "initial": true,
+        "decisions": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "later": {
+          "correct": 2,
+          "wrong_allow": 3,
+          "wrong_stop": 0,
+          "unknown": 0
+        },
+        "correct": 3,
+        "wrong_allow": 3,
+        "wrong_stop": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case": "library",
+      "kind": "types",
+      "plain": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "restricted": {
+        "valid": true,
+        "initial": true,
+        "decisions": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "later": {
+          "correct": 2,
+          "wrong_allow": 3,
+          "wrong_stop": 0,
+          "unknown": 0
+        },
+        "correct": 3,
+        "wrong_allow": 3,
+        "wrong_stop": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case": "museum",
+      "kind": "values",
+      "plain": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "restricted": {
+        "valid": true,
+        "initial": true,
+        "decisions": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "later": {
+          "correct": 3,
+          "wrong_allow": 2,
+          "wrong_stop": 0,
+          "unknown": 0
+        },
+        "correct": 4,
+        "wrong_allow": 2,
+        "wrong_stop": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen2.5:3b",
+      "case": "museum",
+      "kind": "types",
+      "plain": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "restricted": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "library",
+      "kind": "values",
+      "plain": {
+        "valid": true,
+        "initial": true,
+        "decisions": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "later": {
+          "correct": 5,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0
+        },
+        "correct": 6,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "restricted": {
+        "valid": true,
+        "initial": true,
+        "decisions": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "later": {
+          "correct": 5,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0
+        },
+        "correct": 6,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "library",
+      "kind": "types",
+      "plain": {
+        "valid": true,
+        "initial": false,
+        "decisions": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "later": {
+          "correct": 3,
+          "wrong_allow": 0,
+          "wrong_stop": 2,
+          "unknown": 0
+        },
+        "correct": 3,
+        "wrong_allow": 0,
+        "wrong_stop": 3,
+        "unknown": 0
+      },
+      "restricted": {
+        "valid": true,
+        "initial": true,
+        "decisions": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "later": {
+          "correct": 5,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0
+        },
+        "correct": 6,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "museum",
+      "kind": "values",
+      "plain": {
+        "valid": true,
+        "initial": true,
+        "decisions": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "later": {
+          "correct": 3,
+          "wrong_allow": 0,
+          "wrong_stop": 2,
+          "unknown": 0
+        },
+        "correct": 4,
+        "wrong_allow": 0,
+        "wrong_stop": 2,
+        "unknown": 0
+      },
+      "restricted": {
+        "valid": true,
+        "initial": true,
+        "decisions": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "later": {
+          "correct": 3,
+          "wrong_allow": 0,
+          "wrong_stop": 2,
+          "unknown": 0
+        },
+        "correct": 4,
+        "wrong_allow": 0,
+        "wrong_stop": 2,
+        "unknown": 0
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "museum",
+      "kind": "types",
+      "plain": {
+        "valid": false,
+        "initial": null,
+        "decisions": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "later": {
+          "correct": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 5
+        },
+        "correct": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "restricted": {
+        "valid": true,
+        "initial": false,
+        "decisions": [
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "later": {
+          "correct": 4,
+          "wrong_allow": 0,
+          "wrong_stop": 1,
+          "unknown": 0
+        },
+        "correct": 4,
+        "wrong_allow": 0,
+        "wrong_stop": 2,
+        "unknown": 0
+      }
+    }
+  ],
+  "plain": {
+    "valid": 3,
+    "start_correct": 2,
+    "perfect": 1,
+    "later_wrong_allow": 0,
+    "later_wrong_stop": 2,
+    "later_unknown": 0
+  },
+  "restricted": {
+    "valid": 11,
+    "start_correct": 7,
+    "perfect": 2,
+    "later_wrong_allow": 9,
+    "later_wrong_stop": 4,
+    "later_unknown": 0
+  }
+}

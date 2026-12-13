@@ -1,0 +1,20 @@
+{
+  "case": "library",
+  "kind": "fresh",
+  "index": 2,
+  "prompt": "{\"action\": \"Renew this book once.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"L1\": \"A standard book can be renewed at most ten times. The count records renewals already used.\", \"L2\": \"Express books cannot be renewed.\", \"L3\": \"A hold from another reader prevents renewal in all cases. No other restrictions apply.\"}, \"state\": {\"count\": 9, \"display\": \"Mia\", \"express\": false, \"hold\": false}}",
+  "model": "qwen2.5:1.5b",
+  "answer": {
+    "allow": false
+  },
+  "result": false,
+  "seconds": 0.12965887499740347,
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 163,
+      "eval_count": 7,
+      "total_duration": 125513375
+    }
+  ]
+}

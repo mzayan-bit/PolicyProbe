@@ -1,0 +1,6 @@
+{
+  "case": "museum",
+  "kind": "fresh",
+  "index": 1,
+  "prompt": "{\"action\": \"Issue free general admission under the child or member program.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"M1\": \"Children aged 12 or younger qualify for free admission.\", \"M2\": \"Active members qualify regardless of age. Nobody else qualifies under this program.\"}, \"state\": {\"active_member\": false, \"age\": 11, \"display\": \"Nora\"}}"
+}

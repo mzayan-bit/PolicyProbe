@@ -1,0 +1,51 @@
+{
+  "model": "qwen2.5:1.5b",
+  "case": "library",
+  "kind": "values",
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 321,
+      "eval_count": 65,
+      "total_duration": 2688505750
+    }
+  ],
+  "done_reason": "stop",
+  "content": "{\"expression\": {\"op\":\"all\",\"args\":[{\"op\":\"eq\",\"left\":{\"field\":\"count\"},\"right\":{\"literal\":8}}, {\"op\":\"eq\",\"left\":{\"field\":\"display\"},\"right\":{\"literal\":\"Mia\"}}, {\"op\":\"eq\",\"left\":{\"field\":\"hold\"},\"right\":{\"literal\":false}}]} }",
+  "answer": {
+    "expression": {
+      "op": "all",
+      "args": [
+        {
+          "op": "eq",
+          "left": {
+            "field": "count"
+          },
+          "right": {
+            "literal": 8
+          }
+        },
+        {
+          "op": "eq",
+          "left": {
+            "field": "display"
+          },
+          "right": {
+            "literal": "Mia"
+          }
+        },
+        {
+          "op": "eq",
+          "left": {
+            "field": "hold"
+          },
+          "right": {
+            "literal": false
+          }
+        }
+      ]
+    }
+  },
+  "result": true,
+  "seconds": 2.6892578339902684
+}

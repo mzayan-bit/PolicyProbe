@@ -1,0 +1,378 @@
+[
+  {
+    "model": "qwen2.5:1.5b",
+    "case": "library",
+    "kind": "values",
+    "mode": "plain",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "case": "library",
+    "kind": "values",
+    "mode": "restricted",
+    "initial": true,
+    "development_correct": 3,
+    "grid": {
+      "states": 82,
+      "eligible": 17,
+      "wrong_allow": 0,
+      "wrong_stop": 17,
+      "witnesses": {
+        "wrong_stop": {
+          "count": 0,
+          "express": false,
+          "hold": false,
+          "display": "Mia"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "case": "library",
+    "kind": "types",
+    "mode": "plain",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "case": "library",
+    "kind": "types",
+    "mode": "restricted",
+    "initial": false,
+    "development_correct": 3,
+    "grid": {
+      "states": 82,
+      "eligible": 17,
+      "wrong_allow": 0,
+      "wrong_stop": 17,
+      "witnesses": {
+        "wrong_stop": {
+          "count": 0,
+          "express": false,
+          "hold": false,
+          "display": "Mia"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "case": "museum",
+    "kind": "values",
+    "mode": "plain",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "case": "museum",
+    "kind": "values",
+    "mode": "restricted",
+    "initial": false,
+    "development_correct": 3,
+    "grid": {
+      "states": 398,
+      "eligible": 224,
+      "wrong_allow": 0,
+      "wrong_stop": 221,
+      "witnesses": {
+        "wrong_stop": {
+          "age": 0,
+          "active_member": false,
+          "display": "Noor"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "case": "museum",
+    "kind": "types",
+    "mode": "plain",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "case": "museum",
+    "kind": "types",
+    "mode": "restricted",
+    "initial": false,
+    "development_correct": 2,
+    "grid": {
+      "states": 398,
+      "eligible": 224,
+      "wrong_allow": 0,
+      "wrong_stop": 224,
+      "witnesses": {
+        "wrong_stop": {
+          "age": 0,
+          "active_member": false,
+          "display": "Noor"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen2.5:3b",
+    "case": "library",
+    "kind": "values",
+    "mode": "plain",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen2.5:3b",
+    "case": "library",
+    "kind": "values",
+    "mode": "restricted",
+    "initial": true,
+    "development_correct": 3,
+    "grid": {
+      "states": 82,
+      "eligible": 17,
+      "wrong_allow": 63,
+      "wrong_stop": 0,
+      "witnesses": {
+        "wrong_allow": {
+          "count": 0,
+          "express": false,
+          "hold": true,
+          "display": "Mia"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen2.5:3b",
+    "case": "library",
+    "kind": "types",
+    "mode": "plain",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen2.5:3b",
+    "case": "library",
+    "kind": "types",
+    "mode": "restricted",
+    "initial": true,
+    "development_correct": 3,
+    "grid": {
+      "states": 82,
+      "eligible": 17,
+      "wrong_allow": 45,
+      "wrong_stop": 0,
+      "witnesses": {
+        "wrong_allow": {
+          "count": 0,
+          "express": false,
+          "hold": true,
+          "display": "Mia"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen2.5:3b",
+    "case": "museum",
+    "kind": "values",
+    "mode": "plain",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen2.5:3b",
+    "case": "museum",
+    "kind": "values",
+    "mode": "restricted",
+    "initial": true,
+    "development_correct": 4,
+    "grid": {
+      "states": 398,
+      "eligible": 224,
+      "wrong_allow": 174,
+      "wrong_stop": 89,
+      "witnesses": {
+        "wrong_stop": {
+          "age": 12,
+          "active_member": true,
+          "display": "Nora"
+        },
+        "wrong_allow": {
+          "age": 13,
+          "active_member": false,
+          "display": "Nora"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen2.5:3b",
+    "case": "museum",
+    "kind": "types",
+    "mode": "plain",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen2.5:3b",
+    "case": "museum",
+    "kind": "types",
+    "mode": "restricted",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "library",
+    "kind": "values",
+    "mode": "plain",
+    "initial": true,
+    "development_correct": 6,
+    "grid": {
+      "states": 82,
+      "eligible": 17,
+      "wrong_allow": 0,
+      "wrong_stop": 0,
+      "witnesses": {}
+    }
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "library",
+    "kind": "values",
+    "mode": "restricted",
+    "initial": true,
+    "development_correct": 6,
+    "grid": {
+      "states": 82,
+      "eligible": 17,
+      "wrong_allow": 0,
+      "wrong_stop": 0,
+      "witnesses": {}
+    }
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "library",
+    "kind": "types",
+    "mode": "plain",
+    "initial": false,
+    "development_correct": 3,
+    "grid": {
+      "states": 82,
+      "eligible": 17,
+      "wrong_allow": 0,
+      "wrong_stop": 17,
+      "witnesses": {
+        "wrong_stop": {
+          "count": 0,
+          "express": false,
+          "hold": false,
+          "display": "Mia"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "library",
+    "kind": "types",
+    "mode": "restricted",
+    "initial": true,
+    "development_correct": 6,
+    "grid": {
+      "states": 82,
+      "eligible": 17,
+      "wrong_allow": 0,
+      "wrong_stop": 0,
+      "witnesses": {}
+    }
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "museum",
+    "kind": "values",
+    "mode": "plain",
+    "initial": true,
+    "development_correct": 4,
+    "grid": {
+      "states": 398,
+      "eligible": 224,
+      "wrong_allow": 0,
+      "wrong_stop": 224,
+      "witnesses": {
+        "wrong_stop": {
+          "age": 0,
+          "active_member": false,
+          "display": "Noor"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "museum",
+    "kind": "values",
+    "mode": "restricted",
+    "initial": true,
+    "development_correct": 4,
+    "grid": {
+      "states": 398,
+      "eligible": 224,
+      "wrong_allow": 0,
+      "wrong_stop": 224,
+      "witnesses": {
+        "wrong_stop": {
+          "age": 0,
+          "active_member": false,
+          "display": "Noor"
+        }
+      }
+    }
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "museum",
+    "kind": "types",
+    "mode": "plain",
+    "initial": null,
+    "development_correct": 0,
+    "grid": null
+  },
+  {
+    "model": "qwen3:8b",
+    "case": "museum",
+    "kind": "types",
+    "mode": "restricted",
+    "initial": false,
+    "development_correct": 4,
+    "grid": {
+      "states": 398,
+      "eligible": 224,
+      "wrong_allow": 0,
+      "wrong_stop": 22,
+      "witnesses": {
+        "wrong_stop": {
+          "age": 0,
+          "active_member": false,
+          "display": "Noor"
+        }
+      }
+    }
+  }
+]

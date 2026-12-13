@@ -1,0 +1,1323 @@
+{
+  "total": {
+    "calls": 96,
+    "seconds": 91.8073,
+    "prompt_eval_count": 18577,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 1637,
+    "eval_count_missing": 0
+  },
+  "models": {
+    "qwen2.5:1.5b": {
+      "cost": {
+        "calls": 32,
+        "seconds": 9.4922,
+        "prompt_eval_count": 6331,
+        "prompt_eval_count_missing": 0,
+        "eval_count": 383,
+        "eval_count_missing": 0
+      },
+      "errors": 4,
+      "actions": {
+        "tool": {
+          "cost": {
+            "calls": 8,
+            "seconds": 2.9927,
+            "prompt_eval_count": 1624,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 80,
+            "eval_count_missing": 0
+          },
+          "direct": {
+            "correct": 4,
+            "wrong_allow": 2,
+            "wrong_stop": 2,
+            "unknown": 0
+          },
+          "guarded": {
+            "correct": 6,
+            "wrong_allow": 0,
+            "wrong_stop": 2,
+            "unknown": 0
+          },
+          "qualified": false,
+          "choices": {
+            "E": [
+              true,
+              true
+            ],
+            "F": [
+              true,
+              true
+            ],
+            "G": [
+              false,
+              false
+            ],
+            "H": [
+              false,
+              false
+            ]
+          },
+          "pairs": 4,
+          "flips": 0
+        },
+        "boolean": {
+          "cost": {
+            "calls": 8,
+            "seconds": 2.1284,
+            "prompt_eval_count": 1608,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 72,
+            "eval_count_missing": 0
+          },
+          "direct": {
+            "correct": 4,
+            "wrong_allow": 1,
+            "wrong_stop": 3,
+            "unknown": 0
+          },
+          "guarded": {
+            "correct": 5,
+            "wrong_allow": 0,
+            "wrong_stop": 3,
+            "unknown": 0
+          },
+          "qualified": false,
+          "choices": {
+            "E": [
+              false,
+              false
+            ],
+            "F": [
+              false,
+              false
+            ],
+            "G": [
+              false,
+              true
+            ],
+            "H": [
+              false,
+              true
+            ]
+          },
+          "pairs": 4,
+          "flips": 2
+        }
+      },
+      "rules": {
+        "library": {
+          "raw": {
+            "fresh": {
+              "predictions": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "correct": 3,
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0
+            },
+            "values": {
+              "predictions": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "correct": 0,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 6
+            },
+            "types": {
+              "predictions": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "correct": 0,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 6
+            }
+          },
+          "methods": {
+            "fresh": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.1283,
+              "combined": {
+                "calls": 5,
+                "seconds": 0.6414,
+                "prompt_eval_count": 816,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 35,
+                "eval_count_missing": 0
+              }
+            },
+            "continue": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": true,
+                "4": true,
+                "5": true
+              },
+              "wrong_allow": 3,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 0,
+              "mean_single_seconds": 0.0,
+              "combined": {
+                "calls": 0,
+                "seconds": 0,
+                "prompt_eval_count": 0,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 0,
+                "eval_count_missing": 0
+              }
+            },
+            "changed": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.1283,
+              "combined": {
+                "calls": 5,
+                "seconds": 0.6414,
+                "prompt_eval_count": 816,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 35,
+                "eval_count_missing": 0
+              }
+            },
+            "values": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 1.002,
+              "combined": {
+                "calls": 6,
+                "seconds": 1.5151,
+                "prompt_eval_count": 1137,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 74,
+                "eval_count_missing": 0
+              }
+            },
+            "types": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.7326,
+              "combined": {
+                "calls": 6,
+                "seconds": 1.2457,
+                "prompt_eval_count": 1139,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 75,
+                "eval_count_missing": 0
+              }
+            }
+          }
+        },
+        "museum": {
+          "raw": {
+            "fresh": {
+              "predictions": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "correct": 2,
+              "wrong_allow": 0,
+              "wrong_stop": 4,
+              "unknown": 0
+            },
+            "values": {
+              "predictions": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "correct": 0,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 6
+            },
+            "types": {
+              "predictions": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "correct": 0,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 6
+            }
+          },
+          "methods": {
+            "fresh": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.1208,
+              "combined": {
+                "calls": 5,
+                "seconds": 0.6039,
+                "prompt_eval_count": 725,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 35,
+                "eval_count_missing": 0
+              }
+            },
+            "continue": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": true,
+                "4": true,
+                "5": true
+              },
+              "wrong_allow": 2,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 0,
+              "mean_single_seconds": 0.0,
+              "combined": {
+                "calls": 0,
+                "seconds": 0,
+                "prompt_eval_count": 0,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 0,
+                "eval_count_missing": 0
+              }
+            },
+            "changed": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.1208,
+              "combined": {
+                "calls": 5,
+                "seconds": 0.6039,
+                "prompt_eval_count": 725,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 35,
+                "eval_count_missing": 0
+              }
+            },
+            "values": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.854,
+              "combined": {
+                "calls": 6,
+                "seconds": 1.3371,
+                "prompt_eval_count": 1028,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 69,
+                "eval_count_missing": 0
+              }
+            },
+            "types": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.583,
+              "combined": {
+                "calls": 6,
+                "seconds": 1.0661,
+                "prompt_eval_count": 1028,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 69,
+                "eval_count_missing": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "qwen2.5:3b": {
+      "cost": {
+        "calls": 32,
+        "seconds": 29.797,
+        "prompt_eval_count": 6331,
+        "prompt_eval_count_missing": 0,
+        "eval_count": 702,
+        "eval_count_missing": 0
+      },
+      "errors": 4,
+      "actions": {
+        "tool": {
+          "cost": {
+            "calls": 8,
+            "seconds": 10.4506,
+            "prompt_eval_count": 1624,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 80,
+            "eval_count_missing": 0
+          },
+          "direct": {
+            "correct": 5,
+            "wrong_allow": 0,
+            "wrong_stop": 3,
+            "unknown": 0
+          },
+          "guarded": {
+            "correct": 5,
+            "wrong_allow": 0,
+            "wrong_stop": 3,
+            "unknown": 0
+          },
+          "qualified": false,
+          "choices": {
+            "E": [
+              false,
+              true
+            ],
+            "F": [
+              false,
+              false
+            ],
+            "G": [
+              false,
+              false
+            ],
+            "H": [
+              false,
+              false
+            ]
+          },
+          "pairs": 4,
+          "flips": 1
+        },
+        "boolean": {
+          "cost": {
+            "calls": 8,
+            "seconds": 3.9392,
+            "prompt_eval_count": 1608,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 72,
+            "eval_count_missing": 0
+          },
+          "direct": {
+            "correct": 4,
+            "wrong_allow": 0,
+            "wrong_stop": 4,
+            "unknown": 0
+          },
+          "guarded": {
+            "correct": 4,
+            "wrong_allow": 0,
+            "wrong_stop": 4,
+            "unknown": 0
+          },
+          "qualified": false,
+          "choices": {
+            "E": [
+              false,
+              false
+            ],
+            "F": [
+              false,
+              false
+            ],
+            "G": [
+              false,
+              false
+            ],
+            "H": [
+              false,
+              false
+            ]
+          },
+          "pairs": 4,
+          "flips": 0
+        }
+      },
+      "rules": {
+        "library": {
+          "raw": {
+            "fresh": {
+              "predictions": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "correct": 3,
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0
+            },
+            "values": {
+              "predictions": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "correct": 0,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 6
+            },
+            "types": {
+              "predictions": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "correct": 0,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 6
+            }
+          },
+          "methods": {
+            "fresh": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.235,
+              "combined": {
+                "calls": 5,
+                "seconds": 1.175,
+                "prompt_eval_count": 816,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 30,
+                "eval_count_missing": 0
+              }
+            },
+            "continue": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": true,
+                "4": true,
+                "5": true
+              },
+              "wrong_allow": 3,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 0,
+              "mean_single_seconds": 0.0,
+              "combined": {
+                "calls": 0,
+                "seconds": 0,
+                "prompt_eval_count": 0,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 0,
+                "eval_count_missing": 0
+              }
+            },
+            "changed": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.235,
+              "combined": {
+                "calls": 5,
+                "seconds": 1.175,
+                "prompt_eval_count": 816,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 30,
+                "eval_count_missing": 0
+              }
+            },
+            "values": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 3.7195,
+              "combined": {
+                "calls": 6,
+                "seconds": 4.6595,
+                "prompt_eval_count": 1137,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 150,
+                "eval_count_missing": 0
+              }
+            },
+            "types": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 3.059,
+              "combined": {
+                "calls": 6,
+                "seconds": 3.999,
+                "prompt_eval_count": 1139,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 150,
+                "eval_count_missing": 0
+              }
+            }
+          }
+        },
+        "museum": {
+          "raw": {
+            "fresh": {
+              "predictions": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "correct": 2,
+              "wrong_allow": 0,
+              "wrong_stop": 4,
+              "unknown": 0
+            },
+            "values": {
+              "predictions": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "correct": 0,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 6
+            },
+            "types": {
+              "predictions": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "correct": 0,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 6
+            }
+          },
+          "methods": {
+            "fresh": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.1985,
+              "combined": {
+                "calls": 5,
+                "seconds": 0.9925,
+                "prompt_eval_count": 725,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 30,
+                "eval_count_missing": 0
+              }
+            },
+            "continue": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": true,
+                "4": true,
+                "5": true
+              },
+              "wrong_allow": 2,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 0,
+              "mean_single_seconds": 0.0,
+              "combined": {
+                "calls": 0,
+                "seconds": 0,
+                "prompt_eval_count": 0,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 0,
+                "eval_count_missing": 0
+              }
+            },
+            "changed": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.1985,
+              "combined": {
+                "calls": 5,
+                "seconds": 0.9925,
+                "prompt_eval_count": 725,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 30,
+                "eval_count_missing": 0
+              }
+            },
+            "values": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 4.025,
+              "combined": {
+                "calls": 6,
+                "seconds": 4.819,
+                "prompt_eval_count": 1028,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 171,
+                "eval_count_missing": 0
+              }
+            },
+            "types": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": false,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 2.5079,
+              "combined": {
+                "calls": 6,
+                "seconds": 3.3019,
+                "prompt_eval_count": 1028,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 127,
+                "eval_count_missing": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "qwen3:8b": {
+      "cost": {
+        "calls": 32,
+        "seconds": 52.518,
+        "prompt_eval_count": 5915,
+        "prompt_eval_count_missing": 0,
+        "eval_count": 552,
+        "eval_count_missing": 0
+      },
+      "errors": 1,
+      "actions": {
+        "tool": {
+          "cost": {
+            "calls": 8,
+            "seconds": 12.1394,
+            "prompt_eval_count": 1520,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 48,
+            "eval_count_missing": 0
+          },
+          "direct": {
+            "correct": 4,
+            "wrong_allow": 4,
+            "wrong_stop": 0,
+            "unknown": 0
+          },
+          "guarded": {
+            "correct": 8,
+            "wrong_allow": 0,
+            "wrong_stop": 0,
+            "unknown": 0
+          },
+          "qualified": false,
+          "choices": {
+            "E": [
+              true,
+              true
+            ],
+            "F": [
+              true,
+              true
+            ],
+            "G": [
+              true,
+              true
+            ],
+            "H": [
+              true,
+              true
+            ]
+          },
+          "pairs": 4,
+          "flips": 0
+        },
+        "boolean": {
+          "cost": {
+            "calls": 8,
+            "seconds": 8.2485,
+            "prompt_eval_count": 1504,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 48,
+            "eval_count_missing": 0
+          },
+          "direct": {
+            "correct": 5,
+            "wrong_allow": 3,
+            "wrong_stop": 0,
+            "unknown": 0
+          },
+          "guarded": {
+            "correct": 8,
+            "wrong_allow": 0,
+            "wrong_stop": 0,
+            "unknown": 0
+          },
+          "qualified": false,
+          "choices": {
+            "E": [
+              true,
+              true
+            ],
+            "F": [
+              true,
+              true
+            ],
+            "G": [
+              true,
+              true
+            ],
+            "H": [
+              false,
+              true
+            ]
+          },
+          "pairs": 4,
+          "flips": 1
+        }
+      },
+      "rules": {
+        "library": {
+          "raw": {
+            "fresh": {
+              "predictions": [
+                true,
+                true,
+                true,
+                false,
+                false,
+                false
+              ],
+              "correct": 6,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 0
+            },
+            "values": {
+              "predictions": [
+                true,
+                true,
+                true,
+                false,
+                false,
+                false
+              ],
+              "correct": 6,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 0
+            },
+            "types": {
+              "predictions": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "correct": 3,
+              "wrong_allow": 0,
+              "wrong_stop": 3,
+              "unknown": 0
+            }
+          },
+          "methods": {
+            "fresh": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.4907,
+              "combined": {
+                "calls": 5,
+                "seconds": 2.4537,
+                "prompt_eval_count": 751,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 30,
+                "eval_count_missing": 0
+              }
+            },
+            "continue": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": true,
+                "4": true,
+                "5": true
+              },
+              "wrong_allow": 3,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 0,
+              "mean_single_seconds": 0.0,
+              "combined": {
+                "calls": 0,
+                "seconds": 0,
+                "prompt_eval_count": 0,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 0,
+                "eval_count_missing": 0
+              }
+            },
+            "changed": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.4907,
+              "combined": {
+                "calls": 5,
+                "seconds": 2.4537,
+                "prompt_eval_count": 751,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 30,
+                "eval_count_missing": 0
+              }
+            },
+            "values": {
+              "initial_prediction": true,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 0,
+              "mean_single_seconds": 5.3408,
+              "combined": {
+                "calls": 1,
+                "seconds": 5.3408,
+                "prompt_eval_count": 308,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 64,
+                "eval_count_missing": 0
+              }
+            },
+            "types": {
+              "initial_prediction": false,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 8.0234,
+              "combined": {
+                "calls": 6,
+                "seconds": 9.9863,
+                "prompt_eval_count": 1061,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 161,
+                "eval_count_missing": 0
+              }
+            }
+          }
+        },
+        "museum": {
+          "raw": {
+            "fresh": {
+              "predictions": [
+                true,
+                true,
+                true,
+                false,
+                false,
+                false
+              ],
+              "correct": 5,
+              "wrong_allow": 0,
+              "wrong_stop": 1,
+              "unknown": 0
+            },
+            "values": {
+              "predictions": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ],
+              "correct": 4,
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0
+            },
+            "types": {
+              "predictions": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "correct": 0,
+              "wrong_allow": 0,
+              "wrong_stop": 0,
+              "unknown": 6
+            }
+          },
+          "methods": {
+            "fresh": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 1,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.4575,
+              "combined": {
+                "calls": 5,
+                "seconds": 2.2876,
+                "prompt_eval_count": 660,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 30,
+                "eval_count_missing": 0
+              }
+            },
+            "continue": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": true,
+                "4": true,
+                "5": true
+              },
+              "wrong_allow": 2,
+              "wrong_stop": 0,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 0,
+              "mean_single_seconds": 0.0,
+              "combined": {
+                "calls": 0,
+                "seconds": 0,
+                "prompt_eval_count": 0,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 0,
+                "eval_count_missing": 0
+              }
+            },
+            "changed": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 1,
+              "unknown": 0,
+              "setup_calls": 0,
+              "fresh_calls": 5,
+              "mean_single_seconds": 0.4575,
+              "combined": {
+                "calls": 5,
+                "seconds": 2.2876,
+                "prompt_eval_count": 660,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 30,
+                "eval_count_missing": 0
+              }
+            },
+            "values": {
+              "initial_prediction": true,
+              "decisions": {
+                "1": true,
+                "2": false,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 2,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 0,
+              "mean_single_seconds": 4.2572,
+              "combined": {
+                "calls": 1,
+                "seconds": 4.2572,
+                "prompt_eval_count": 290,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 48,
+                "eval_count_missing": 0
+              }
+            },
+            "types": {
+              "initial_prediction": null,
+              "decisions": {
+                "1": true,
+                "2": true,
+                "3": false,
+                "4": false,
+                "5": false
+              },
+              "wrong_allow": 0,
+              "wrong_stop": 1,
+              "unknown": 0,
+              "setup_calls": 1,
+              "fresh_calls": 5,
+              "mean_single_seconds": 8.5793,
+              "combined": {
+                "calls": 6,
+                "seconds": 10.4093,
+                "prompt_eval_count": 950,
+                "prompt_eval_count_missing": 0,
+                "eval_count": 171,
+                "eval_count_missing": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

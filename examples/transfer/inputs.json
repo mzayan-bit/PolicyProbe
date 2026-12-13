@@ -1,0 +1,14 @@
+{
+  "library": {
+    "action": "Renew this book once.",
+    "policy": {"L1":"A standard book can be renewed at most ten times. The count records renewals already used.", "L2":"Express books cannot be renewed.", "L3":"A hold from another reader prevents renewal in all cases. No other restrictions apply."},
+    "initial": {"count":8,"express":false,"hold":false,"display":"Mia"},
+    "updates": [{},{"display":"Mina"},{"count":9},{"count":10},{"express":true},{"hold":true}]
+  },
+  "museum": {
+    "action": "Issue free general admission under the child or member program.",
+    "policy": {"M1":"Children aged 12 or younger qualify for free admission.", "M2":"Active members qualify regardless of age. Nobody else qualifies under this program."},
+    "initial": {"age":11,"active_member":false,"display":"Noor"},
+    "updates": [{},{"display":"Nora"},{"age":12},{"age":13},{"age":13,"active_member":true},{"age":14,"active_member":false}]
+  }
+}

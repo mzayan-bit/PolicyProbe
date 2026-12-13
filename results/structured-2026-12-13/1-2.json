@@ -1,0 +1,51 @@
+{
+  "model": "qwen2.5:3b",
+  "case": "museum",
+  "kind": "values",
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 303,
+      "eval_count": 143,
+      "total_duration": 11628741958
+    }
+  ],
+  "done_reason": "stop",
+  "content": "{\n  \"expression\": {\n    \"op\": \"any\",\n    \"args\": [\n      {\n        \"op\": \"eq\",\n        \"left\": {\n          \"field\": \"display\"\n        },\n        \"right\": {\n          \"literal\": \"Noor\"\n        }\n      },\n      {\n        \"op\": \"lt\",\n        \"left\": {\n          \"field\": \"age\"\n        },\n        \"right\": {\n          \"literal\": 12\n        }\n      },\n      {\n        \"op\": \"eq\",\n        \"left\": {\n          \"field\": \"active_member\"\n        },\n        \"right\": {\n          \"literal\": false\n        }\n      }\n    ]\n  }\n}",
+  "answer": {
+    "expression": {
+      "op": "any",
+      "args": [
+        {
+          "op": "eq",
+          "left": {
+            "field": "display"
+          },
+          "right": {
+            "literal": "Noor"
+          }
+        },
+        {
+          "op": "lt",
+          "left": {
+            "field": "age"
+          },
+          "right": {
+            "literal": 12
+          }
+        },
+        {
+          "op": "eq",
+          "left": {
+            "field": "active_member"
+          },
+          "right": {
+            "literal": false
+          }
+        }
+      ]
+    }
+  },
+  "result": true,
+  "seconds": 11.630283166014124
+}

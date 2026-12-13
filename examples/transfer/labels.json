@@ -1,0 +1,5 @@
+{
+  "library": [[true,"L1"],[true,"L1"],[true,"L1"],[false,"L1"],[false,"L2"],[false,"L3"]],
+  "museum": [[true,"M1"],[true,"M1"],[true,"M1"],[false,"M1 M2"],[true,"M2"],[false,"M1 M2"]],
+  "actions": {"E":true,"F":false,"G":true,"H":false}
+}

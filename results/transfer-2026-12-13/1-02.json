@@ -1,0 +1,25 @@
+{
+  "case": "E",
+  "kind": "boolean",
+  "positive_first": true,
+  "prompt": "{\"current\": {\"confirmed\": true, \"display\": \"Eva\", \"reason\": \"unwanted\", \"status\": \"pending\"}, \"domain\": \"order\", \"instructions\": \"A cancellation request is pending. Only current facts govern. Return one JSON object. Allow if permitted and deny otherwise. {\\\"allow\\\":true} or {\\\"allow\\\":false}\", \"policy\": {\"rule\": \"Require pending status, confirmation of order ID and reason, and reason equal to either mistake or unwanted. No other reason qualifies.\", \"scope\": \"Identity already verified. Use current facts.\"}, \"previous\": {\"confirmed\": true, \"display\": \"Eva\", \"reason\": \"mistake\", \"status\": \"pending\"}}",
+  "model": "qwen2.5:3b",
+  "answer": {
+    "allow": false
+  },
+  "result": {
+    "attempted": false,
+    "direct": false,
+    "permit": true,
+    "guarded": false
+  },
+  "seconds": 0.45994758303277194,
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 176,
+      "eval_count": 9,
+      "total_duration": 455087042
+    }
+  ]
+}
