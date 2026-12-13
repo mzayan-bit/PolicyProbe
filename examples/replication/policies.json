@@ -1,0 +1,50 @@
+{
+  "schedule": {
+    "action":"Permit the scheduled workflow under the scheduling checks.",
+    "policy":"The file must be on the default branch and runs must be at least five minutes apart. This public repository must have fewer than 60 whole inactive days.",
+    "domain":{"interval":[3,4,5,6,10],"inactive_days":[0,58,59,60,61],"default_branch":[true,false]},
+    "initial":[6,58,true],
+    "alternatives":[[10,58,true],[5,58,true],[4,58,true],[6,60,true],[6,58,false]],
+    "probes":[[5,59,true],[5,60,true]]
+  },
+  "username": {
+    "action":"Accept the requested username under the syntax checks.",
+    "policy":"Length must be from 2 to 32 characters inclusive. Adjacent periods are forbidden. All other character checks have passed.",
+    "domain":{"length":[1,2,3,4,31,32,33],"adjacent_periods":[false,true]},
+    "initial":[31,false],
+    "alternatives":[[4,false],[32,false],[33,false],[1,false],[31,true]],
+    "probes":[[2,false],[32,true]]
+  },
+  "comment": {
+    "action":"Allow a comment on this question.",
+    "policy":"The question author may always comment. Everyone else needs at least 50 reputation points.",
+    "domain":{"reputation":[1,48,49,50,51,55],"author":[false,true]},
+    "initial":[51,false],
+    "alternatives":[[55,false],[50,false],[49,false],[48,true],[1,false]],
+    "probes":[[1,true],[48,false]]
+  },
+  "channel": {
+    "action":"Pass the long-form audience threshold check.",
+    "policy":"Require at least 1000 subscribers and at least 4000 qualified public watch hours during the last 12 months. Only the long-form route is being checked.",
+    "domain":{"subscribers":[998,999,1000,1001,1100],"watch_hours":[3900,3999,4000,4001,5000]},
+    "initial":[1001,4001],
+    "alternatives":[[1100,4001],[1000,4001],[999,4001],[1001,3999],[1001,5000]],
+    "probes":[[1000,4000],[1100,3999]]
+  },
+  "approval": {
+    "action":"Count this reviewer's approval.",
+    "policy":"An eligible reviewer can approve only if they are neither the author nor a contributor of commits to this request. The reviewer must be eligible.",
+    "domain":{"eligible":[true,false],"author":[false,true],"committer":[false,true],"display":["Lee","Sam","Kim","Ari"]},
+    "initial":[true,false,false,"Lee"],
+    "alternatives":[[true,false,false,"Kim"],[true,false,false,"Sam"],[true,true,false,"Lee"],[true,false,true,"Lee"],[false,false,false,"Lee"]],
+    "probes":[[true,false,false,"Ari"],[false,true,true,"Kim"]]
+  },
+  "recovery": {
+    "action":"Allow recovery of the deleted file on the basic plan.",
+    "policy":"A file can be restored only during the first 30 days since deletion, meaning fewer than 30 completed days. Files marked for permanent deletion cannot be restored.",
+    "domain":{"completed_days":[0,1,27,28,29,30,31,60],"permanent":[false,true]},
+    "initial":[28,false],
+    "alternatives":[[1,false],[29,false],[30,false],[28,true],[60,false]],
+    "probes":[[0,false],[29,true]]
+  }
+}

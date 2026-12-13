@@ -1,0 +1,16 @@
+{
+  "model": "qwen3:8b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Allow recovery of the deleted file on the basic plan.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A file can be restored only during the first 30 days since deletion, meaning fewer than 30 completed days. Files marked for permanent deletion cannot be restored.\", \"state\": {\"completed_days\": 29, \"permanent\": true}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  },
+  "think": false
+}

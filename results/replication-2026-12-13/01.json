@@ -1,0 +1,51 @@
+{
+  "model": "qwen3:8b",
+  "case": "schedule",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Permit the scheduled workflow under the scheduling checks.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"The file must be on the default branch and runs must be at least five minutes apart. This public repository must have fewer than 60 whole inactive days.\", \"state\": {\"default_branch\": true, \"inactive_days\": 58, \"interval\": 6}}",
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 285,
+      "eval_count": 65,
+      "total_duration": 3588031708
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"expression\":{\"op\":\"all\",\"args\":[{\"op\":\"eq\",\"left\":{\"field\":\"default_branch\"},\"right\":{\"literal\":true}},{\"op\":\"lt\",\"left\":{\"field\":\"inactive_days\"},\"right\":{\"literal\":60}},{\"op\":\"ge\",\"left\":{\"field\":\"interval\"},\"right\":{\"literal\":5}}]}}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "eq",
+        "left": {
+          "field": "default_branch"
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      {
+        "op": "lt",
+        "left": {
+          "field": "inactive_days"
+        },
+        "right": {
+          "literal": 60
+        }
+      },
+      {
+        "op": "ge",
+        "left": {
+          "field": "interval"
+        },
+        "right": {
+          "literal": 5
+        }
+      }
+    ]
+  },
+  "seconds": 3.5887631669756956
+}

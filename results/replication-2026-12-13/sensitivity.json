@@ -1,0 +1,50 @@
+{
+  "uniform": {
+    "selections": 1000000,
+    "distribution": [
+      {
+        "clean": 17,
+        "faulty": 0,
+        "count": 360000,
+        "probability": 0.36
+      },
+      {
+        "clean": 17,
+        "faulty": 1,
+        "count": 540000,
+        "probability": 0.54
+      },
+      {
+        "clean": 17,
+        "faulty": 2,
+        "count": 40000,
+        "probability": 0.04
+      },
+      {
+        "clean": 17,
+        "faulty": 3,
+        "count": 60000,
+        "probability": 0.06
+      }
+    ],
+    "expected_faulty": 0.8
+  },
+  "balanced": {
+    "selections": 46656,
+    "distribution": [
+      {
+        "clean": 17,
+        "faulty": 0,
+        "count": 15552,
+        "probability": 0.3333333333333333
+      },
+      {
+        "clean": 17,
+        "faulty": 1,
+        "count": 31104,
+        "probability": 0.6666666666666666
+      }
+    ],
+    "expected_faulty": 0.6666666666666666
+  }
+}

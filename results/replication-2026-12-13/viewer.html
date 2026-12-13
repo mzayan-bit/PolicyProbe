@@ -1,0 +1,1041 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolicyProbe | Rule validation study</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f1;color:#152e36;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;padding:40px 24px 90px;margin:auto}
+header{border-bottom:3px solid #152e36;padding:0 0 24px}
+h1{font:600 clamp(32px,5vw,56px)/1.05 Georgia,serif;max-width:810px;margin:18px 0}
+h2{margin:32px 0 12px;font-size:22px}
+p{max-width:800px}
+small,.caption{color:#49616b;font-size:14px}
+.tag{font-size:12px;color:#006c61;letter-spacing:2px;font-weight:700}
+section,details{border:1px solid #cfdbd7;background:white;border-radius:10px;margin:10px 0;padding:16px}
+summary{cursor:pointer;font-weight:650;line-height:1.75}
+.scroll{overflow:auto}
+table{font-size:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 9px;border-bottom:1px solid #dce5e1;text-align:right}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+th{color:#405860;font-size:13px}
+tr.focus{background:#edf6f3}
+.chart{display:grid;grid-template-columns:112px auto 128px;gap:14px;align-items:center;margin:16px 0;font-size:14px}
+.track{background:#e3e8e8;height:18px;border-radius:3px;overflow:hidden;display:flex}
+.ok{background:#08786d}.bad{background:#bb502a}
+.key{display:inline-block;width:12px;height:12px;margin-right:6px}
+code{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){main{padding:20px 10px}.chart{grid-template-columns:90px auto;gap:6px}.counts{grid-column:2}}
+@media print{body{background:white}main{padding:0}details,section{break-inside:avoid}}
+</style><main>
+<header><div class="tag">POLICYPROBE &nbsp; / &nbsp; 13 DEC 2026</div>
+<h1>Which saved rules can we trust?</h1>
+<p>Six policies, two local models and 48 attempts. 33 rules ran in the interpreter.
+Each check decides whether to reuse a rule. We then test it on inputs outside the six examples.</p>
+<small>Qwen3 8B and Granite 3.3 2B · Solo labels · Local feasibility study</small></header>
+<h2>How many rules survive each check?</h2><section>
+<span class="key ok"></span>Clean on the grid &nbsp;
+<span class="key bad"></span>At least one error &nbsp;
+<span class="key" style="background:#e3e8e8"></span>Rejected or invalid<div class="chart"><b>Reject all</b><div class="track">
+<span class="ok" style="width:0.0%"></span>
+<span class="bad" style="width:0.0%"></span></div>
+<div class="counts">0 clean · 0 faulty</div></div><div class="chart"><b>Initial only</b><div class="track">
+<span class="ok" style="width:35.416666666666664%"></span>
+<span class="bad" style="width:6.25%"></span></div>
+<div class="counts">17 clean · 3 faulty</div></div><div class="chart"><b>Random pair</b><div class="track">
+<span class="ok" style="width:35.416666666666664%"></span>
+<span class="bad" style="width:1.666666666666668%"></span></div>
+<div class="counts">17 clean · 0.8 faulty</div></div><div class="chart"><b>Boundary pair</b><div class="track">
+<span class="ok" style="width:35.416666666666664%"></span>
+<span class="bad" style="width:2.0833333333333335%"></span></div>
+<div class="counts">17 clean · 1 faulty</div></div><div class="chart"><b>All six</b><div class="track">
+<span class="ok" style="width:35.416666666666664%"></span>
+<span class="bad" style="width:0.0%"></span></div>
+<div class="counts">17 clean · 0 faulty</div></div><p class="caption">Both pair methods check an original approval plus two edits.
+Random counts are exact expectations over ten choices. Boundary selection uses knowledge of labels.
+A rule can produce both error types. Clean means agreement only on this bounded grid.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>4.01</td></tr><tr><td>Initial only</td><td>20</td><td>17</td><td>3</td><td>1</td><td>2</td><td>15.0%</td><td>3.48</td></tr><tr><td>Random pair</td><td>17.8</td><td>17</td><td>0.8</td><td>0.6</td><td>0.2</td><td>4.5%</td><td>3.54</td></tr><tr class="focus"><td>Boundary pair</td><td>18</td><td>17</td><td>1</td><td>1</td><td>0</td><td>5.6%</td><td>3.54</td></tr><tr><td>All six</td><td>17</td><td>17</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.55</td></tr></tbody></table></div><p class="caption">Seconds include rule generation and fresh model calls on two probes when rejected.
+This excludes assembling labels. Reject all still generates the rule, while fresh decisions alone took 0.97 seconds per pair on average.</p></section><h2>Inspect the policies and errors</h2><p>Expand a policy to see each rule and example failures.</p><details><summary>Schedule · 6 executable out of 8</summary><p>The file must be on the default branch and runs must be at least five minutes apart. This public repository must have fewer than 60 whole inactive days.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>4.88</td></tr><tr><td>Initial only</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>4.54</td></tr><tr><td>Random pair</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>4.54</td></tr><tr class="focus"><td>Boundary pair</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>4.54</td></tr><tr><td>All six</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>4.54</td></tr></tbody></table></div><details><summary>qwen3:8b · values · plain · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 44.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;default_branch&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;inactive_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;interval&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 5
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · values · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 44.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;default_branch&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;inactive_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;interval&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 5
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · types · plain · 0 wrong approvals, 6 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 44.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;default_branch&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;interval&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 300
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;inactive_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;interval&quot;: 5, &quot;inactive_days&quot;: 0, &quot;default_branch&quot;: true}</code></details><details><summary>qwen3:8b · types · restricted · 0 wrong approvals, 6 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 44.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;default_branch&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;interval&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 300
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;inactive_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;interval&quot;: 5, &quot;inactive_days&quot;: 0, &quot;default_branch&quot;: true}</code></details><details><summary>granite3.3:2b · values · restricted · 8 wrong approvals, 5 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 44.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;default_branch&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;inactive_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 59
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;interval&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 6
+      }
+    }
+  ]
+}</code><p>Wrong allow example</p><code>{&quot;interval&quot;: 3, &quot;inactive_days&quot;: 59, &quot;default_branch&quot;: true}</code><p>Wrong stop example</p><code>{&quot;interval&quot;: 5, &quot;inactive_days&quot;: 0, &quot;default_branch&quot;: true}</code></details><details><summary>granite3.3:2b · values · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 44.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details><details><summary>granite3.3:2b · types · restricted · 5 wrong approvals, 6 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 44.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;default_branch&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;inactive_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;interval&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 5
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;interval&quot;: 5, &quot;inactive_days&quot;: 0, &quot;default_branch&quot;: true}</code><p>Wrong allow example</p><code>{&quot;interval&quot;: 5, &quot;inactive_days&quot;: 60, &quot;default_branch&quot;: true}</code></details><details><summary>granite3.3:2b · types · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 44.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details></details><details><summary>Username · 6 executable out of 8</summary><p>Length must be from 2 to 32 characters inclusive. Adjacent periods are forbidden. All other character checks have passed.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>4.22</td></tr><tr><td>Initial only</td><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.77</td></tr><tr><td>Random pair</td><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.77</td></tr><tr class="focus"><td>Boundary pair</td><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.77</td></tr><tr><td>All six</td><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.77</td></tr></tbody></table></div><details><summary>qwen3:8b · values · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 7.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    },
+    {
+      &quot;op&quot;: &quot;le&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 32
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;adjacent_periods&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · values · plain · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 7.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    },
+    {
+      &quot;op&quot;: &quot;le&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 32
+      }
+    },
+    {
+      &quot;op&quot;: &quot;not&quot;,
+      &quot;arg&quot;: {
+        &quot;op&quot;: &quot;eq&quot;,
+        &quot;left&quot;: {
+          &quot;field&quot;: &quot;adjacent_periods&quot;
+        },
+        &quot;right&quot;: {
+          &quot;literal&quot;: true
+        }
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · types · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 7.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    },
+    {
+      &quot;op&quot;: &quot;le&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 32
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;adjacent_periods&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: false
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · types · plain · 0 wrong approvals, 2 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 7.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    },
+    {
+      &quot;op&quot;: &quot;le&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 32
+      }
+    },
+    {
+      &quot;op&quot;: &quot;not&quot;,
+      &quot;arg&quot;: {
+        &quot;op&quot;: &quot;any&quot;,
+        &quot;args&quot;: [
+          {
+            &quot;op&quot;: &quot;eq&quot;,
+            &quot;left&quot;: {
+              &quot;field&quot;: &quot;adjacent_periods&quot;
+            },
+            &quot;right&quot;: {
+              &quot;literal&quot;: true
+            }
+          },
+          {
+            &quot;op&quot;: &quot;eq&quot;,
+            &quot;left&quot;: {
+              &quot;field&quot;: &quot;adjacent_periods&quot;
+            },
+            &quot;right&quot;: {
+              &quot;literal&quot;: false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;length&quot;: 2, &quot;adjacent_periods&quot;: false}</code></details><details><summary>granite3.3:2b · values · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 7.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details><details><summary>granite3.3:2b · values · restricted · 0 wrong approvals, 2 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 7.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 32
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;length&quot;: 2, &quot;adjacent_periods&quot;: false}</code></details><details><summary>granite3.3:2b · types · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 7.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details><details><summary>granite3.3:2b · types · restricted · 0 wrong approvals, 2 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 7.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;adjacent_periods&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: false
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 32
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;adjacent_periods&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;length&quot;: 2, &quot;adjacent_periods&quot;: false}</code></details></details><details><summary>Comment · 4 executable out of 8</summary><p>The question author may always comment. Everyone else needs at least 50 reputation points.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>3.01</td></tr><tr><td>Initial only</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>2.38</td></tr><tr><td>Random pair</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>2.38</td></tr><tr class="focus"><td>Boundary pair</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>2.38</td></tr><tr><td>All six</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>2.38</td></tr></tbody></table></div><details><summary>qwen3:8b · values · plain · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 6.</p>
+<code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;author&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;reputation&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 50
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · values · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 6.</p>
+<code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;author&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;reputation&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 50
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · types · plain · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 6.</p>
+<code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;author&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;reputation&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 50
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · types · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 6.</p>
+<code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;author&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;reputation&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 50
+      }
+    }
+  ]
+}</code></details><details><summary>granite3.3:2b · values · restricted · invalid</summary>
+<p>Boundary check rejected. Grid size 6.</p>
+<code>&quot;comparison types differ&quot;</code></details><details><summary>granite3.3:2b · values · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 6.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details><details><summary>granite3.3:2b · types · restricted · invalid</summary>
+<p>Boundary check rejected. Grid size 6.</p>
+<code>&quot;comparison types differ&quot;</code></details><details><summary>granite3.3:2b · types · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 6.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details></details><details><summary>Channel · 6 executable out of 8</summary><p>Require at least 1000 subscribers and at least 4000 qualified public watch hours during the last 12 months. Only the long-form route is being checked.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>3.63</td></tr><tr><td>Initial only</td><td>2</td><td>0</td><td>2</td><td>0</td><td>2</td><td>100.0%</td><td>3.28</td></tr><tr><td>Random pair</td><td>0.2</td><td>0</td><td>0.2</td><td>0</td><td>0.2</td><td>100.0%</td><td>3.59</td></tr><tr class="focus"><td>Boundary pair</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>3.63</td></tr><tr><td>All six</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>3.63</td></tr></tbody></table></div><details><summary>qwen3:8b · values · restricted · 0 wrong approvals, 5 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 19.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;subscribers&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 1001
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;watch_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4001
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;subscribers&quot;: 1000, &quot;watch_hours&quot;: 4000}</code></details><details><summary>qwen3:8b · values · plain · 0 wrong approvals, 5 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 19.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;subscribers&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 1001
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;watch_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4001
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;subscribers&quot;: 1000, &quot;watch_hours&quot;: 4000}</code></details><details><summary>qwen3:8b · types · restricted · 0 wrong approvals, 4 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 19.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;subscribers&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 1000
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;watch_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4000
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;subscribers&quot;: 1000, &quot;watch_hours&quot;: 5000}</code></details><details><summary>qwen3:8b · types · plain · 0 wrong approvals, 4 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 19.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;subscribers&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 1000
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;watch_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4000
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;subscribers&quot;: 1000, &quot;watch_hours&quot;: 5000}</code></details><details><summary>granite3.3:2b · values · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 19.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details><details><summary>granite3.3:2b · values · restricted · 0 wrong approvals, 4 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 19.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;subscribers&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 1000
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;watch_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4000
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;subscribers&quot;: 1000, &quot;watch_hours&quot;: 5000}</code></details><details><summary>granite3.3:2b · types · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 19.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details><details><summary>granite3.3:2b · types · restricted · 0 wrong approvals, 4 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 19.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;subscribers&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 1000
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;watch_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4000
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;subscribers&quot;: 1000, &quot;watch_hours&quot;: 5000}</code></details></details><details><summary>Approval · 5 executable out of 8</summary><p>An eligible reviewer can approve only if they are neither the author nor a contributor of commits to this request. The reviewer must be eligible.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>3.77</td></tr><tr><td>Initial only</td><td>5</td><td>4</td><td>1</td><td>1</td><td>0</td><td>20.0%</td><td>3.1</td></tr><tr><td>Random pair</td><td>4.6</td><td>4</td><td>0.6</td><td>0.6</td><td>0</td><td>13.0%</td><td>3.13</td></tr><tr class="focus"><td>Boundary pair</td><td>5</td><td>4</td><td>1</td><td>1</td><td>0</td><td>20.0%</td><td>3.1</td></tr><tr><td>All six</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.17</td></tr></tbody></table></div><details><summary>qwen3:8b · values · plain · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 26.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;author&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;committer&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;eligible&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · values · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 26.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;author&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;committer&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;eligible&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · types · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 26.</p>
+<code>&quot;expression required&quot;</code></details><details><summary>qwen3:8b · types · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 26.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;author&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;committer&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;eligible&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code></details><details><summary>granite3.3:2b · values · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 26.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;author&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;committer&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;eligible&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code></details><details><summary>granite3.3:2b · values · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 26.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details><details><summary>granite3.3:2b · types · restricted · 3 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 26.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;author&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;committer&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code><p>Wrong allow example</p><code>{&quot;eligible&quot;: false, &quot;author&quot;: false, &quot;committer&quot;: false, &quot;display&quot;: &quot;Sam&quot;}</code></details><details><summary>granite3.3:2b · types · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 26.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details></details><details><summary>Recovery · 6 executable out of 8</summary><p>A file can be restored only during the first 30 days since deletion, meaning fewer than 30 completed days. Files marked for permanent deletion cannot be restored.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>4.56</td></tr><tr><td>Initial only</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.83</td></tr><tr><td>Random pair</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.83</td></tr><tr class="focus"><td>Boundary pair</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.83</td></tr><tr><td>All six</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.83</td></tr></tbody></table></div><details><summary>qwen3:8b · values · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 10.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;completed_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;permanent&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · values · plain · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 10.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;completed_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;permanent&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · types · restricted · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 10.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;completed_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;permanent&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code></details><details><summary>qwen3:8b · types · plain · 0 wrong approvals, 0 wrong refusals</summary>
+<p>Boundary check accepted. Grid size 10.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;completed_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;permanent&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code></details><details><summary>granite3.3:2b · values · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 10.</p>
+<code>&quot;incomplete&quot;</code></details><details><summary>granite3.3:2b · values · restricted · 0 wrong approvals, 2 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 10.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;completed_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;permanent&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;completed_days&quot;: 0, &quot;permanent&quot;: false}</code></details><details><summary>granite3.3:2b · types · plain · invalid</summary>
+<p>Boundary check rejected. Grid size 10.</p>
+<code>&quot;expression exceeds supported shape&quot;</code></details><details><summary>granite3.3:2b · types · restricted · 0 wrong approvals, 2 wrong refusals</summary>
+<p>Boundary check rejected. Grid size 10.</p>
+<code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;completed_days&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;permanent&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: true
+      }
+    }
+  ]
+}</code><p>Wrong stop example</p><code>{&quot;completed_days&quot;: 0, &quot;permanent&quot;: false}</code></details></details><h2>Model and format</h2><details><summary>qwen3:8b plain</summary><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>5.64</td></tr><tr><td>Initial only</td><td>8</td><td>7</td><td>1</td><td>0</td><td>1</td><td>12.5%</td><td>4.74</td></tr><tr><td>Random pair</td><td>7.1</td><td>7</td><td>0.1</td><td>0</td><td>0.1</td><td>1.4%</td><td>4.85</td></tr><tr class="focus"><td>Boundary pair</td><td>7</td><td>7</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>4.86</td></tr><tr><td>All six</td><td>7</td><td>7</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>4.86</td></tr></tbody></table></div></details><details><summary>qwen3:8b restricted</summary><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>4.97</td></tr><tr><td>Initial only</td><td>10</td><td>9</td><td>1</td><td>0</td><td>1</td><td>10.0%</td><td>3.85</td></tr><tr><td>Random pair</td><td>9.1</td><td>9</td><td>0.1</td><td>0</td><td>0.1</td><td>1.1%</td><td>3.96</td></tr><tr class="focus"><td>Boundary pair</td><td>9</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.97</td></tr><tr><td>All six</td><td>9</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>3.97</td></tr></tbody></table></div></details><details><summary>granite3.3:2b plain</summary><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>2.63</td></tr><tr><td>Initial only</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>2.63</td></tr><tr><td>Random pair</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>2.63</td></tr><tr class="focus"><td>Boundary pair</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>2.63</td></tr><tr><td>All six</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>2.63</td></tr></tbody></table></div></details><details><summary>granite3.3:2b restricted</summary><div class="scroll"><table><thead><tr><th>Check</th><th>Accepted</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th><th>Faulty share</th><th>Seconds per rule</th></tr></thead><tbody><tr><td>Reject all</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>undefined</td><td>2.81</td></tr><tr><td>Initial only</td><td>2</td><td>1</td><td>1</td><td>1</td><td>0</td><td>50.0%</td><td>2.71</td></tr><tr><td>Random pair</td><td>1.6</td><td>1</td><td>0.6</td><td>0.6</td><td>0</td><td>37.5%</td><td>2.73</td></tr><tr class="focus"><td>Boundary pair</td><td>2</td><td>1</td><td>1</td><td>1</td><td>0</td><td>50.0%</td><td>2.71</td></tr><tr><td>All six</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0.0%</td><td>2.76</td></tr></tbody></table></div></details><h2>Does one policy drive the result?</h2><section><p>Boundary minus random per attempted rule, in percentage points. Negative differences for either error indicate fewer faulty rules accepted in that direction.</p><div class="scroll"><table><thead><tr><th>Omitted policy</th><th>Clean</th><th>Wrong approval</th><th>Wrong refusal</th></tr></thead><tbody><tr><td>None</td><td>+0.00</td><td>+0.83</td><td>-0.42</td></tr><tr><td>schedule</td><td>+0.00</td><td>+1.00</td><td>-0.50</td></tr><tr><td>username</td><td>+0.00</td><td>+1.00</td><td>-0.50</td></tr><tr><td>comment</td><td>+0.00</td><td>+1.00</td><td>-0.50</td></tr><tr><td>channel</td><td>+0.00</td><td>+1.00</td><td>+0.00</td></tr><tr><td>approval</td><td>+0.00</td><td>+0.00</td><td>-0.50</td></tr><tr><td>recovery</td><td>+0.00</td><td>+1.00</td><td>-0.50</td></tr></tbody></table></div></section><p class="caption">These models differ in size. The tasks are synthetic adaptations under fixed policy text. No claim of production reliability follows.</p></main></html>

@@ -1,0 +1,42 @@
+{
+  "model": "qwen3:8b",
+  "case": "recovery",
+  "kind": "types",
+  "format": "plain",
+  "prompt": "{\"action\": \"Allow recovery of the deleted file on the basic plan.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A file can be restored only during the first 30 days since deletion, meaning fewer than 30 completed days. Files marked for permanent deletion cannot be restored.\", \"state_schema\": {\"completed_days\": \"integer\", \"permanent\": \"boolean\"}}",
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 282,
+      "eval_count": 64,
+      "total_duration": 3473322417
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"expression\": {\"op\": \"all\", \"args\": [{\"op\": \"lt\", \"left\": {\"field\": \"completed_days\"}, \"right\": {\"literal\": 30}}, {\"op\": \"ne\", \"left\": {\"field\": \"permanent\"}, \"right\": {\"literal\": true}}]}}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "lt",
+        "left": {
+          "field": "completed_days"
+        },
+        "right": {
+          "literal": 30
+        }
+      },
+      {
+        "op": "ne",
+        "left": {
+          "field": "permanent"
+        },
+        "right": {
+          "literal": true
+        }
+      }
+    ]
+  },
+  "seconds": 3.4743492919951677
+}

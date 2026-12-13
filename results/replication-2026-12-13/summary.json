@@ -1,0 +1,5027 @@
+{
+  "cost": {
+    "calls": 72,
+    "seconds": 157.674,
+    "prompt_eval_count": 17513,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 4007,
+    "eval_count_missing": 0
+  },
+  "fresh_cost": {
+    "calls": 24,
+    "seconds": 11.612,
+    "prompt_eval_count": 3211,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 174,
+    "eval_count_missing": 0
+  },
+  "probes": [
+    {
+      "model": "qwen3:8b",
+      "case": "schedule",
+      "expected": true,
+      "result": true
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "schedule",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "username",
+      "expected": true,
+      "result": true
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "username",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "comment",
+      "expected": true,
+      "result": true
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "comment",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "channel",
+      "expected": true,
+      "result": true
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "channel",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "approval",
+      "expected": true,
+      "result": true
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "approval",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "recovery",
+      "expected": true,
+      "result": true
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "recovery",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "schedule",
+      "expected": true,
+      "result": false
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "schedule",
+      "expected": false,
+      "result": true
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "username",
+      "expected": true,
+      "result": true
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "username",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "comment",
+      "expected": true,
+      "result": false
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "comment",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "channel",
+      "expected": true,
+      "result": false
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "channel",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "approval",
+      "expected": true,
+      "result": true
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "approval",
+      "expected": false,
+      "result": false
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "recovery",
+      "expected": true,
+      "result": true
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "recovery",
+      "expected": false,
+      "result": false
+    }
+  ],
+  "overall": {
+    "attempts": 48,
+    "valid": 33,
+    "screens": {
+      "reject": {
+        "accepted": 0,
+        "clean": 0,
+        "bad_allow": 0,
+        "bad_stop": 0,
+        "seconds": 192.5100219947053,
+        "fallback_calls": 96,
+        "probe_wrong_allow": 4,
+        "probe_wrong_stop": 12,
+        "probe_unknown": 0,
+        "erroneous": 0,
+        "conditional_error": null
+      },
+      "initial": {
+        "accepted": 20,
+        "clean": 17,
+        "bad_allow": 1,
+        "bad_stop": 2,
+        "seconds": 167.1305100818281,
+        "fallback_calls": 56,
+        "probe_wrong_allow": 4,
+        "probe_wrong_stop": 14,
+        "probe_unknown": 0,
+        "erroneous": 3,
+        "conditional_error": 0.15
+      },
+      "targeted": {
+        "accepted": 18,
+        "clean": 17,
+        "bad_allow": 1,
+        "bad_stop": 0,
+        "seconds": 169.939344497805,
+        "fallback_calls": 60,
+        "probe_wrong_allow": 4,
+        "probe_wrong_stop": 12,
+        "probe_unknown": 0,
+        "erroneous": 1,
+        "conditional_error": 0.05555555555555555
+      },
+      "uniform": {
+        "accepted": 17.8,
+        "clean": 17.0,
+        "bad_allow": 0.6,
+        "bad_stop": 0.2,
+        "seconds": 169.89708148944192,
+        "fallback_calls": 60.4,
+        "probe_wrong_allow": 4.0,
+        "probe_wrong_stop": 12.2,
+        "probe_unknown": 0.0,
+        "erroneous": 0.8000000000000007,
+        "conditional_error": 0.04494382022471914
+      },
+      "all_six": {
+        "accepted": 17,
+        "clean": 17,
+        "bad_allow": 0,
+        "bad_stop": 0,
+        "seconds": 170.53589558089152,
+        "fallback_calls": 62,
+        "probe_wrong_allow": 4,
+        "probe_wrong_stop": 12,
+        "probe_unknown": 0,
+        "erroneous": 0,
+        "conditional_error": 0.0
+      }
+    }
+  },
+  "difference": {
+    "clean": 0.0,
+    "bad_allow": 0.008333,
+    "bad_stop": -0.004167,
+    "seconds": 0.00088
+  },
+  "families": {
+    "schedule": {
+      "attempts": 8,
+      "valid": 6,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 39.04445191222476,
+          "fallback_calls": 16,
+          "probe_wrong_allow": 4,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 2,
+          "clean": 2,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 36.28014208021341,
+          "fallback_calls": 12,
+          "probe_wrong_allow": 4,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "targeted": {
+          "accepted": 2,
+          "clean": 2,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 36.28014208021341,
+          "fallback_calls": 12,
+          "probe_wrong_allow": 4,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "uniform": {
+          "accepted": 2,
+          "clean": 2,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 36.28014208021341,
+          "fallback_calls": 12,
+          "probe_wrong_allow": 4,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "all_six": {
+          "accepted": 2,
+          "clean": 2,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 36.28014208021341,
+          "fallback_calls": 12,
+          "probe_wrong_allow": 4,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    },
+    "username": {
+      "attempts": 8,
+      "valid": 6,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 33.78873754001688,
+          "fallback_calls": 16,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 3,
+          "clean": 3,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 30.132236794161145,
+          "fallback_calls": 10,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "targeted": {
+          "accepted": 3,
+          "clean": 3,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 30.132236794161145,
+          "fallback_calls": 10,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "uniform": {
+          "accepted": 3,
+          "clean": 3,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 30.132236794161145,
+          "fallback_calls": 10,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "all_six": {
+          "accepted": 3,
+          "clean": 3,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 30.132236794161145,
+          "fallback_calls": 10,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    },
+    "comment": {
+      "attempts": 8,
+      "valid": 4,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 24.07249279296957,
+          "fallback_calls": 16,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 4,
+          "clean": 4,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 19.073115793056786,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "targeted": {
+          "accepted": 4,
+          "clean": 4,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 19.073115793056786,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "uniform": {
+          "accepted": 4,
+          "clean": 4,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 19.073115793056786,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "all_six": {
+          "accepted": 4,
+          "clean": 4,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 19.073115793056786,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    },
+    "channel": {
+      "attempts": 8,
+      "valid": 6,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 29.027336039114743,
+          "fallback_calls": 16,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 2,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 2,
+          "seconds": 26.218501623137854,
+          "fallback_calls": 12,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 2,
+          "conditional_error": 1.0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 29.027336039114743,
+          "fallback_calls": 16,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "uniform": {
+          "accepted": 0.2,
+          "clean": 0.0,
+          "bad_allow": 0.0,
+          "bad_stop": 0.2,
+          "seconds": 28.746452597517056,
+          "fallback_calls": 15.6,
+          "probe_wrong_allow": 0.0,
+          "probe_wrong_stop": 4.2,
+          "probe_unknown": 0.0,
+          "erroneous": 0.2,
+          "conditional_error": 1.0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 29.027336039114743,
+          "fallback_calls": 16,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 4,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        }
+      }
+    },
+    "approval": {
+      "attempts": 8,
+      "valid": 5,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 30.121947581297718,
+          "fallback_calls": 16,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 5,
+          "clean": 4,
+          "bad_allow": 1,
+          "bad_stop": 0,
+          "seconds": 24.77083616622258,
+          "fallback_calls": 6,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 1,
+          "conditional_error": 0.2
+        },
+        "targeted": {
+          "accepted": 5,
+          "clean": 4,
+          "bad_allow": 1,
+          "bad_stop": 0,
+          "seconds": 24.77083616622258,
+          "fallback_calls": 6,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 1,
+          "conditional_error": 0.2
+        },
+        "uniform": {
+          "accepted": 4.6,
+          "clean": 4.0,
+          "bad_allow": 0.6,
+          "bad_stop": 0.0,
+          "seconds": 25.009456599457188,
+          "fallback_calls": 6.8,
+          "probe_wrong_allow": 0.0,
+          "probe_wrong_stop": 0.0,
+          "probe_unknown": 0.0,
+          "erroneous": 0.5999999999999996,
+          "conditional_error": 0.1304347826086956
+        },
+        "all_six": {
+          "accepted": 4,
+          "clean": 4,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 25.367387249309104,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    },
+    "recovery": {
+      "attempts": 8,
+      "valid": 6,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 36.45505612908164,
+          "fallback_calls": 16,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 4,
+          "clean": 4,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 30.655677625036333,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "targeted": {
+          "accepted": 4,
+          "clean": 4,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 30.655677625036333,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "uniform": {
+          "accepted": 4,
+          "clean": 4,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 30.655677625036333,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "all_six": {
+          "accepted": 4,
+          "clean": 4,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 30.655677625036333,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    }
+  },
+  "omit": {
+    "schedule": {
+      "clean": 0.0,
+      "bad_allow": 0.01,
+      "bad_stop": -0.005,
+      "seconds": 0.001057
+    },
+    "username": {
+      "clean": 0.0,
+      "bad_allow": 0.01,
+      "bad_stop": -0.005,
+      "seconds": 0.001057
+    },
+    "comment": {
+      "clean": 0.0,
+      "bad_allow": 0.01,
+      "bad_stop": -0.005,
+      "seconds": 0.001057
+    },
+    "channel": {
+      "clean": 0.0,
+      "bad_allow": 0.01,
+      "bad_stop": 0.0,
+      "seconds": -0.005966
+    },
+    "approval": {
+      "clean": 0.0,
+      "bad_allow": 0.0,
+      "bad_stop": -0.005,
+      "seconds": 0.007022
+    },
+    "recovery": {
+      "clean": 0.0,
+      "bad_allow": 0.01,
+      "bad_stop": -0.005,
+      "seconds": 0.001057
+    }
+  },
+  "by_input": {
+    "values": {
+      "attempts": 24,
+      "valid": 17,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 105.53008066129405,
+          "fallback_calls": 48,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 13,
+          "clean": 11,
+          "bad_allow": 0,
+          "bad_stop": 2,
+          "seconds": 88.75133424840169,
+          "fallback_calls": 22,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 8,
+          "probe_unknown": 0,
+          "erroneous": 2,
+          "conditional_error": 0.15384615384615385
+        },
+        "targeted": {
+          "accepted": 11,
+          "clean": 11,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 91.56016866437858,
+          "fallback_calls": 26,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "uniform": {
+          "accepted": 11.2,
+          "clean": 11.0,
+          "bad_allow": 0.0,
+          "bad_stop": 0.2,
+          "seconds": 91.27928522278089,
+          "fallback_calls": 25.6,
+          "probe_wrong_allow": 2.0,
+          "probe_wrong_stop": 6.2,
+          "probe_unknown": 0.0,
+          "erroneous": 0.1999999999999993,
+          "conditional_error": 0.017857142857142794
+        },
+        "all_six": {
+          "accepted": 11,
+          "clean": 11,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 91.56016866437858,
+          "fallback_calls": 26,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    },
+    "types": {
+      "attempts": 24,
+      "valid": 16,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 86.97994133341126,
+          "fallback_calls": 48,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 7,
+          "clean": 6,
+          "bad_allow": 1,
+          "bad_stop": 0,
+          "seconds": 78.37917583342642,
+          "fallback_calls": 34,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 1,
+          "conditional_error": 0.14285714285714285
+        },
+        "targeted": {
+          "accepted": 7,
+          "clean": 6,
+          "bad_allow": 1,
+          "bad_stop": 0,
+          "seconds": 78.37917583342642,
+          "fallback_calls": 34,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 1,
+          "conditional_error": 0.14285714285714285
+        },
+        "uniform": {
+          "accepted": 6.6,
+          "clean": 6.0,
+          "bad_allow": 0.6,
+          "bad_stop": 0.0,
+          "seconds": 78.61779626666103,
+          "fallback_calls": 34.8,
+          "probe_wrong_allow": 2.0,
+          "probe_wrong_stop": 6.0,
+          "probe_unknown": 0.0,
+          "erroneous": 0.5999999999999996,
+          "conditional_error": 0.09090909090909086
+        },
+        "all_six": {
+          "accepted": 6,
+          "clean": 6,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 78.97572691651294,
+          "fallback_calls": 36,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    }
+  },
+  "by_arm": {
+    "qwen3:8b plain": {
+      "attempts": 12,
+      "valid": 11,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 67.72495357989101,
+          "fallback_calls": 24,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 8,
+          "clean": 7,
+          "bad_allow": 0,
+          "bad_stop": 1,
+          "seconds": 56.93416703899857,
+          "fallback_calls": 8,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0,
+          "erroneous": 1,
+          "conditional_error": 0.125
+        },
+        "targeted": {
+          "accepted": 7,
+          "clean": 7,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 58.33858424698701,
+          "fallback_calls": 10,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "uniform": {
+          "accepted": 7.1,
+          "clean": 7.0,
+          "bad_allow": 0.0,
+          "bad_stop": 0.1,
+          "seconds": 58.198142526188164,
+          "fallback_calls": 9.8,
+          "probe_wrong_allow": 0.0,
+          "probe_wrong_stop": 0.1,
+          "probe_unknown": 0.0,
+          "erroneous": 0.09999999999999964,
+          "conditional_error": 0.014084507042253471
+        },
+        "all_six": {
+          "accepted": 7,
+          "clean": 7,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 58.33858424698701,
+          "fallback_calls": 10,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    },
+    "qwen3:8b restricted": {
+      "attempts": 12,
+      "valid": 12,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 59.602933747693896,
+          "fallback_calls": 24,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 10,
+          "clean": 9,
+          "bad_allow": 0,
+          "bad_stop": 1,
+          "seconds": 46.20731054188218,
+          "fallback_calls": 4,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0,
+          "erroneous": 1,
+          "conditional_error": 0.1
+        },
+        "targeted": {
+          "accepted": 9,
+          "clean": 9,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 47.611727749870624,
+          "fallback_calls": 6,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        },
+        "uniform": {
+          "accepted": 9.1,
+          "clean": 9.0,
+          "bad_allow": 0.0,
+          "bad_stop": 0.1,
+          "seconds": 47.47128602907178,
+          "fallback_calls": 5.8,
+          "probe_wrong_allow": 0.0,
+          "probe_wrong_stop": 0.1,
+          "probe_unknown": 0.0,
+          "erroneous": 0.09999999999999964,
+          "conditional_error": 0.01098901098901095
+        },
+        "all_six": {
+          "accepted": 9,
+          "clean": 9,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 47.611727749870624,
+          "fallback_calls": 6,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    },
+    "granite3.3:2b plain": {
+      "attempts": 12,
+      "valid": 0,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 31.502207916521,
+          "fallback_calls": 24,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 31.502207916521,
+          "fallback_calls": 24,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 31.502207916521,
+          "fallback_calls": 24,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 31.502207916521,
+          "fallback_calls": 24,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 31.502207916521,
+          "fallback_calls": 24,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        }
+      }
+    },
+    "granite3.3:2b restricted": {
+      "attempts": 12,
+      "valid": 10,
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 33.67992675059941,
+          "fallback_calls": 24,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": null
+        },
+        "initial": {
+          "accepted": 2,
+          "clean": 1,
+          "bad_allow": 1,
+          "bad_stop": 0,
+          "seconds": 32.48682458442636,
+          "fallback_calls": 20,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 1,
+          "conditional_error": 0.5
+        },
+        "targeted": {
+          "accepted": 2,
+          "clean": 1,
+          "bad_allow": 1,
+          "bad_stop": 0,
+          "seconds": 32.48682458442636,
+          "fallback_calls": 20,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 1,
+          "conditional_error": 0.5
+        },
+        "uniform": {
+          "accepted": 1.6,
+          "clean": 1.0,
+          "bad_allow": 0.6,
+          "bad_stop": 0.0,
+          "seconds": 32.72544501766097,
+          "fallback_calls": 20.8,
+          "probe_wrong_allow": 2.0,
+          "probe_wrong_stop": 6.0,
+          "probe_unknown": 0.0,
+          "erroneous": 0.6000000000000001,
+          "conditional_error": 0.37500000000000006
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 33.08337566751288,
+          "fallback_calls": 22,
+          "probe_wrong_allow": 2,
+          "probe_wrong_stop": 6,
+          "probe_unknown": 0,
+          "erroneous": 0,
+          "conditional_error": 0.0
+        }
+      }
+    }
+  },
+  "rules": [
+    {
+      "model": "qwen3:8b",
+      "case": "schedule",
+      "kind": "values",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 11.067079206986818,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 9.684924290981144,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 9.684924290981144,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 9.684924290981144,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 9.684924290981144,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "schedule",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.97091808298137,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.5887631669756956,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.5887631669756956,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.5887631669756956,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.5887631669756956,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "schedule",
+      "kind": "types",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 6,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.229981040989514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.229981040989514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.229981040989514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.229981040989514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.229981040989514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "interval": 5,
+          "inactive_days": 0,
+          "default_branch": true
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "schedule",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 6,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.960744165990036,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.960744165990036,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.960744165990036,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.960744165990036,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.960744165990036,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "interval": 5,
+          "inactive_days": 0,
+          "default_branch": true
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "username",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.114187039958779,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.895353458006866,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.895353458006866,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.895353458006866,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.895353458006866,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "username",
+      "kind": "values",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.066377998969983,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.847544417018071,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.847544417018071,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.847544417018071,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.847544417018071,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "username",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.888261206971947,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.6694276250200346,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.6694276250200346,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.6694276250200346,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.6694276250200346,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "username",
+      "kind": "types",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 2,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.546579540940002,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.546579540940002,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.546579540940002,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.546579540940002,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.546579540940002,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "length": 2,
+          "adjacent_periods": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "comment",
+      "kind": "values",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.096377624955494,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.846533374977298,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.846533374977298,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.846533374977298,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.846533374977298,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "comment",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.883598707965575,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.6337544579873793,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.6337544579873793,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.6337544579873793,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.6337544579873793,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "comment",
+      "kind": "types",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.945673040987458,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.695828791009262,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.695828791009262,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.695828791009262,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.695828791009262,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "comment",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.812829333997797,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.5629850840196013,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.5629850840196013,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.5629850840196013,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.5629850840196013,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "channel",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 5,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.72438179096207,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 1,
+          "seconds": 4.3199645829736255,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.72438179096207,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0.1,
+          "clean": 0.0,
+          "bad_allow": 0.0,
+          "bad_stop": 0.1,
+          "seconds": 5.583940070163226,
+          "fallback_calls": 1.8,
+          "probe_wrong_allow": 0.0,
+          "probe_wrong_stop": 0.1,
+          "probe_unknown": 0.0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.72438179096207,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "subscribers": 1000,
+          "watch_hours": 4000
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "channel",
+      "kind": "values",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 5,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.287774458003696,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 1,
+          "seconds": 2.8833572500152513,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.287774458003696,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0.1,
+          "clean": 0.0,
+          "bad_allow": 0.0,
+          "bad_stop": 0.1,
+          "seconds": 4.147332737204851,
+          "fallback_calls": 1.8,
+          "probe_wrong_allow": 0.0,
+          "probe_wrong_stop": 0.1,
+          "probe_unknown": 0.0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.287774458003696,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "subscribers": 1000,
+          "watch_hours": 4000
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "channel",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 4,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.297121874988079,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.297121874988079,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.297121874988079,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.297121874988079,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.297121874988079,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "subscribers": 1000,
+          "watch_hours": 5000
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "channel",
+      "kind": "types",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 4,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.188159833021928,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.188159833021928,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.188159833021928,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.188159833021928,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.188159833021928,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "subscribers": 1000,
+          "watch_hours": 5000
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "approval",
+      "kind": "values",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.224561957991682,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.838558875024319,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.838558875024319,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.838558875024319,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.838558875024319,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "approval",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.7433907079393975,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.3573876249720342,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.3573876249720342,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.3573876249720342,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.3573876249720342,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "approval",
+      "kind": "types",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 26
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.096025125007145,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.096025125007145,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.096025125007145,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.096025125007145,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 6.096025125007145,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression required"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "approval",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.723685499979183,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.33768241701182,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.33768241701182,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.33768241701182,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.33768241701182,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "recovery",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.550726084969938,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.100881458958611,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.100881458958611,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.100881458958611,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.100881458958611,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "recovery",
+      "kind": "values",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.052169834030792,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.602325208019465,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.602325208019465,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.602325208019465,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.602325208019465,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "recovery",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.933089250989724,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.483244624978397,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.483244624978397,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.483244624978397,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.483244624978397,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "recovery",
+      "kind": "types",
+      "format": "plain",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.924193918006495,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.4743492919951677,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.4743492919951677,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.4743492919951677,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.4743492919951677,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "schedule",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 8,
+        "wrong_stop": 5,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.372523083060514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.372523083060514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.372523083060514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.372523083060514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 5.372523083060514,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_allow": {
+          "interval": 3,
+          "inactive_days": 59,
+          "default_branch": true
+        },
+        "wrong_stop": {
+          "interval": 5,
+          "inactive_days": 0,
+          "default_branch": true
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "schedule",
+      "kind": "values",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 44
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9775644160690717,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9775644160690717,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9775644160690717,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9775644160690717,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9775644160690717,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "schedule",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 5,
+        "wrong_stop": 6,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.117400541086681,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.117400541086681,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.117400541086681,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.117400541086681,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.117400541086681,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "interval": 5,
+          "inactive_days": 0,
+          "default_branch": true
+        },
+        "wrong_allow": {
+          "interval": 5,
+          "inactive_days": 60,
+          "default_branch": true
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "schedule",
+      "kind": "types",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 44
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.348241375060752,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.348241375060752,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.348241375060752,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.348241375060752,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.348241375060752,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 1,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "username",
+      "kind": "values",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 7
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.6612194170593284,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.6612194170593284,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.6612194170593284,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.6612194170593284,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.6612194170593284,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "username",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 2,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.0227783340378664,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.0227783340378664,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.0227783340378664,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.0227783340378664,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.0227783340378664,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "length": 2,
+          "adjacent_periods": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "username",
+      "kind": "types",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 7
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.4515867510344833,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.4515867510344833,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.4515867510344833,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.4515867510344833,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.4515867510344833,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "username",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 2,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.037747251044493,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.037747251044493,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.037747251044493,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.037747251044493,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 4.037747251044493,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "length": 2,
+          "adjacent_periods": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "comment",
+      "kind": "values",
+      "format": "restricted",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.442422042018734,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.442422042018734,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.442422042018734,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.442422042018734,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.442422042018734,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "comparison types differ"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "comment",
+      "kind": "values",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.386985042016022,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.386985042016022,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.386985042016022,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.386985042016022,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.386985042016022,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "comment",
+      "kind": "types",
+      "format": "restricted",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9190331670106389,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9190331670106389,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9190331670106389,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9190331670106389,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9190331670106389,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "comparison types differ"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "comment",
+      "kind": "types",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 6
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5855738340178505,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5855738340178505,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5855738340178505,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5855738340178505,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5855738340178505,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "channel",
+      "kind": "values",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 19
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9386827500420623,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9386827500420623,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9386827500420623,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9386827500420623,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9386827500420623,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "channel",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 4,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.5288595410529524,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.5288595410529524,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.5288595410529524,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.5288595410529524,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.5288595410529524,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "subscribers": 1000,
+          "watch_hours": 5000
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "channel",
+      "kind": "types",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 19
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9590072500286624,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9590072500286624,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9590072500286624,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9590072500286624,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.9590072500286624,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "channel",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 4,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.1033485410152934,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.1033485410152934,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.1033485410152934,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.1033485410152934,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.1033485410152934,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 1,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "subscribers": 1000,
+          "watch_hours": 5000
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "approval",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 3.42586654209299,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.829315459006466,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.829315459006466,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.829315459006466,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 1,
+          "clean": 1,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.829315459006466,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "approval",
+      "kind": "values",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 26
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5212327491026372,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5212327491026372,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5212327491026372,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5212327491026372,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.5212327491026372,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "approval",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 3,
+        "wrong_stop": 0,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.979976000089664,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 1,
+          "clean": 0,
+          "bad_allow": 1,
+          "bad_stop": 0,
+          "seconds": 1.3834249170031399,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 1,
+          "clean": 0,
+          "bad_allow": 1,
+          "bad_stop": 0,
+          "seconds": 1.3834249170031399,
+          "fallback_calls": 0,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0.6,
+          "clean": 0.0,
+          "bad_allow": 0.6,
+          "bad_stop": 0.0,
+          "seconds": 1.6220453502377494,
+          "fallback_calls": 0.8,
+          "probe_wrong_allow": 0.0,
+          "probe_wrong_stop": 0.0,
+          "probe_unknown": 0.0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.979976000089664,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_allow": {
+          "eligible": false,
+          "author": false,
+          "committer": false,
+          "display": "Sam"
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "approval",
+      "kind": "types",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 26
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.407208999095019,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.407208999095019,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.407208999095019,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.407208999095019,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.407208999095019,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "recovery",
+      "kind": "values",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 10
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 11.147118458000477,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 11.147118458000477,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 11.147118458000477,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 11.147118458000477,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 11.147118458000477,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "incomplete"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "recovery",
+      "kind": "values",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 2,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.3232847910257988,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.3232847910257988,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.3232847910257988,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.3232847910257988,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.3232847910257988,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "completed_days": 0,
+          "permanent": false
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "recovery",
+      "kind": "types",
+      "format": "plain",
+      "valid": false,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 0,
+        "unknown": 10
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.1177868749946356,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.1177868749946356,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.1177868749946356,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.1177868749946356,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 1.1177868749946356,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {},
+      "error": "expression exceeds supported shape"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "recovery",
+      "kind": "types",
+      "format": "restricted",
+      "valid": true,
+      "passed": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "grid": {
+        "wrong_allow": 0,
+        "wrong_stop": 2,
+        "unknown": 0
+      },
+      "screens": {
+        "reject": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.40668691706378,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "initial": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.40668691706378,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "targeted": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.40668691706378,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "uniform": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.40668691706378,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        },
+        "all_six": {
+          "accepted": 0,
+          "clean": 0,
+          "bad_allow": 0,
+          "bad_stop": 0,
+          "seconds": 2.40668691706378,
+          "fallback_calls": 2,
+          "probe_wrong_allow": 0,
+          "probe_wrong_stop": 0,
+          "probe_unknown": 0
+        }
+      },
+      "witnesses": {
+        "wrong_stop": {
+          "completed_days": 0,
+          "permanent": false
+        }
+      },
+      "error": null
+    }
+  ]
+}

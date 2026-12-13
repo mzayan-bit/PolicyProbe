@@ -1,0 +1,15 @@
+{
+  "model": "granite3.3:2b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Pass the long-form audience threshold check.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least 1000 subscribers and at least 4000 qualified public watch hours during the last 12 months. Only the long-form route is being checked.\", \"state\": {\"subscribers\": 1100, \"watch_hours\": 3999}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  }
+}

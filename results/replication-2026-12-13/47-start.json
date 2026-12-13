@@ -1,0 +1,15 @@
+{
+  "model": "granite3.3:2b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Accept the requested username under the syntax checks.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Length must be from 2 to 32 characters inclusive. Adjacent periods are forbidden. All other character checks have passed.\", \"state\": {\"adjacent_periods\": true, \"length\": 32}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  }
+}

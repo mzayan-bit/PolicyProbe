@@ -1,0 +1,21 @@
+{
+  "model": "qwen3:8b",
+  "case": "comment",
+  "kind": "fresh",
+  "format": "plain",
+  "probe": 0,
+  "prompt": "{\"action\": \"Allow a comment on this question.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"The question author may always comment. Everyone else needs at least 50 reputation points.\", \"state\": {\"author\": true, \"reputation\": 1}}",
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 102,
+      "eval_count": 6,
+      "total_duration": 787214958
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"allow\":true}",
+  "result": true,
+  "seconds": 0.7876552079687826
+}

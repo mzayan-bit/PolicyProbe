@@ -1,0 +1,51 @@
+{
+  "model": "qwen3:8b",
+  "case": "username",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Accept the requested username under the syntax checks.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Length must be from 2 to 32 characters inclusive. Adjacent periods are forbidden. All other character checks have passed.\", \"state\": {\"adjacent_periods\": false, \"length\": 31}}",
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 272,
+      "eval_count": 65,
+      "total_duration": 4894917042
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"expression\":{\"op\":\"all\",\"args\":[{\"op\":\"ge\",\"left\":{\"field\":\"length\"},\"right\":{\"literal\":2}},{\"op\":\"le\",\"left\":{\"field\":\"length\"},\"right\":{\"literal\":32}},{\"op\":\"ne\",\"left\":{\"field\":\"adjacent_periods\"},\"right\":{\"literal\":true}}]}}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "ge",
+        "left": {
+          "field": "length"
+        },
+        "right": {
+          "literal": 2
+        }
+      },
+      {
+        "op": "le",
+        "left": {
+          "field": "length"
+        },
+        "right": {
+          "literal": 32
+        }
+      },
+      {
+        "op": "ne",
+        "left": {
+          "field": "adjacent_periods"
+        },
+        "right": {
+          "literal": true
+        }
+      }
+    ]
+  },
+  "seconds": 4.895353458006866
+}

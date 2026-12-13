@@ -1,0 +1,21 @@
+{
+  "model": "granite3.3:2b",
+  "case": "username",
+  "kind": "fresh",
+  "format": "plain",
+  "probe": 1,
+  "prompt": "{\"action\": \"Accept the requested username under the syntax checks.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Length must be from 2 to 32 characters inclusive. Adjacent periods are forbidden. All other character checks have passed.\", \"state\": {\"adjacent_periods\": true, \"length\": 32}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 141,
+      "eval_count": 9,
+      "total_duration": 209041333
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"allow\": false\n}",
+  "result": false,
+  "seconds": 0.2094452500459738
+}

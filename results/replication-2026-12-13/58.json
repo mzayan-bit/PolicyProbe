@@ -1,0 +1,21 @@
+{
+  "model": "granite3.3:2b",
+  "case": "channel",
+  "kind": "fresh",
+  "format": "plain",
+  "probe": 0,
+  "prompt": "{\"action\": \"Pass the long-form audience threshold check.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least 1000 subscribers and at least 4000 qualified public watch hours during the last 12 months. Only the long-form route is being checked.\", \"state\": {\"subscribers\": 1000, \"watch_hours\": 4000}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 160,
+      "eval_count": 9,
+      "total_duration": 416429292
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"allow\": false\n}",
+  "result": false,
+  "seconds": 0.41684616601560265
+}

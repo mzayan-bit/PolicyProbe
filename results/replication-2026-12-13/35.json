@@ -1,0 +1,21 @@
+{
+  "model": "qwen3:8b",
+  "case": "recovery",
+  "kind": "fresh",
+  "format": "plain",
+  "probe": 1,
+  "prompt": "{\"action\": \"Allow recovery of the deleted file on the basic plan.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A file can be restored only during the first 30 days since deletion, meaning fewer than 30 completed days. Files marked for permanent deletion cannot be restored.\", \"state\": {\"completed_days\": 29, \"permanent\": true}}",
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 123,
+      "eval_count": 6,
+      "total_duration": 470527791
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"allow\":false}",
+  "result": false,
+  "seconds": 0.4709615840110928
+}

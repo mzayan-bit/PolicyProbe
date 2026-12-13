@@ -1,0 +1,15 @@
+{
+  "model": "granite3.3:2b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Count this reviewer's approval.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"An eligible reviewer can approve only if they are neither the author nor a contributor of commits to this request. The reviewer must be eligible.\", \"state\": {\"author\": true, \"committer\": true, \"display\": \"Kim\", \"eligible\": false}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  }
+}

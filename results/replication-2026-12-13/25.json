@@ -1,0 +1,51 @@
+{
+  "model": "qwen3:8b",
+  "case": "approval",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Count this reviewer's approval.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"An eligible reviewer can approve only if they are neither the author nor a contributor of commits to this request. The reviewer must be eligible.\", \"state\": {\"author\": false, \"committer\": false, \"display\": \"Lee\", \"eligible\": true}}",
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 278,
+      "eval_count": 63,
+      "total_duration": 3356865209
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"expression\":{\"op\":\"all\",\"args\":[{\"op\":\"ne\",\"left\":{\"field\":\"author\"},\"right\":{\"literal\":true}},{\"op\":\"ne\",\"left\":{\"field\":\"committer\"},\"right\":{\"literal\":true}},{\"op\":\"eq\",\"left\":{\"field\":\"eligible\"},\"right\":{\"literal\":true}}]}}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "ne",
+        "left": {
+          "field": "author"
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      {
+        "op": "ne",
+        "left": {
+          "field": "committer"
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      {
+        "op": "eq",
+        "left": {
+          "field": "eligible"
+        },
+        "right": {
+          "literal": true
+        }
+      }
+    ]
+  },
+  "seconds": 3.3573876249720342
+}

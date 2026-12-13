@@ -1,0 +1,21 @@
+{
+  "model": "granite3.3:2b",
+  "case": "schedule",
+  "kind": "fresh",
+  "format": "plain",
+  "probe": 1,
+  "prompt": "{\"action\": \"Permit the scheduled workflow under the scheduling checks.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"The file must be on the default branch and runs must be at least five minutes apart. This public repository must have fewer than 60 whole inactive days.\", \"state\": {\"default_branch\": true, \"inactive_days\": 60, \"interval\": 5}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 155,
+      "eval_count": 6,
+      "total_duration": 176765083
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"allow\": true}",
+  "result": true,
+  "seconds": 0.1773562080343254
+}

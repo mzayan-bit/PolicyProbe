@@ -1,0 +1,51 @@
+{
+  "model": "granite3.3:2b",
+  "case": "schedule",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Permit the scheduled workflow under the scheduling checks.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"The file must be on the default branch and runs must be at least five minutes apart. This public repository must have fewer than 60 whole inactive days.\", \"state\": {\"default_branch\": true, \"inactive_days\": 58, \"interval\": 6}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 324,
+      "eval_count": 128,
+      "total_duration": 4790698083
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"expression\": {\n    \"op\": \"all\",\n    \"args\": [\n      {\n        \"op\": \"eq\",\n        \"left\": {\"field\": \"default_branch\"},\n        \"right\": {\"literal\": true}\n      },\n      {\n        \"op\": \"ge\",\n        \"left\": {\"field\": \"inactive_days\"},\n        \"right\": {\n          \"literal\": 59\n        }\n      },\n      {\n        \"op\": \"lt\",\n        \"left\": {\"field\": \"interval\"},\n        \"right\": {\n          \"literal\": 6\n        }\n      }\n    ]\n  }\n}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "eq",
+        "left": {
+          "field": "default_branch"
+        },
+        "right": {
+          "literal": true
+        }
+      },
+      {
+        "op": "ge",
+        "left": {
+          "field": "inactive_days"
+        },
+        "right": {
+          "literal": 59
+        }
+      },
+      {
+        "op": "lt",
+        "left": {
+          "field": "interval"
+        },
+        "right": {
+          "literal": 6
+        }
+      }
+    ]
+  },
+  "seconds": 4.791181250009686
+}

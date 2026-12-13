@@ -1,0 +1,15 @@
+{
+  "model": "granite3.3:2b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Permit the scheduled workflow under the scheduling checks.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"The file must be on the default branch and runs must be at least five minutes apart. This public repository must have fewer than 60 whole inactive days.\", \"state\": {\"default_branch\": true, \"inactive_days\": 60, \"interval\": 5}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  }
+}

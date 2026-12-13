@@ -1,0 +1,60 @@
+{
+  "model": "granite3.3:2b",
+  "case": "username",
+  "kind": "types",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Accept the requested username under the syntax checks.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Length must be from 2 to 32 characters inclusive. Adjacent periods are forbidden. All other character checks have passed.\", \"state_schema\": {\"adjacent_periods\": \"boolean\", \"length\": \"integer\"}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 312,
+      "eval_count": 168,
+      "total_duration": 3469999750
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"expression\": {\n    \"op\": \"all\",\n    \"args\": [\n      {\n        \"op\": \"eq\",\n        \"left\": { \"field\": \"adjacent_periods\" },\n        \"right\": { \"literal\": false }\n      },\n      {\n        \"op\": \"eq\",\n        \"left\": { \"field\": \"length\" },\n        \"right\": {\n          \"literal\": 2\n        }\n      },\n      {\n        \"op\": \"eq\",\n        \"left\": { \"field\": \"length\" },\n        \"right\": {\n          \"literal\": 32\n        }\n      },\n      {\n        \"op\": \"ne\",\n        \"left\": { \"field\": \"adjacent_periods\" },\n        \"right\": { \"literal\": true }\n      }\n    ]\n  }\n}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "eq",
+        "left": {
+          "field": "adjacent_periods"
+        },
+        "right": {
+          "literal": false
+        }
+      },
+      {
+        "op": "eq",
+        "left": {
+          "field": "length"
+        },
+        "right": {
+          "literal": 2
+        }
+      },
+      {
+        "op": "eq",
+        "left": {
+          "field": "length"
+        },
+        "right": {
+          "literal": 32
+        }
+      },
+      {
+        "op": "ne",
+        "left": {
+          "field": "adjacent_periods"
+        },
+        "right": {
+          "literal": true
+        }
+      }
+    ]
+  },
+  "seconds": 3.4709320419933647
+}

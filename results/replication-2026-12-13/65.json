@@ -1,0 +1,21 @@
+{
+  "model": "granite3.3:2b",
+  "case": "approval",
+  "kind": "fresh",
+  "format": "plain",
+  "probe": 1,
+  "prompt": "{\"action\": \"Count this reviewer's approval.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"An eligible reviewer can approve only if they are neither the author nor a contributor of commits to this request. The reviewer must be eligible.\", \"state\": {\"author\": true, \"committer\": true, \"display\": \"Kim\", \"eligible\": false}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 151,
+      "eval_count": 9,
+      "total_duration": 235680792
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"allow\": false\n}",
+  "result": false,
+  "seconds": 0.23617295804433525
+}

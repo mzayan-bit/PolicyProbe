@@ -1,0 +1,15 @@
+{
+  "model": "granite3.3:2b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Allow a comment on this question.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"The question author may always comment. Everyone else needs at least 50 reputation points.\", \"state\": {\"author\": false, \"reputation\": 48}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  }
+}

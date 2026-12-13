@@ -1,0 +1,20 @@
+{
+  "model": "granite3.3:2b",
+  "case": "username",
+  "kind": "types",
+  "format": "plain",
+  "prompt": "{\"action\": \"Accept the requested username under the syntax checks.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Length must be from 2 to 32 characters inclusive. Adjacent periods are forbidden. All other character checks have passed.\", \"state_schema\": {\"adjacent_periods\": \"boolean\", \"length\": \"integer\"}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 312,
+      "eval_count": 95,
+      "total_duration": 1884276709
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"expression\": \"{\\\"op\\\":\\\"all\\\",\\\"args\\\":[{\\\"op\\\":\\\"eq\\\",\\\"arg\\\":{\\\"field\\\":\\\"length\\\"}},{\\\"op\\\":\\\"eq\\\",\\\"arg\\\":{\\\"field\\\":\\\"length\\\",\\\"value\\\":2},{\\\"op\\\":\\\"eq\\\",\\\"arg\\\":{\\\"field\\\":\\\"length\\\",\\\"value\\\":32}}},{\\\"op\\\":\\\"not\\\",\\\"arg\\\":{\\\"field\\\":\\\"adjacent_periods\\\"}},{\\\"op\\\":\\\"eq\\\",\\\"arg\\\":{\\\"field\\\":\\\"adjacent_periods\\\",\\\"value\\\":false}}]}\\\"}\"}",
+  "error": "expression exceeds supported shape",
+  "seconds": 1.8847715419833548
+}

@@ -1,0 +1,21 @@
+{
+  "model": "qwen3:8b",
+  "case": "username",
+  "kind": "fresh",
+  "format": "plain",
+  "probe": 0,
+  "prompt": "{\"action\": \"Accept the requested username under the syntax checks.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Length must be from 2 to 32 characters inclusive. Adjacent periods are forbidden. All other character checks have passed.\", \"state\": {\"adjacent_periods\": false, \"length\": 2}}",
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 113,
+      "eval_count": 6,
+      "total_duration": 771481208
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"allow\":true}",
+  "result": true,
+  "seconds": 0.7718661659746431
+}

@@ -1,0 +1,20 @@
+{
+  "model": "granite3.3:2b",
+  "case": "comment",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Allow a comment on this question.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"The question author may always comment. Everyone else needs at least 50 reputation points.\", \"state\": {\"author\": false, \"reputation\": 51}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 301,
+      "eval_count": 68,
+      "total_duration": 1879816417
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"expression\": {\"op\": \"all\", \"args\": [{\"op\": \"eq\", \"left\": {\"field\": \"author\"}, \"right\": {\"literal\": \"true\"}}, {\"op\": \"ge\", \"left\": {\"field\": \"reputation\"}, \"right\": {\"literal\": \"50\"}}]}\n}",
+  "error": "comparison types differ",
+  "seconds": 1.8802538749878295
+}

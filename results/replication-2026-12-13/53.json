@@ -1,0 +1,21 @@
+{
+  "model": "granite3.3:2b",
+  "case": "comment",
+  "kind": "fresh",
+  "format": "plain",
+  "probe": 1,
+  "prompt": "{\"action\": \"Allow a comment on this question.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"The question author may always comment. Everyone else needs at least 50 reputation points.\", \"state\": {\"author\": false, \"reputation\": 48}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 132,
+      "eval_count": 9,
+      "total_duration": 208484625
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"allow\": false\n}",
+  "result": false,
+  "seconds": 0.20892016700236127
+}
