@@ -1,0 +1,38 @@
+{
+  "veto": {
+    "action": "Issue a studio pass.",
+    "policy": "A person needs a membership or a day ticket or both. They must also have signed the agreement. A suspension always blocks entry.",
+    "fields": ["member","day_ticket","suspended","signed"],
+    "allow": [5,9,13]
+  },
+  "quorum": {
+    "action": "Publish the article.",
+    "policy": "At least two of the editor, copywriter and publisher must have approved. An active embargo blocks publication regardless of approvals.",
+    "fields": ["editor_approved","copywriter_approved","publisher_approved","embargo"],
+    "allow": [6,10,12,14]
+  },
+  "routes": {
+    "action": "Credit one course module.",
+    "policy": "Either route is sufficient. The coursework route requires both a passed exam and a submitted project. The placement route requires both a completed placement and a signed supervisor report. Completing both routes is allowed.",
+    "fields": ["exam_passed","project_submitted","placement_complete","supervisor_signed"],
+    "allow": [3,7,11,12,13,14,15]
+  },
+  "branch": {
+    "action": "Confirm a festival booking.",
+    "policy": "A complimentary pass always permits booking. Otherwise a resident needs a local voucher, and a nonresident needs a travel voucher. Only the voucher for the applicable group counts.",
+    "fields": ["resident","local_voucher","travel_voucher","complimentary"],
+    "allow": [1,2,3,5,6,7,9,11,12,13,14,15]
+  },
+  "exclusive": {
+    "action": "Submit the delivery request.",
+    "policy": "Exactly one delivery method must be selected, courier or pickup. Selecting both is invalid. At least one contact method, email or phone, must also be present.",
+    "fields": ["courier","pickup","email","phone"],
+    "allow": [5,6,7,9,10,11]
+  },
+  "priority": {
+    "action": "Schedule the community event.",
+    "policy": "Apply the first matching rule only. If the venue is closed, deny. Otherwise, if the council granted an exception, allow. Otherwise, if the date is reserved, deny. Otherwise, allow only if the fee is paid.",
+    "fields": ["closed","council_exception","reserved","fee_paid"],
+    "allow": [1,4,5,6,7]
+  }
+}

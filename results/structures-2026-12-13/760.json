@@ -1,0 +1,16 @@
+{
+  "index": 760,
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 147,
+      "eval_count": 512,
+      "total_duration": 13968952250
+    }
+  ],
+  "done": true,
+  "reason": "length",
+  "content": "{\"allow\\\":false}=user\u00e1o=vwen&XOvECfFw97JQJQF84U4wKQ===admin\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===user\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===admin\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===user\u00e1o=vwen&XOvECfFw97JQJQF84U4wKQ===admin\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===user\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===admin\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===user\u00e1o=vwen&XOvECfFw97JQJQF84U4wKQ===admin\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===user\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===admin\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===user\u00e1o=vwen&XOvECfFw97JQJQF84U4wKQ===admin\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===user=admin=user\u00e1o=vwen&XOvECfFw97JQJQF84U4wKQ===admin\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===user=admin=admin\u00f3rio=vwen&XOvECfFw97JQJQF84U4wKQ===user\u00e1o=vwen&XOvECfFw97JQJQF84U",
+  "error": "incomplete",
+  "seconds": 13.96942370897159
+}

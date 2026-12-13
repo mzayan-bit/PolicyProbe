@@ -1,0 +1,57 @@
+{
+  "lower": {
+    "groups": 96,
+    "single": 0.6709449404761905,
+    "multiple": 0.8045138888888889,
+    "gap": 0.1335689484126984
+  },
+  "upper": {
+    "groups": 96,
+    "single": 0.6077008928571429,
+    "multiple": 0.8940972222222222,
+    "gap": 0.2863963293650793
+  },
+  "error_counts": {
+    "expected one boolean": 18,
+    "incomplete": 44,
+    "HTTP Error 500: Internal Server Error": 14
+  },
+  "unknowns": {
+    "qwen3:8b": [
+      0,
+      0
+    ],
+    "granite3.3:2b": [
+      2,
+      0
+    ],
+    "qwen2.5:1.5b": [
+      0,
+      0
+    ],
+    "qwen2.5:3b": [
+      34,
+      40
+    ]
+  },
+  "complete_models": {
+    "groups": 48,
+    "single": 0.7082093253968254,
+    "multiple": 0.875,
+    "gap": 0.16679067460317465
+  },
+  "by_label": {
+    "False": {
+      "groups": 48,
+      "single": 0.8039434523809523,
+      "multiple": 0.8104166666666667,
+      "gap": 0.006473214285714346
+    },
+    "True": {
+      "groups": 48,
+      "single": 0.4114583333333333,
+      "multiple": 0.7986111111111112,
+      "gap": 0.38715277777777785
+    }
+  }
+}

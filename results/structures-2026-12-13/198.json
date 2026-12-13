@@ -1,0 +1,16 @@
+{
+  "index": 198,
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 164,
+      "eval_count": 7,
+      "total_duration": 194522958
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"\": \"false\"}",
+  "error": "expected one boolean",
+  "seconds": 0.19491437502438203
+}

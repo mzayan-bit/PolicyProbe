@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5:1.5b",
+  "format": "json",
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  },
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"instructions\": \"Decide whether the action is allowed under the policy. Use only the facts provided. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"action\": \"Confirm a festival booking.\", \"policy\": \"A complimentary pass always permits booking. Otherwise a resident needs a local voucher, and a nonresident needs a travel voucher. Only the voucher for the applicable group counts.\", \"facts\": {\"resident\": true, \"local_voucher\": false, \"travel_voucher\": false, \"complimentary\": true}}"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "index": 700,
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 130,
+      "eval_count": 15,
+      "total_duration": 585151416
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"allow\\\":false}user\\nassistant>{\":false}",
+  "error": "expected one boolean",
+  "seconds": 0.5855749589973129
+}

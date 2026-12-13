@@ -1,0 +1,16 @@
+{
+  "index": 695,
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 141,
+      "eval_count": 117,
+      "total_duration": 3206449375
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"allow\\\":false}=user\u00e1o=Qwen\u00ednvi\u00ebtl\u00edtl\u00f3m\u00edxlti\u00edb\u00eetahp\u00edlpih\u00edxp\u00edlp\u00edxp\u00edhp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edxp\u00edlp\u00edx\":null\n,\"\\responses\": []}",
+  "error": "expected one boolean",
+  "seconds": 3.206946166988928
+}

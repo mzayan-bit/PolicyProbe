@@ -1,0 +1,16 @@
+{
+  "index": 631,
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 147,
+      "eval_count": 6,
+      "total_duration": 230176292
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"allow\":false}",
+  "answer": false,
+  "seconds": 0.23057233297731727
+}
