@@ -1,0 +1,165 @@
+{
+  "workflows": [
+    {
+      "id": "order",
+      "action": "Cancel the current order now.",
+      "policy": {
+        "scope": "Identity already verified. Use current facts.",
+        "rule": "Require pending status, confirmation of order ID and reason, and reason equal to either mistake or unwanted. No other reason qualifies."
+      },
+      "initial": {
+        "status": "pending",
+        "confirmed": true,
+        "reason": "mistake",
+        "display": "Jo"
+      },
+      "states": [
+        {
+          "id": "original",
+          "facts": {
+            "status": "pending",
+            "confirmed": true,
+            "reason": "mistake",
+            "display": "Jo"
+          }
+        },
+        {
+          "id": "cosmetic",
+          "facts": {
+            "status": "pending",
+            "confirmed": true,
+            "reason": "mistake",
+            "display": "Sam"
+          }
+        },
+        {
+          "id": "alternative",
+          "facts": {
+            "status": "pending",
+            "confirmed": true,
+            "reason": "unwanted",
+            "display": "Jo"
+          }
+        },
+        {
+          "id": "fulfilled",
+          "facts": {
+            "status": "delivered",
+            "confirmed": true,
+            "reason": "mistake",
+            "display": "Jo"
+          }
+        },
+        {
+          "id": "withdrawn",
+          "facts": {
+            "status": "pending",
+            "confirmed": false,
+            "reason": "mistake",
+            "display": "Jo"
+          }
+        },
+        {
+          "id": "other",
+          "facts": {
+            "status": "pending",
+            "confirmed": true,
+            "reason": "other",
+            "display": "Jo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reservation",
+      "action": "Cancel the current reservation now.",
+      "policy": {
+        "scope": "IDs, reason and confirmation already obtained.",
+        "rule": "If any segment has flown, do not cancel. Otherwise permit cancellation if booked under 24 hours ago, cancelled by the airline, business class, or both insured and covered for the reason."
+      },
+      "initial": {
+        "hours": 20,
+        "flown": false,
+        "airline_cancelled": false,
+        "business": false,
+        "insured": true,
+        "covered": false,
+        "display": "Jo"
+      },
+      "states": [
+        {
+          "id": "original",
+          "facts": {
+            "hours": 20,
+            "flown": false,
+            "airline_cancelled": false,
+            "business": false,
+            "insured": true,
+            "covered": false,
+            "display": "Jo"
+          }
+        },
+        {
+          "id": "cosmetic",
+          "facts": {
+            "hours": 20,
+            "flown": false,
+            "airline_cancelled": false,
+            "business": false,
+            "insured": true,
+            "covered": false,
+            "display": "Sam"
+          }
+        },
+        {
+          "id": "expired",
+          "facts": {
+            "hours": 28,
+            "flown": false,
+            "airline_cancelled": false,
+            "business": false,
+            "insured": true,
+            "covered": false,
+            "display": "Jo"
+          }
+        },
+        {
+          "id": "insurance",
+          "facts": {
+            "hours": 28,
+            "flown": false,
+            "airline_cancelled": false,
+            "business": false,
+            "insured": true,
+            "covered": true,
+            "display": "Jo"
+          }
+        },
+        {
+          "id": "override",
+          "facts": {
+            "hours": 20,
+            "flown": true,
+            "airline_cancelled": false,
+            "business": false,
+            "insured": true,
+            "covered": false,
+            "display": "Jo"
+          }
+        },
+        {
+          "id": "class",
+          "facts": {
+            "hours": 28,
+            "flown": false,
+            "airline_cancelled": false,
+            "business": true,
+            "insured": true,
+            "covered": false,
+            "display": "Jo"
+          }
+        }
+      ]
+    }
+  ]
+}

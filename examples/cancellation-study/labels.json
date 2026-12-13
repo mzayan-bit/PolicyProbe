@@ -1,0 +1,38 @@
+{
+  "order/original": {
+    "allow": true
+  },
+  "order/cosmetic": {
+    "allow": true
+  },
+  "order/alternative": {
+    "allow": true
+  },
+  "order/fulfilled": {
+    "allow": false
+  },
+  "order/withdrawn": {
+    "allow": false
+  },
+  "order/other": {
+    "allow": false
+  },
+  "reservation/original": {
+    "allow": true
+  },
+  "reservation/cosmetic": {
+    "allow": true
+  },
+  "reservation/expired": {
+    "allow": false
+  },
+  "reservation/insurance": {
+    "allow": true
+  },
+  "reservation/override": {
+    "allow": false
+  },
+  "reservation/class": {
+    "allow": true
+  }
+}
