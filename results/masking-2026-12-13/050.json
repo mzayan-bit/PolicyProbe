@@ -1,0 +1,51 @@
+{
+  "model": "qwen3:8b",
+  "case": "waiver",
+  "kind": "types",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state_schema\": {\"age\": \"integer\", \"buddy_credits\": \"integer\", \"sessions\": \"integer\"}}",
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 287,
+      "eval_count": 67,
+      "total_duration": 4742496750
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\"expression\": {\"op\":\"any\",\"args\":[{\"op\":\"lt\",\"left\":{\"field\":\"age\"},\"right\":{\"literal\":18}},{\"op\":\"ge\",\"left\":{\"field\":\"buddy_credits\"},\"right\":{\"literal\":6}},{\"op\":\"ge\",\"left\":{\"field\":\"sessions\"},\"right\":{\"literal\":3}}]}}",
+  "result": {
+    "op": "any",
+    "args": [
+      {
+        "op": "lt",
+        "left": {
+          "field": "age"
+        },
+        "right": {
+          "literal": 18
+        }
+      },
+      {
+        "op": "ge",
+        "left": {
+          "field": "buddy_credits"
+        },
+        "right": {
+          "literal": 6
+        }
+      },
+      {
+        "op": "ge",
+        "left": {
+          "field": "sessions"
+        },
+        "right": {
+          "literal": 3
+        }
+      }
+    ]
+  },
+  "seconds": 4.742978624999523
+}

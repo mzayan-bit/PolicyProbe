@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5:1.5b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 17, \"buddy_credits\": 6, \"sessions\": 2}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  }
+}

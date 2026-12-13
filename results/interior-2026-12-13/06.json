@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:1.5b",
+  "case": "priority",
+  "kind": "types",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state_schema\": {\"remaining\": \"integer\", \"users\": \"integer\", \"wait\": \"integer\"}}",
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 304,
+      "eval_count": 92,
+      "total_duration": 1353079083
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{\"expression\": {\"op\": \"all\", \"args\": [{\"op\": \"eq\", \"left\": {\"field\": \"wait\"}, \"right\": {\"literal\": \"60\"}}, {\"op\": \"eq\", \"left\": {\"field\": \"users\"}, \"right\": {\"literal\": \"20\"}}, {\"op\": \"eq\", \"left\": {\"field\": \"remaining\"}, \"right\": {\"literal\": \"15\"}}]}}",
+  "error": "comparison types differ",
+  "seconds": 1.353501999983564
+}

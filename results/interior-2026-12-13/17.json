@@ -1,0 +1,60 @@
+{
+  "model": "qwen2.5:3b",
+  "case": "print",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 80}}",
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 287,
+      "eval_count": 181,
+      "total_duration": 3910730042
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{\n  \"expression\": {\n    \"op\": \"any\",\n    \"args\": [\n      {\n        \"op\": \"lt\",\n        \"left\": {\n          \"field\": \"credits\"\n        },\n          \"right\": {\n            \"literal\": 5\n          }\n      },\n      {\n        \"op\": \"gt\",\n        \"left\": {\n          \"field\": \"credits\"\n        },\n          \"right\": {\n            \"literal\": 5\n          }\n      },\n      {\n        \"op\": \"gt\",\n        \"left\": {\n          \"field\": \"pages\"\n        },\n          \"right\": {\n            \"literal\": 80\n          }\n      },\n      {\n        \"op\": \"lt\",\n        \"left\": {\n          \"field\": \"copies\"\n        },\n          \"right\": {\n            \"literal\": 3\n          }\n      }\n    ]\n  }\n}",
+  "result": {
+    "op": "any",
+    "args": [
+      {
+        "op": "lt",
+        "left": {
+          "field": "credits"
+        },
+        "right": {
+          "literal": 5
+        }
+      },
+      {
+        "op": "gt",
+        "left": {
+          "field": "credits"
+        },
+        "right": {
+          "literal": 5
+        }
+      },
+      {
+        "op": "gt",
+        "left": {
+          "field": "pages"
+        },
+        "right": {
+          "literal": 80
+        }
+      },
+      {
+        "op": "lt",
+        "left": {
+          "field": "copies"
+        },
+        "right": {
+          "literal": 3
+        }
+      }
+    ]
+  },
+  "seconds": 3.9111685000243597
+}

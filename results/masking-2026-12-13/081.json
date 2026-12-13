@@ -1,0 +1,69 @@
+{
+  "model": "granite3.3:2b",
+  "case": "print",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 80}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 311,
+      "eval_count": 152,
+      "total_duration": 2808251625
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"expression\": {\n    \"op\": \"all\",\n    \"args\": [\n      {\"op\": \"ne\", \"left\": {\"field\": \"copies\"}, \"right\": {\"literal\": 3}},\n      {\"op\": \"ne\", \"left\": {\"field\": \"copies\"}, \"right\": {\"literal\": 4}},\n      {\"op\": \"ne\", \"left\": {\"field\": \"copies\"}, \"right\": {\"literal\": 5}},\n      {\"op\": \"lt\", \"left\": {\"field\": \"pages\"}, \"right\": {\"literal\": 80}},\n      {\"op\": \"lt\", \"left\": {\"field\": \"credits\"}, \"right\": {\"literal\": 5}}\n    ]\n  }\n}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "ne",
+        "left": {
+          "field": "copies"
+        },
+        "right": {
+          "literal": 3
+        }
+      },
+      {
+        "op": "ne",
+        "left": {
+          "field": "copies"
+        },
+        "right": {
+          "literal": 4
+        }
+      },
+      {
+        "op": "ne",
+        "left": {
+          "field": "copies"
+        },
+        "right": {
+          "literal": 5
+        }
+      },
+      {
+        "op": "lt",
+        "left": {
+          "field": "pages"
+        },
+        "right": {
+          "literal": 80
+        }
+      },
+      {
+        "op": "lt",
+        "left": {
+          "field": "credits"
+        },
+        "right": {
+          "literal": 5
+        }
+      }
+    ]
+  },
+  "seconds": 2.80865249998169
+}

@@ -1,0 +1,60 @@
+{
+  "model": "granite3.3:2b",
+  "case": "priority",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 19, \"wait\": 59}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 331,
+      "eval_count": 154,
+      "total_duration": 3359421917
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"expression\": {\n    \"op\": \"all\",\n    \"args\": [\n      {\n        \"op\": \"eq\",\n        \"left\": {\"field\": \"remaining\"},\n        \"right\": {\"literal\": 15}\n      },\n      {\n        \"op\": \"ge\",\n        \"left\": {\"field\": \"users\"},\n        \"right\": {\"literal\": 20}\n      },\n      {\n        \"op\": \"lt\",\n        \"left\": {\"field\": \"wait\"},\n        \"right\": {\"literal\": 60}\n      },\n      {\n        \"op\": \"gt\",\n        \"left\": {\"field\": \"remaining\"},\n        \"right\": {\"literal\": 15}\n      }\n    ]\n  }\n}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "eq",
+        "left": {
+          "field": "remaining"
+        },
+        "right": {
+          "literal": 15
+        }
+      },
+      {
+        "op": "ge",
+        "left": {
+          "field": "users"
+        },
+        "right": {
+          "literal": 20
+        }
+      },
+      {
+        "op": "lt",
+        "left": {
+          "field": "wait"
+        },
+        "right": {
+          "literal": 60
+        }
+      },
+      {
+        "op": "gt",
+        "left": {
+          "field": "remaining"
+        },
+        "right": {
+          "literal": 15
+        }
+      }
+    ]
+  },
+  "seconds": 3.3598477080231532
+}

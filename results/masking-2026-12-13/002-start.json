@@ -1,0 +1,16 @@
+{
+  "model": "qwen3:8b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 90, \"notice_hours\": 2}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  },
+  "think": false
+}

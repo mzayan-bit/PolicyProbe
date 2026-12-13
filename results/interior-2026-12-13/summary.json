@@ -1,0 +1,656 @@
+{
+  "overall": {
+    "attempts": 24,
+    "valid": 23,
+    "near": {
+      "clean": 6,
+      "faulty": 0
+    },
+    "interior": {
+      "clean": 6,
+      "faulty": 0
+    },
+    "random": {
+      "clean": 6.0,
+      "faulty": 0.3
+    }
+  },
+  "cost": {
+    "calls": 24,
+    "seconds": 54.9219,
+    "prompt_eval_count": 7140,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 2535,
+    "eval_count_missing": 0
+  },
+  "rules": [
+    {
+      "case": "room",
+      "model": "qwen2.5:1.5b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 6,
+      "witness": {
+        "attendees": 4,
+        "minutes": 45,
+        "notice_hours": 1
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "room",
+      "model": "qwen2.5:1.5b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 5,
+      "witness": {
+        "attendees": 4,
+        "minutes": 45,
+        "notice_hours": 1
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "qwen2.5:1.5b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 46,
+      "witness": {
+        "shifts": 9,
+        "service_hours": 40,
+        "events_led": 0
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "qwen2.5:1.5b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 34,
+      "witness": {
+        "shifts": 9,
+        "service_hours": 15,
+        "events_led": 2
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "print",
+      "model": "qwen2.5:1.5b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 12,
+      "witness": {
+        "pages": 80,
+        "copies": 1,
+        "credits": 12
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "case": "print",
+      "model": "qwen2.5:1.5b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 25,
+      "witness": {
+        "pages": 80,
+        "copies": 3,
+        "credits": 2
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "qwen2.5:1.5b",
+      "kind": "types",
+      "valid": false,
+      "wrong_held": null,
+      "witness": null,
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": null
+    },
+    {
+      "case": "priority",
+      "model": "qwen2.5:1.5b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 46,
+      "witness": {
+        "wait": 59,
+        "users": 20,
+        "remaining": 40
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "qwen2.5:1.5b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "qwen2.5:1.5b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "qwen2.5:1.5b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 24,
+      "witness": {
+        "age": 18,
+        "buddy_credits": 5,
+        "sessions": 0
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "qwen2.5:1.5b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 24,
+      "witness": {
+        "age": 18,
+        "buddy_credits": 5,
+        "sessions": 0
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "room",
+      "model": "qwen2.5:3b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 3,
+      "witness": {
+        "attendees": 8,
+        "minutes": 90,
+        "notice_hours": 6
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "case": "room",
+      "model": "qwen2.5:3b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 3,
+      "witness": {
+        "attendees": 8,
+        "minutes": 90,
+        "notice_hours": 6
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "qwen2.5:3b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 3,
+      "witness": {
+        "shifts": 10,
+        "service_hours": 39,
+        "events_led": 0
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.3
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "qwen2.5:3b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 12,
+      "witness": {
+        "shifts": 9,
+        "service_hours": 40,
+        "events_led": 0
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "print",
+      "model": "qwen2.5:3b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 53,
+      "witness": {
+        "pages": 80,
+        "copies": 3,
+        "credits": 2
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "print",
+      "model": "qwen2.5:3b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 46,
+      "witness": {
+        "pages": 80,
+        "copies": 3,
+        "credits": 2
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "qwen2.5:3b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 16,
+      "witness": {
+        "wait": 59,
+        "users": 19,
+        "remaining": 40
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "qwen2.5:3b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 27,
+      "witness": {
+        "wait": 59,
+        "users": 20,
+        "remaining": 40
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "qwen2.5:3b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "qwen2.5:3b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "qwen2.5:3b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "qwen2.5:3b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "models": {
+    "qwen2.5:1.5b": {
+      "attempts": 12,
+      "valid": 11,
+      "near": {
+        "clean": 2,
+        "faulty": 0
+      },
+      "interior": {
+        "clean": 2,
+        "faulty": 0
+      },
+      "random": {
+        "clean": 2.0,
+        "faulty": 0.0
+      }
+    },
+    "qwen2.5:3b": {
+      "attempts": 12,
+      "valid": 12,
+      "near": {
+        "clean": 4,
+        "faulty": 0
+      },
+      "interior": {
+        "clean": 4,
+        "faulty": 0
+      },
+      "random": {
+        "clean": 4.0,
+        "faulty": 0.3
+      }
+    }
+  },
+  "cases": {
+    "room": {
+      "attempts": 4,
+      "valid": 4,
+      "near": {
+        "clean": 0,
+        "faulty": 0
+      },
+      "interior": {
+        "clean": 0,
+        "faulty": 0
+      },
+      "random": {
+        "clean": 0,
+        "faulty": 0.0
+      }
+    },
+    "badge": {
+      "attempts": 4,
+      "valid": 4,
+      "near": {
+        "clean": 0,
+        "faulty": 0
+      },
+      "interior": {
+        "clean": 0,
+        "faulty": 0
+      },
+      "random": {
+        "clean": 0,
+        "faulty": 0.3
+      }
+    },
+    "print": {
+      "attempts": 4,
+      "valid": 4,
+      "near": {
+        "clean": 0,
+        "faulty": 0
+      },
+      "interior": {
+        "clean": 0,
+        "faulty": 0
+      },
+      "random": {
+        "clean": 0,
+        "faulty": 0.0
+      }
+    },
+    "priority": {
+      "attempts": 4,
+      "valid": 3,
+      "near": {
+        "clean": 0,
+        "faulty": 0
+      },
+      "interior": {
+        "clean": 0,
+        "faulty": 0
+      },
+      "random": {
+        "clean": 0,
+        "faulty": 0.0
+      }
+    },
+    "parcel": {
+      "attempts": 4,
+      "valid": 4,
+      "near": {
+        "clean": 4,
+        "faulty": 0
+      },
+      "interior": {
+        "clean": 4,
+        "faulty": 0
+      },
+      "random": {
+        "clean": 4.0,
+        "faulty": 0
+      }
+    },
+    "waiver": {
+      "attempts": 4,
+      "valid": 4,
+      "near": {
+        "clean": 2,
+        "faulty": 0
+      },
+      "interior": {
+        "clean": 2,
+        "faulty": 0
+      },
+      "random": {
+        "clean": 2.0,
+        "faulty": 0.0
+      }
+    }
+  }
+}

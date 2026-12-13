@@ -1,0 +1,2276 @@
+{
+  "cost": {
+    "calls": 120,
+    "seconds": 119.3782,
+    "prompt_eval_count": 20890,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 2942,
+    "eval_count_missing": 0
+  },
+  "extraction_cost": {
+    "calls": 24,
+    "seconds": 86.673,
+    "prompt_eval_count": 7314,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 2288,
+    "eval_count_missing": 0
+  },
+  "rules": [
+    {
+      "case": "room",
+      "model": "qwen3:8b",
+      "logic": "all",
+      "kind": "values",
+      "error": null,
+      "near": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 1,
+        "overlap": 1,
+        "random": 1,
+        "full": 1
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "room",
+      "model": "qwen3:8b",
+      "logic": "all",
+      "kind": "types",
+      "error": null,
+      "near": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 1,
+        "overlap": 1,
+        "random": 1,
+        "full": 1
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "room",
+      "model": "granite3.3:2b",
+      "logic": "all",
+      "kind": "types",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "room",
+      "model": "granite3.3:2b",
+      "logic": "all",
+      "kind": "values",
+      "error": null,
+      "near": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 1,
+        "overlap": 1,
+        "random": 1,
+        "full": 1
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "badge",
+      "model": "qwen3:8b",
+      "logic": "any",
+      "kind": "types",
+      "error": null,
+      "near": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 7
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 1,
+        "overlap": 1,
+        "random": 1,
+        "full": 1
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "badge",
+      "model": "qwen3:8b",
+      "logic": "any",
+      "kind": "values",
+      "error": null,
+      "near": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 7
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 1,
+        "overlap": 1,
+        "random": 1,
+        "full": 1
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "badge",
+      "model": "granite3.3:2b",
+      "logic": "any",
+      "kind": "values",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 7
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "granite3.3:2b",
+      "logic": "any",
+      "kind": "types",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 7
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "print",
+      "model": "qwen3:8b",
+      "logic": "all",
+      "kind": "values",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "far": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 7,
+        "wrong_stop": 0
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "print",
+      "model": "qwen3:8b",
+      "logic": "all",
+      "kind": "types",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "far": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 7,
+        "wrong_stop": 0
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "print",
+      "model": "granite3.3:2b",
+      "logic": "all",
+      "kind": "types",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "print",
+      "model": "granite3.3:2b",
+      "logic": "all",
+      "kind": "values",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 2,
+        "wrong_stop": 1
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "priority",
+      "model": "qwen3:8b",
+      "logic": "any",
+      "kind": "types",
+      "error": null,
+      "near": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "far": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "priority",
+      "model": "qwen3:8b",
+      "logic": "any",
+      "kind": "values",
+      "error": null,
+      "near": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "far": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "priority",
+      "model": "granite3.3:2b",
+      "logic": "any",
+      "kind": "values",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 7
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "granite3.3:2b",
+      "logic": "any",
+      "kind": "types",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 7
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "qwen3:8b",
+      "logic": "all",
+      "kind": "values",
+      "error": null,
+      "near": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 1,
+        "overlap": 1,
+        "random": 1,
+        "full": 1
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "parcel",
+      "model": "qwen3:8b",
+      "logic": "all",
+      "kind": "types",
+      "error": null,
+      "near": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 1,
+        "overlap": 1,
+        "random": 1,
+        "full": 1
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "parcel",
+      "model": "granite3.3:2b",
+      "logic": "all",
+      "kind": "types",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "parcel",
+      "model": "granite3.3:2b",
+      "logic": "all",
+      "kind": "values",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "waiver",
+      "model": "qwen3:8b",
+      "logic": "any",
+      "kind": "types",
+      "error": null,
+      "near": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "far": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 1,
+        "overlap": 1,
+        "random": 1,
+        "full": 1
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "waiver",
+      "model": "qwen3:8b",
+      "logic": "any",
+      "kind": "values",
+      "error": null,
+      "near": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "far": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 1,
+        "overlap": 1,
+        "random": 1,
+        "full": 1
+      },
+      "repeated_isolated_errors": []
+    },
+    {
+      "case": "waiver",
+      "model": "granite3.3:2b",
+      "logic": "any",
+      "kind": "values",
+      "error": null,
+      "near": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "far": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "errors": {
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 7
+      },
+      "accepted": {
+        "anchor": 1,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "granite3.3:2b",
+      "logic": "any",
+      "kind": "types",
+      "error": "comparison types differ",
+      "near": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "far": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "errors": {
+        "unknown": 8,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "accepted": {
+        "anchor": 0,
+        "isolated": 0,
+        "overlap": 0,
+        "random": 0,
+        "full": 0
+      },
+      "repeated_isolated_errors": []
+    }
+  ],
+  "overall": {
+    "attempts": 24,
+    "invalid": 1,
+    "screens": {
+      "anchor": {
+        "accepted": 14,
+        "faulty": 10,
+        "clean": 4,
+        "wrong_allow": 0,
+        "wrong_stop": 10
+      },
+      "isolated": {
+        "accepted": 9,
+        "faulty": 5,
+        "clean": 4,
+        "wrong_allow": 0,
+        "wrong_stop": 5
+      },
+      "overlap": {
+        "accepted": 9,
+        "faulty": 5,
+        "clean": 4,
+        "wrong_allow": 0,
+        "wrong_stop": 5
+      },
+      "random": {
+        "accepted": 9,
+        "faulty": 5,
+        "clean": 4,
+        "wrong_allow": 0,
+        "wrong_stop": 5
+      },
+      "full": {
+        "accepted": 9,
+        "faulty": 5,
+        "clean": 4,
+        "wrong_allow": 0,
+        "wrong_stop": 5
+      }
+    },
+    "overlap_only": 0,
+    "isolated_only": 0,
+    "hidden_repeated": 0
+  },
+  "groups": {
+    "badge": {
+      "attempts": 4,
+      "invalid": 0,
+      "screens": {
+        "anchor": {
+          "accepted": 4,
+          "faulty": 4,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 4
+        },
+        "isolated": {
+          "accepted": 2,
+          "faulty": 2,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "overlap": {
+          "accepted": 2,
+          "faulty": 2,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "random": {
+          "accepted": 2,
+          "faulty": 2,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "full": {
+          "accepted": 2,
+          "faulty": 2,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 6,
+          "correct": 4,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "overlap": {
+          "attempts": 6,
+          "correct": 6,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "anchor": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "parcel": {
+      "attempts": 4,
+      "invalid": 0,
+      "screens": {
+        "anchor": {
+          "accepted": 2,
+          "faulty": 0,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "isolated": {
+          "accepted": 2,
+          "faulty": 0,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "overlap": {
+          "accepted": 2,
+          "faulty": 0,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "random": {
+          "accepted": 2,
+          "faulty": 0,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "full": {
+          "accepted": 2,
+          "faulty": 0,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 6,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 4,
+          "wrong_stop": 0
+        },
+        "overlap": {
+          "attempts": 6,
+          "correct": 4,
+          "unknown": 0,
+          "wrong_allow": 2,
+          "wrong_stop": 0
+        },
+        "anchor": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "print": {
+      "attempts": 4,
+      "invalid": 0,
+      "screens": {
+        "anchor": {
+          "accepted": 0,
+          "faulty": 0,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "isolated": {
+          "accepted": 0,
+          "faulty": 0,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "overlap": {
+          "accepted": 0,
+          "faulty": 0,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "random": {
+          "accepted": 0,
+          "faulty": 0,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "full": {
+          "accepted": 0,
+          "faulty": 0,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 6,
+          "correct": 1,
+          "unknown": 0,
+          "wrong_allow": 5,
+          "wrong_stop": 0
+        },
+        "overlap": {
+          "attempts": 6,
+          "correct": 3,
+          "unknown": 0,
+          "wrong_allow": 3,
+          "wrong_stop": 0
+        },
+        "anchor": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 2,
+          "correct": 1,
+          "unknown": 0,
+          "wrong_allow": 1,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "priority": {
+      "attempts": 4,
+      "invalid": 0,
+      "screens": {
+        "anchor": {
+          "accepted": 2,
+          "faulty": 2,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "isolated": {
+          "accepted": 0,
+          "faulty": 0,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "overlap": {
+          "accepted": 0,
+          "faulty": 0,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "random": {
+          "accepted": 0,
+          "faulty": 0,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "full": {
+          "accepted": 0,
+          "faulty": 0,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 6,
+          "correct": 5,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 1
+        },
+        "overlap": {
+          "attempts": 6,
+          "correct": 5,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 1
+        },
+        "anchor": {
+          "attempts": 2,
+          "correct": 0,
+          "unknown": 0,
+          "wrong_allow": 2,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "room": {
+      "attempts": 4,
+      "invalid": 0,
+      "screens": {
+        "anchor": {
+          "accepted": 3,
+          "faulty": 3,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "isolated": {
+          "accepted": 3,
+          "faulty": 3,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "overlap": {
+          "accepted": 3,
+          "faulty": 3,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "random": {
+          "accepted": 3,
+          "faulty": 3,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "full": {
+          "accepted": 3,
+          "faulty": 3,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 6,
+          "correct": 3,
+          "unknown": 0,
+          "wrong_allow": 3,
+          "wrong_stop": 0
+        },
+        "overlap": {
+          "attempts": 6,
+          "correct": 6,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "anchor": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "waiver": {
+      "attempts": 4,
+      "invalid": 1,
+      "screens": {
+        "anchor": {
+          "accepted": 3,
+          "faulty": 1,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 1
+        },
+        "isolated": {
+          "accepted": 2,
+          "faulty": 0,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "overlap": {
+          "accepted": 2,
+          "faulty": 0,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "random": {
+          "accepted": 2,
+          "faulty": 0,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "full": {
+          "accepted": 2,
+          "faulty": 0,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 6,
+          "correct": 1,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 5
+        },
+        "overlap": {
+          "attempts": 6,
+          "correct": 5,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 1
+        },
+        "anchor": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 2,
+          "correct": 2,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "all": {
+      "attempts": 12,
+      "invalid": 0,
+      "screens": {
+        "anchor": {
+          "accepted": 5,
+          "faulty": 3,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "isolated": {
+          "accepted": 5,
+          "faulty": 3,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "overlap": {
+          "accepted": 5,
+          "faulty": 3,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "random": {
+          "accepted": 5,
+          "faulty": 3,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "full": {
+          "accepted": 5,
+          "faulty": 3,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 18,
+          "correct": 6,
+          "unknown": 0,
+          "wrong_allow": 12,
+          "wrong_stop": 0
+        },
+        "overlap": {
+          "attempts": 18,
+          "correct": 13,
+          "unknown": 0,
+          "wrong_allow": 5,
+          "wrong_stop": 0
+        },
+        "anchor": {
+          "attempts": 6,
+          "correct": 6,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 6,
+          "correct": 5,
+          "unknown": 0,
+          "wrong_allow": 1,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "any": {
+      "attempts": 12,
+      "invalid": 1,
+      "screens": {
+        "anchor": {
+          "accepted": 9,
+          "faulty": 7,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 7
+        },
+        "isolated": {
+          "accepted": 4,
+          "faulty": 2,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "overlap": {
+          "accepted": 4,
+          "faulty": 2,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "random": {
+          "accepted": 4,
+          "faulty": 2,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "full": {
+          "accepted": 4,
+          "faulty": 2,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 18,
+          "correct": 10,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 8
+        },
+        "overlap": {
+          "attempts": 18,
+          "correct": 16,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "anchor": {
+          "attempts": 6,
+          "correct": 4,
+          "unknown": 0,
+          "wrong_allow": 2,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 6,
+          "correct": 6,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "granite3.3:2b": {
+      "attempts": 12,
+      "invalid": 1,
+      "screens": {
+        "anchor": {
+          "accepted": 6,
+          "faulty": 6,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 6
+        },
+        "isolated": {
+          "accepted": 1,
+          "faulty": 1,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 1
+        },
+        "overlap": {
+          "accepted": 1,
+          "faulty": 1,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 1
+        },
+        "random": {
+          "accepted": 1,
+          "faulty": 1,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 1
+        },
+        "full": {
+          "accepted": 1,
+          "faulty": 1,
+          "clean": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 1
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 18,
+          "correct": 6,
+          "unknown": 0,
+          "wrong_allow": 7,
+          "wrong_stop": 5
+        },
+        "overlap": {
+          "attempts": 18,
+          "correct": 14,
+          "unknown": 0,
+          "wrong_allow": 3,
+          "wrong_stop": 1
+        },
+        "anchor": {
+          "attempts": 6,
+          "correct": 5,
+          "unknown": 0,
+          "wrong_allow": 1,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 6,
+          "correct": 5,
+          "unknown": 0,
+          "wrong_allow": 1,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "qwen3:8b": {
+      "attempts": 12,
+      "invalid": 0,
+      "screens": {
+        "anchor": {
+          "accepted": 8,
+          "faulty": 4,
+          "clean": 4,
+          "wrong_allow": 0,
+          "wrong_stop": 4
+        },
+        "isolated": {
+          "accepted": 8,
+          "faulty": 4,
+          "clean": 4,
+          "wrong_allow": 0,
+          "wrong_stop": 4
+        },
+        "overlap": {
+          "accepted": 8,
+          "faulty": 4,
+          "clean": 4,
+          "wrong_allow": 0,
+          "wrong_stop": 4
+        },
+        "random": {
+          "accepted": 8,
+          "faulty": 4,
+          "clean": 4,
+          "wrong_allow": 0,
+          "wrong_stop": 4
+        },
+        "full": {
+          "accepted": 8,
+          "faulty": 4,
+          "clean": 4,
+          "wrong_allow": 0,
+          "wrong_stop": 4
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0,
+      "fresh": {
+        "isolated": {
+          "attempts": 18,
+          "correct": 10,
+          "unknown": 0,
+          "wrong_allow": 5,
+          "wrong_stop": 3
+        },
+        "overlap": {
+          "attempts": 18,
+          "correct": 15,
+          "unknown": 0,
+          "wrong_allow": 2,
+          "wrong_stop": 1
+        },
+        "anchor": {
+          "attempts": 6,
+          "correct": 5,
+          "unknown": 0,
+          "wrong_allow": 1,
+          "wrong_stop": 0
+        },
+        "triple": {
+          "attempts": 6,
+          "correct": 6,
+          "unknown": 0,
+          "wrong_allow": 0,
+          "wrong_stop": 0
+        }
+      }
+    },
+    "types": {
+      "attempts": 12,
+      "invalid": 1,
+      "screens": {
+        "anchor": {
+          "accepted": 6,
+          "faulty": 4,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 4
+        },
+        "isolated": {
+          "accepted": 4,
+          "faulty": 2,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "overlap": {
+          "accepted": 4,
+          "faulty": 2,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "random": {
+          "accepted": 4,
+          "faulty": 2,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        },
+        "full": {
+          "accepted": 4,
+          "faulty": 2,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 2
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0
+    },
+    "values": {
+      "attempts": 12,
+      "invalid": 0,
+      "screens": {
+        "anchor": {
+          "accepted": 8,
+          "faulty": 6,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 6
+        },
+        "isolated": {
+          "accepted": 5,
+          "faulty": 3,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "overlap": {
+          "accepted": 5,
+          "faulty": 3,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "random": {
+          "accepted": 5,
+          "faulty": 3,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        },
+        "full": {
+          "accepted": 5,
+          "faulty": 3,
+          "clean": 2,
+          "wrong_allow": 0,
+          "wrong_stop": 3
+        }
+      },
+      "overlap_only": 0,
+      "isolated_only": 0,
+      "hidden_repeated": 0
+    }
+  },
+  "omit": {
+    "room": {
+      "clean": 0,
+      "faulty": 0
+    },
+    "badge": {
+      "clean": 0,
+      "faulty": 0
+    },
+    "print": {
+      "clean": 0,
+      "faulty": 0
+    },
+    "priority": {
+      "clean": 0,
+      "faulty": 0
+    },
+    "parcel": {
+      "clean": 0,
+      "faulty": 0
+    },
+    "waiver": {
+      "clean": 0,
+      "faulty": 0
+    }
+  },
+  "mutants": {
+    "attempts": 18,
+    "invalid": 0,
+    "screens": {
+      "anchor": {
+        "accepted": 18,
+        "faulty": 18,
+        "clean": 0,
+        "wrong_allow": 9,
+        "wrong_stop": 9
+      },
+      "isolated": {
+        "accepted": 0,
+        "faulty": 0,
+        "clean": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "accepted": 18,
+        "faulty": 18,
+        "clean": 0,
+        "wrong_allow": 9,
+        "wrong_stop": 9
+      },
+      "random": {
+        "accepted": 10.285714285714285,
+        "faulty": 10.285714285714285,
+        "clean": 0,
+        "wrong_allow": 5.142857142857142,
+        "wrong_stop": 5.142857142857142
+      },
+      "full": {
+        "accepted": 0,
+        "faulty": 0,
+        "clean": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      }
+    },
+    "overlap_only": 18,
+    "isolated_only": 0,
+    "hidden_repeated": 18
+  },
+  "fresh": [
+    {
+      "case": "room",
+      "logic": "all",
+      "model": "qwen3:8b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "room",
+      "logic": "all",
+      "model": "granite3.3:2b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "logic": "any",
+      "model": "qwen3:8b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "badge",
+      "logic": "any",
+      "model": "granite3.3:2b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "print",
+      "logic": "all",
+      "model": "qwen3:8b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "print",
+      "logic": "all",
+      "model": "granite3.3:2b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "priority",
+      "logic": "any",
+      "model": "qwen3:8b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "priority",
+      "logic": "any",
+      "model": "granite3.3:2b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "case": "parcel",
+      "logic": "all",
+      "model": "qwen3:8b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "parcel",
+      "logic": "all",
+      "model": "granite3.3:2b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "waiver",
+      "logic": "any",
+      "model": "qwen3:8b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "waiver",
+      "logic": "any",
+      "model": "granite3.3:2b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "fresh_summary": {
+    "isolated": {
+      "attempts": 36,
+      "correct": 16,
+      "unknown": 0,
+      "wrong_allow": 12,
+      "wrong_stop": 8
+    },
+    "overlap": {
+      "attempts": 36,
+      "correct": 29,
+      "unknown": 0,
+      "wrong_allow": 5,
+      "wrong_stop": 2
+    },
+    "anchor": {
+      "attempts": 12,
+      "correct": 10,
+      "unknown": 0,
+      "wrong_allow": 2,
+      "wrong_stop": 0
+    },
+    "triple": {
+      "attempts": 12,
+      "correct": 11,
+      "unknown": 0,
+      "wrong_allow": 1,
+      "wrong_stop": 0
+    }
+  }
+}

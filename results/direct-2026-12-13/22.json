@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5:1.5b",
+  "case": "print",
+  "kind": "fresh",
+  "mask": 0,
+  "format": "plain",
+  "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 80}}",
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 129,
+      "eval_count": 6,
+      "total_duration": 108408166
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{\"allow\": false}",
+  "result": false,
+  "seconds": 0.10879324999405071
+}

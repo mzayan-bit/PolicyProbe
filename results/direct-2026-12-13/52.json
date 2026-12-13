@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5:3b",
+  "case": "room",
+  "kind": "fresh",
+  "mask": 0,
+  "format": "plain",
+  "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 90, \"notice_hours\": 2}}",
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 134,
+      "eval_count": 6,
+      "total_duration": 186738083
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{\"allow\":true}",
+  "result": true,
+  "seconds": 0.1870303750038147
+}

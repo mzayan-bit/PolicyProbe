@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5:1.5b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 59, \"width\": 40}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  }
+}

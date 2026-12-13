@@ -1,0 +1,21 @@
+{
+  "model": "granite3.3:2b",
+  "case": "room",
+  "kind": "fresh",
+  "mask": 6,
+  "format": "plain",
+  "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 3, \"minutes\": 91, \"notice_hours\": 2}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 149,
+      "eval_count": 9,
+      "total_duration": 203619792
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"allow\": false\n}",
+  "result": false,
+  "seconds": 0.20403979200636968
+}

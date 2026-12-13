@@ -1,0 +1,277 @@
+{
+  "first": {
+    "incomplete": {
+      "cases": [],
+      "isolated": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      }
+    },
+    "exact": {
+      "cases": [],
+      "isolated": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      }
+    },
+    "constant": {
+      "cases": [
+        [
+          "qwen3:8b",
+          "priority"
+        ]
+      ],
+      "isolated": {
+        "attempts": 3,
+        "correct": 3,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "attempts": 3,
+        "correct": 3,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      }
+    },
+    "one_field": {
+      "cases": [
+        [
+          "qwen3:8b",
+          "print"
+        ],
+        [
+          "qwen3:8b",
+          "parcel"
+        ],
+        [
+          "granite3.3:2b",
+          "parcel"
+        ],
+        [
+          "qwen3:8b",
+          "waiver"
+        ]
+      ],
+      "isolated": {
+        "attempts": 12,
+        "correct": 4,
+        "unknown": 0,
+        "wrong_allow": 6,
+        "wrong_stop": 2
+      },
+      "overlap": {
+        "attempts": 12,
+        "correct": 8,
+        "unknown": 0,
+        "wrong_allow": 3,
+        "wrong_stop": 1
+      }
+    },
+    "other": {
+      "cases": [
+        [
+          "qwen3:8b",
+          "room"
+        ],
+        [
+          "granite3.3:2b",
+          "room"
+        ],
+        [
+          "qwen3:8b",
+          "badge"
+        ],
+        [
+          "granite3.3:2b",
+          "badge"
+        ],
+        [
+          "granite3.3:2b",
+          "print"
+        ],
+        [
+          "granite3.3:2b",
+          "priority"
+        ],
+        [
+          "granite3.3:2b",
+          "waiver"
+        ]
+      ],
+      "isolated": {
+        "attempts": 21,
+        "correct": 9,
+        "unknown": 0,
+        "wrong_allow": 6,
+        "wrong_stop": 6
+      },
+      "overlap": {
+        "attempts": 21,
+        "correct": 18,
+        "unknown": 0,
+        "wrong_allow": 2,
+        "wrong_stop": 1
+      }
+    }
+  },
+  "additional": {
+    "incomplete": {
+      "cases": [],
+      "isolated": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      }
+    },
+    "exact": {
+      "cases": [],
+      "isolated": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      }
+    },
+    "constant": {
+      "cases": [
+        [
+          "qwen2.5:1.5b",
+          "badge"
+        ],
+        [
+          "qwen2.5:1.5b",
+          "print"
+        ],
+        [
+          "qwen2.5:3b",
+          "print"
+        ],
+        [
+          "qwen2.5:1.5b",
+          "priority"
+        ],
+        [
+          "qwen2.5:3b",
+          "priority"
+        ],
+        [
+          "qwen2.5:1.5b",
+          "parcel"
+        ],
+        [
+          "qwen2.5:1.5b",
+          "waiver"
+        ]
+      ],
+      "isolated": {
+        "attempts": 21,
+        "correct": 12,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 9
+      },
+      "overlap": {
+        "attempts": 21,
+        "correct": 12,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 9
+      }
+    },
+    "one_field": {
+      "cases": [],
+      "isolated": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "attempts": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      }
+    },
+    "other": {
+      "cases": [
+        [
+          "qwen2.5:1.5b",
+          "room"
+        ],
+        [
+          "qwen2.5:3b",
+          "room"
+        ],
+        [
+          "qwen2.5:3b",
+          "badge"
+        ],
+        [
+          "qwen2.5:3b",
+          "parcel"
+        ],
+        [
+          "qwen2.5:3b",
+          "waiver"
+        ]
+      ],
+      "isolated": {
+        "attempts": 15,
+        "correct": 8,
+        "unknown": 0,
+        "wrong_allow": 3,
+        "wrong_stop": 4
+      },
+      "overlap": {
+        "attempts": 15,
+        "correct": 15,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      }
+    }
+  }
+}

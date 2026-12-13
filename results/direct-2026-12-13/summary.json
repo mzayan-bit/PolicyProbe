@@ -1,0 +1,591 @@
+{
+  "overall": {
+    "isolated": {
+      "attempts": 36,
+      "correct": 20,
+      "unknown": 0,
+      "wrong_allow": 3,
+      "wrong_stop": 13
+    },
+    "overlap": {
+      "attempts": 36,
+      "correct": 27,
+      "unknown": 0,
+      "wrong_allow": 0,
+      "wrong_stop": 9
+    },
+    "anchor": {
+      "attempts": 12,
+      "correct": 7,
+      "unknown": 0,
+      "wrong_allow": 1,
+      "wrong_stop": 4
+    },
+    "triple": {
+      "attempts": 12,
+      "correct": 9,
+      "unknown": 0,
+      "wrong_allow": 0,
+      "wrong_stop": 3
+    },
+    "difference": 7
+  },
+  "cost": {
+    "calls": 96,
+    "seconds": 16.544,
+    "prompt_eval_count": 13432,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 609,
+    "eval_count_missing": 0
+  },
+  "responses": [
+    {
+      "case": "room",
+      "model": "qwen2.5:1.5b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "room",
+      "model": "qwen2.5:3b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "qwen2.5:1.5b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "qwen2.5:3b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "print",
+      "model": "qwen2.5:1.5b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "print",
+      "model": "qwen2.5:3b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "qwen2.5:1.5b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "qwen2.5:3b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "qwen2.5:1.5b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "qwen2.5:3b",
+      "labels": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "predictions": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "qwen2.5:1.5b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "qwen2.5:3b",
+      "labels": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "predictions": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "models": {
+    "qwen2.5:1.5b": {
+      "isolated": {
+        "attempts": 18,
+        "correct": 8,
+        "unknown": 0,
+        "wrong_allow": 1,
+        "wrong_stop": 9
+      },
+      "overlap": {
+        "attempts": 18,
+        "correct": 9,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 9
+      },
+      "anchor": {
+        "attempts": 6,
+        "correct": 4,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 2
+      },
+      "triple": {
+        "attempts": 6,
+        "correct": 3,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 3
+      },
+      "difference": 1
+    },
+    "qwen2.5:3b": {
+      "isolated": {
+        "attempts": 18,
+        "correct": 12,
+        "unknown": 0,
+        "wrong_allow": 2,
+        "wrong_stop": 4
+      },
+      "overlap": {
+        "attempts": 18,
+        "correct": 18,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "anchor": {
+        "attempts": 6,
+        "correct": 3,
+        "unknown": 0,
+        "wrong_allow": 1,
+        "wrong_stop": 2
+      },
+      "triple": {
+        "attempts": 6,
+        "correct": 6,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "difference": 6
+    }
+  },
+  "cases": {
+    "room": {
+      "isolated": {
+        "attempts": 6,
+        "correct": 4,
+        "unknown": 0,
+        "wrong_allow": 2,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "attempts": 6,
+        "correct": 6,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "anchor": {
+        "attempts": 2,
+        "correct": 2,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "triple": {
+        "attempts": 2,
+        "correct": 2,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "difference": 2
+    },
+    "badge": {
+      "isolated": {
+        "attempts": 6,
+        "correct": 2,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 4
+      },
+      "overlap": {
+        "attempts": 6,
+        "correct": 3,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 3
+      },
+      "anchor": {
+        "attempts": 2,
+        "correct": 2,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "triple": {
+        "attempts": 2,
+        "correct": 1,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "difference": 1
+    },
+    "print": {
+      "isolated": {
+        "attempts": 6,
+        "correct": 6,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "attempts": 6,
+        "correct": 6,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "anchor": {
+        "attempts": 2,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 2
+      },
+      "triple": {
+        "attempts": 2,
+        "correct": 2,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "difference": 0
+    },
+    "priority": {
+      "isolated": {
+        "attempts": 6,
+        "correct": 3,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 3
+      },
+      "overlap": {
+        "attempts": 6,
+        "correct": 3,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 3
+      },
+      "anchor": {
+        "attempts": 2,
+        "correct": 1,
+        "unknown": 0,
+        "wrong_allow": 1,
+        "wrong_stop": 0
+      },
+      "triple": {
+        "attempts": 2,
+        "correct": 1,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "difference": 0
+    },
+    "parcel": {
+      "isolated": {
+        "attempts": 6,
+        "correct": 5,
+        "unknown": 0,
+        "wrong_allow": 1,
+        "wrong_stop": 0
+      },
+      "overlap": {
+        "attempts": 6,
+        "correct": 6,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "anchor": {
+        "attempts": 2,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 2
+      },
+      "triple": {
+        "attempts": 2,
+        "correct": 2,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "difference": 1
+    },
+    "waiver": {
+      "isolated": {
+        "attempts": 6,
+        "correct": 0,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 6
+      },
+      "overlap": {
+        "attempts": 6,
+        "correct": 3,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 3
+      },
+      "anchor": {
+        "attempts": 2,
+        "correct": 2,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 0
+      },
+      "triple": {
+        "attempts": 2,
+        "correct": 1,
+        "unknown": 0,
+        "wrong_allow": 0,
+        "wrong_stop": 1
+      },
+      "difference": 3
+    }
+  },
+  "omit": {
+    "room": 5,
+    "badge": 6,
+    "print": 7,
+    "priority": 7,
+    "parcel": 6,
+    "waiver": 4
+  }
+}

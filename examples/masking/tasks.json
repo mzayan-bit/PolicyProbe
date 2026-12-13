@@ -1,0 +1,38 @@
+{
+ "room": {
+  "action":"Reserve the conference room.",
+  "policy":"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.",
+  "fields":{"attendees":[4,3,8,2],"minutes":[90,91,45,120],"notice_hours":[2,1,6,0]},
+  "labels":"10000000"
+ },
+ "badge": {
+  "action":"Issue a volunteer recognition badge.",
+  "policy":"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.",
+  "fields":{"shifts":[9,10,4,12],"service_hours":[39,40,15,60],"events_led":[1,2,0,3]},
+  "labels":"01111111"
+ },
+ "print": {
+  "action":"Approve the print job.",
+  "policy":"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.",
+  "fields":{"pages":[80,81,50,100],"copies":[3,4,1,6],"credits":[5,4,12,2]},
+  "labels":"10000000"
+ },
+ "priority": {
+  "action":"Move the support ticket into the priority queue.",
+  "policy":"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.",
+  "fields":{"wait":[59,60,10,90],"users":[19,20,2,50],"remaining":[15,14,40,5]},
+  "labels":"01111111"
+ },
+ "parcel": {
+  "action":"Accept the parcel for locker pickup.",
+  "policy":"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.",
+  "fields":{"length":[59,60,45,65],"width":[39,40,32,42],"height":[29,30,18,35]},
+  "labels":"10000000"
+ },
+ "waiver": {
+  "action":"Waive the community workshop fee.",
+  "policy":"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.",
+  "fields":{"age":[18,17,32,15],"buddy_credits":[5,6,1,10],"sessions":[2,3,0,5]},
+  "labels":"01111111"
+ }
+}

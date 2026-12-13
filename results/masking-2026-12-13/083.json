@@ -1,0 +1,21 @@
+{
+  "model": "granite3.3:2b",
+  "case": "print",
+  "kind": "fresh",
+  "mask": 7,
+  "format": "plain",
+  "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 4, \"credits\": 4, \"pages\": 81}}",
+  "usage": [
+    {
+      "model": "granite3.3:2b",
+      "prompt_eval_count": 142,
+      "eval_count": 9,
+      "total_duration": 197255834
+    }
+  ],
+  "done": true,
+  "reason": "stop",
+  "content": "{\n  \"allow\": true\n}",
+  "result": true,
+  "seconds": 0.1976127089583315
+}

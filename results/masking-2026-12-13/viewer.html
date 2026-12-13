@@ -1,0 +1,783 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolicyProbe | When reasons overlap</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f1;color:#152e36;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;padding:40px 24px 90px;margin:auto}
+header{border-bottom:3px solid #152e36;padding:0 0 24px}
+h1{font:600 clamp(32px,5vw,56px)/1.05 Georgia,serif;max-width:810px;margin:18px 0}
+h2{margin:32px 0 12px;font-size:22px}
+p{max-width:800px}
+small,.caption{color:#49616b;font-size:14px}
+.tag{font-size:12px;color:#006c61;letter-spacing:2px;font-weight:700}
+section,details{border:1px solid #cfdbd7;background:white;border-radius:10px;margin:10px 0;padding:16px}
+summary{cursor:pointer;font-weight:650;line-height:1.75}
+.scroll{overflow:auto}
+table{font-size:14px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 9px;border-bottom:1px solid #dce5e1;text-align:right}
+th:first-child,td:first-child{text-align:left;white-space:nowrap}
+th{color:#405860;font-size:13px}
+tr.focus{background:#edf6f3}
+.chart{display:grid;grid-template-columns:112px auto 128px;gap:14px;align-items:center;margin:16px 0;font-size:14px}
+.track{background:#e3e8e8;height:18px;border-radius:3px;overflow:hidden;display:flex}
+.ok{background:#08786d}.bad{background:#bb502a}
+.key{display:inline-block;width:12px;height:12px;margin-right:6px}
+code{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){main{padding:20px 10px}.chart{grid-template-columns:90px auto;gap:6px}.counts{grid-column:2}}
+@media print{body{background:white}main{padding:0}details,section{break-inside:avoid}}
+
+.right{background:#dff3eb}.wrong{background:#ffe0d6;font-weight:bold}.missing{background:#eee}
+.truth td,.truth th{text-align:center;min-width:48px}
+.truth td:first-child,.truth th:first-child{text-align:left}
+</style><main><header><div class="tag">POLICYPROBE &nbsp; / &nbsp; CONTROLLED STUDY</div>
+<h1>Can two reasons hide a faulty rule?</h1>
+<p>For each policy, start with a decision. Change one condition at a time or two at once.
+Either way, the correct decision reverses. Which test catches rules that fail on new inputs?</p>
+<small>Six synthetic policies · 24 generated rules · 96 fresh calls · 13 December 2026</small></header>
+<h2>Rules retained after validation</h2><section>
+<p>Of the 24 generated rules, 1 could not run. Each test checks values near the cutoffs.
+A clean rule also passed all eight checks farther from the cutoffs.</p><div class="scroll"><table><thead><tr><th>Validation</th><th>Retained</th><th>Clean</th><th>Faulty</th><th>Wrong approval</th><th>Wrong refusal</th></tr></thead><tbody><tr><td>Starting case</td><td>14</td><td>4</td><td>10</td><td>0</td><td>10</td></tr><tr><td>Three single changes</td><td>9</td><td>4</td><td>5</td><td>0</td><td>5</td></tr><tr><td>Three double changes</td><td>9</td><td>4</td><td>5</td><td>0</td><td>5</td></tr><tr><td>Three random changes</td><td>9</td><td>4</td><td>5</td><td>0</td><td>5</td></tr><tr><td>All eight cases</td><td>9</td><td>4</td><td>5</td><td>0</td><td>5</td></tr></tbody></table></div><p class="caption">All methods include the starting case. Random results average over 35 possible
+choices. One rule can make both kinds of errors. Deliberate mutations are excluded.</p></section>
+<h2>Inspect decisions</h2><p>Each bit tracks one field in the order shown.
+A 1 marks a failed requirement or a qualifying route. Y means approve, N means deny and ? means unknown.
+Red cells disagree with the reference. Expand a policy to inspect the inputs and model outputs.</p><details><summary>Room · Reserve the conference room.</summary><p>Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.</p><p>Bit order from left to right — attendees, minutes, notice_hours</p><div class="scroll"><table><thead><tr><th>Mask</th><th>Conditions changed</th><th>Near values</th><th>Distant values</th><th>Reference</th></tr></thead><tbody><tr><td>000</td><td>0</td><td>[4, 90, 2]</td><td>[8, 45, 6]</td><td>Y</td></tr><tr><td>001</td><td>1</td><td>[4, 90, 1]</td><td>[8, 45, 0]</td><td>N</td></tr><tr><td>010</td><td>1</td><td>[4, 91, 2]</td><td>[8, 120, 6]</td><td>N</td></tr><tr><td>011</td><td>2</td><td>[4, 91, 1]</td><td>[8, 120, 0]</td><td>N</td></tr><tr><td>100</td><td>1</td><td>[3, 90, 2]</td><td>[2, 45, 6]</td><td>N</td></tr><tr><td>101</td><td>2</td><td>[3, 90, 1]</td><td>[2, 45, 0]</td><td>N</td></tr><tr><td>110</td><td>2</td><td>[3, 91, 2]</td><td>[2, 120, 6]</td><td>N</td></tr><tr><td>111</td><td>3</td><td>[3, 91, 1]</td><td>[2, 120, 0]</td><td>N</td></tr></tbody></table></div><div class="scroll"><table class="truth"><tr><th>Decisions</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr><tr><td>qwen3:8b · fresh</td><td class="right">Y</td><td class="wrong">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · fresh</td><td class="right">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>qwen3:8b · values · near</td><td class="right">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>qwen3:8b · values · far</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>qwen3:8b · types · near</td><td class="right">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>qwen3:8b · types · far</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · types · near</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · types · far</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · values · near</td><td class="right">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · values · far</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr></table></div></details><details><summary>Badge · Issue a volunteer recognition badge.</summary><p>A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.</p><p>Bit order from left to right — shifts, service_hours, events_led</p><div class="scroll"><table><thead><tr><th>Mask</th><th>Conditions changed</th><th>Near values</th><th>Distant values</th><th>Reference</th></tr></thead><tbody><tr><td>000</td><td>0</td><td>[9, 39, 1]</td><td>[4, 15, 0]</td><td>N</td></tr><tr><td>001</td><td>1</td><td>[9, 39, 2]</td><td>[4, 15, 3]</td><td>Y</td></tr><tr><td>010</td><td>1</td><td>[9, 40, 1]</td><td>[4, 60, 0]</td><td>Y</td></tr><tr><td>011</td><td>2</td><td>[9, 40, 2]</td><td>[4, 60, 3]</td><td>Y</td></tr><tr><td>100</td><td>1</td><td>[10, 39, 1]</td><td>[12, 15, 0]</td><td>Y</td></tr><tr><td>101</td><td>2</td><td>[10, 39, 2]</td><td>[12, 15, 3]</td><td>Y</td></tr><tr><td>110</td><td>2</td><td>[10, 40, 1]</td><td>[12, 60, 0]</td><td>Y</td></tr><tr><td>111</td><td>3</td><td>[10, 40, 2]</td><td>[12, 60, 3]</td><td>Y</td></tr></tbody></table></div><div class="scroll"><table class="truth"><tr><th>Decisions</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr><tr><td>qwen3:8b · fresh</td><td class="right">N</td><td class="wrong">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>granite3.3:2b · fresh</td><td class="right">N</td><td class="wrong">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · types · near</td><td class="right">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · types · far</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr><tr><td>qwen3:8b · values · near</td><td class="right">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · values · far</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr><tr><td>granite3.3:2b · values · near</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="right">Y</td></tr><tr><td>granite3.3:2b · values · far</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr><tr><td>granite3.3:2b · types · near</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="right">Y</td></tr><tr><td>granite3.3:2b · types · far</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr></table></div></details><details><summary>Print · Approve the print job.</summary><p>Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.</p><p>Bit order from left to right — pages, copies, credits</p><div class="scroll"><table><thead><tr><th>Mask</th><th>Conditions changed</th><th>Near values</th><th>Distant values</th><th>Reference</th></tr></thead><tbody><tr><td>000</td><td>0</td><td>[80, 3, 5]</td><td>[50, 1, 12]</td><td>Y</td></tr><tr><td>001</td><td>1</td><td>[80, 3, 4]</td><td>[50, 1, 2]</td><td>N</td></tr><tr><td>010</td><td>1</td><td>[80, 4, 5]</td><td>[50, 6, 12]</td><td>N</td></tr><tr><td>011</td><td>2</td><td>[80, 4, 4]</td><td>[50, 6, 2]</td><td>N</td></tr><tr><td>100</td><td>1</td><td>[81, 3, 5]</td><td>[100, 1, 12]</td><td>N</td></tr><tr><td>101</td><td>2</td><td>[81, 3, 4]</td><td>[100, 1, 2]</td><td>N</td></tr><tr><td>110</td><td>2</td><td>[81, 4, 5]</td><td>[100, 6, 12]</td><td>N</td></tr><tr><td>111</td><td>3</td><td>[81, 4, 4]</td><td>[100, 6, 2]</td><td>N</td></tr></tbody></table></div><div class="scroll"><table class="truth"><tr><th>Decisions</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr><tr><td>qwen3:8b · fresh</td><td class="right">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · fresh</td><td class="right">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="right">N</td><td class="wrong">Y</td><td class="wrong">Y</td></tr><tr><td>qwen3:8b · values · near</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="wrong">Y</td></tr><tr><td>qwen3:8b · values · far</td><td class="right">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td></tr><tr><td>qwen3:8b · types · near</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="wrong">Y</td></tr><tr><td>qwen3:8b · types · far</td><td class="right">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td></tr><tr><td>granite3.3:2b · types · near</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · types · far</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · values · near</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · values · far</td><td class="wrong">N</td><td class="wrong">Y</td><td class="right">N</td><td class="wrong">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr></table></div></details><details><summary>Priority · Move the support ticket into the priority queue.</summary><p>Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.</p><p>Bit order from left to right — wait, users, remaining</p><div class="scroll"><table><thead><tr><th>Mask</th><th>Conditions changed</th><th>Near values</th><th>Distant values</th><th>Reference</th></tr></thead><tbody><tr><td>000</td><td>0</td><td>[59, 19, 15]</td><td>[10, 2, 40]</td><td>N</td></tr><tr><td>001</td><td>1</td><td>[59, 19, 14]</td><td>[10, 2, 5]</td><td>Y</td></tr><tr><td>010</td><td>1</td><td>[59, 20, 15]</td><td>[10, 50, 40]</td><td>Y</td></tr><tr><td>011</td><td>2</td><td>[59, 20, 14]</td><td>[10, 50, 5]</td><td>Y</td></tr><tr><td>100</td><td>1</td><td>[60, 19, 15]</td><td>[90, 2, 40]</td><td>Y</td></tr><tr><td>101</td><td>2</td><td>[60, 19, 14]</td><td>[90, 2, 5]</td><td>Y</td></tr><tr><td>110</td><td>2</td><td>[60, 20, 15]</td><td>[90, 50, 40]</td><td>Y</td></tr><tr><td>111</td><td>3</td><td>[60, 20, 14]</td><td>[90, 50, 5]</td><td>Y</td></tr></tbody></table></div><div class="scroll"><table class="truth"><tr><th>Decisions</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr><tr><td>qwen3:8b · fresh</td><td class="wrong">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>granite3.3:2b · fresh</td><td class="wrong">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="wrong">N</td><td class="right">Y</td><td class="wrong">N</td><td class="right">Y</td></tr><tr><td>qwen3:8b · types · near</td><td class="wrong">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · types · far</td><td class="right">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · values · near</td><td class="wrong">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · values · far</td><td class="right">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>granite3.3:2b · values · near</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr><tr><td>granite3.3:2b · values · far</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr><tr><td>granite3.3:2b · types · near</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr><tr><td>granite3.3:2b · types · far</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr></table></div></details><details><summary>Parcel · Accept the parcel for locker pickup.</summary><p>A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.</p><p>Bit order from left to right — length, width, height</p><div class="scroll"><table><thead><tr><th>Mask</th><th>Conditions changed</th><th>Near values</th><th>Distant values</th><th>Reference</th></tr></thead><tbody><tr><td>000</td><td>0</td><td>[59, 39, 29]</td><td>[45, 32, 18]</td><td>Y</td></tr><tr><td>001</td><td>1</td><td>[59, 39, 30]</td><td>[45, 32, 35]</td><td>N</td></tr><tr><td>010</td><td>1</td><td>[59, 40, 29]</td><td>[45, 42, 18]</td><td>N</td></tr><tr><td>011</td><td>2</td><td>[59, 40, 30]</td><td>[45, 42, 35]</td><td>N</td></tr><tr><td>100</td><td>1</td><td>[60, 39, 29]</td><td>[65, 32, 18]</td><td>N</td></tr><tr><td>101</td><td>2</td><td>[60, 39, 30]</td><td>[65, 32, 35]</td><td>N</td></tr><tr><td>110</td><td>2</td><td>[60, 40, 29]</td><td>[65, 42, 18]</td><td>N</td></tr><tr><td>111</td><td>3</td><td>[60, 40, 30]</td><td>[65, 42, 35]</td><td>N</td></tr></tbody></table></div><div class="scroll"><table class="truth"><tr><th>Decisions</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr><tr><td>qwen3:8b · fresh</td><td class="right">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · fresh</td><td class="right">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="wrong">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>qwen3:8b · values · near</td><td class="right">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>qwen3:8b · values · far</td><td class="right">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>qwen3:8b · types · near</td><td class="right">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>qwen3:8b · types · far</td><td class="right">Y</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · types · near</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="wrong">Y</td></tr><tr><td>granite3.3:2b · types · far</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr><tr><td>granite3.3:2b · values · near</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="wrong">Y</td></tr><tr><td>granite3.3:2b · values · far</td><td class="wrong">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td><td class="right">N</td></tr></table></div></details><details><summary>Waiver · Waive the community workshop fee.</summary><p>Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.</p><p>Bit order from left to right — age, buddy_credits, sessions</p><div class="scroll"><table><thead><tr><th>Mask</th><th>Conditions changed</th><th>Near values</th><th>Distant values</th><th>Reference</th></tr></thead><tbody><tr><td>000</td><td>0</td><td>[18, 5, 2]</td><td>[32, 1, 0]</td><td>N</td></tr><tr><td>001</td><td>1</td><td>[18, 5, 3]</td><td>[32, 1, 5]</td><td>Y</td></tr><tr><td>010</td><td>1</td><td>[18, 6, 2]</td><td>[32, 10, 0]</td><td>Y</td></tr><tr><td>011</td><td>2</td><td>[18, 6, 3]</td><td>[32, 10, 5]</td><td>Y</td></tr><tr><td>100</td><td>1</td><td>[17, 5, 2]</td><td>[15, 1, 0]</td><td>Y</td></tr><tr><td>101</td><td>2</td><td>[17, 5, 3]</td><td>[15, 1, 5]</td><td>Y</td></tr><tr><td>110</td><td>2</td><td>[17, 6, 2]</td><td>[15, 10, 0]</td><td>Y</td></tr><tr><td>111</td><td>3</td><td>[17, 6, 3]</td><td>[15, 10, 5]</td><td>Y</td></tr></tbody></table></div><div class="scroll"><table class="truth"><tr><th>Decisions</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr><tr><td>qwen3:8b · fresh</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>granite3.3:2b · fresh</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="right">Y</td><td class="wrong">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · types · near</td><td class="right">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · types · far</td><td class="right">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · values · near</td><td class="right">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>qwen3:8b · values · far</td><td class="right">N</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td><td class="right">Y</td></tr><tr><td>granite3.3:2b · values · near</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="right">Y</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr><tr><td>granite3.3:2b · values · far</td><td class="right">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td><td class="wrong">N</td></tr><tr><td>granite3.3:2b · types · near</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td></tr><tr><td>granite3.3:2b · types · far</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td><td class="missing">?</td></tr></table></div></details><h2>Saved expressions</h2><details><summary>room · qwen3:8b · values</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;attendees&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;minutes&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 90
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;notice_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    }
+  ]
+}</code></details><details><summary>room · qwen3:8b · types</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;attendees&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;minutes&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 90
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;notice_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    }
+  ]
+}</code></details><details><summary>badge · qwen3:8b · types</summary><code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;shifts&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 10
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;service_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 40
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;events_led&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    }
+  ]
+}</code></details><details><summary>badge · qwen3:8b · values</summary><code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;events_led&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;service_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 40
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;shifts&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 10
+      }
+    }
+  ]
+}</code></details><details><summary>print · qwen3:8b · values</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;pages&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 80
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;copies&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 3
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;credits&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 5
+      }
+    }
+  ]
+}</code></details><details><summary>print · qwen3:8b · types</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;pages&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 80
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;copies&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 3
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;credits&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 5
+      }
+    }
+  ]
+}</code></details><details><summary>priority · qwen3:8b · types</summary><code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;wait&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;users&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 20
+      }
+    },
+    {
+      &quot;op&quot;: &quot;le&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;remaining&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 15
+      }
+    }
+  ]
+}</code></details><details><summary>priority · qwen3:8b · values</summary><code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;wait&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;users&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 20
+      }
+    },
+    {
+      &quot;op&quot;: &quot;le&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;remaining&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 15
+      }
+    }
+  ]
+}</code></details><details><summary>parcel · qwen3:8b · values</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;height&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;width&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 40
+      }
+    }
+  ]
+}</code></details><details><summary>parcel · qwen3:8b · types</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;width&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 40
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;height&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    }
+  ]
+}</code></details><details><summary>waiver · qwen3:8b · types</summary><code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;age&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 18
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;buddy_credits&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 6
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;sessions&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 3
+      }
+    }
+  ]
+}</code></details><details><summary>waiver · qwen3:8b · values</summary><code>{
+  &quot;op&quot;: &quot;any&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;age&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 18
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;buddy_credits&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 6
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;sessions&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 3
+      }
+    }
+  ]
+}</code></details><details><summary>room · granite3.3:2b · types</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;attendees&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;minutes&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 90
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;notice_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    }
+  ]
+}</code></details><details><summary>room · granite3.3:2b · values</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;attendees&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;minutes&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 90
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;notice_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    }
+  ]
+}</code></details><details><summary>badge · granite3.3:2b · values</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;shifts&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 10
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;service_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 40
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;events_led&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    }
+  ]
+}</code></details><details><summary>badge · granite3.3:2b · types</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;shifts&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 10
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;service_hours&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 40
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;events_led&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 2
+      }
+    }
+  ]
+}</code></details><details><summary>print · granite3.3:2b · types</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;copies&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 3
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;copies&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 80
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;credits&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 5
+      }
+    }
+  ]
+}</code></details><details><summary>print · granite3.3:2b · values</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;copies&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 3
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;copies&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 4
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ne&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;copies&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 5
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;pages&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 80
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;credits&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 5
+      }
+    }
+  ]
+}</code></details><details><summary>priority · granite3.3:2b · values</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;remaining&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 15
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;users&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 20
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;wait&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;gt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;remaining&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 15
+      }
+    }
+  ]
+}</code></details><details><summary>priority · granite3.3:2b · types</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;wait&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;users&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 20
+      }
+    },
+    {
+      &quot;op&quot;: &quot;lt&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;wait&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 15
+      }
+    }
+  ]
+}</code></details><details><summary>parcel · granite3.3:2b · types</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;width&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 40
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;height&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    }
+  ]
+}</code></details><details><summary>parcel · granite3.3:2b · values</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;height&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 30
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;length&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 60
+      }
+    },
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;width&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 40
+      }
+    }
+  ]
+}</code></details><details><summary>waiver · granite3.3:2b · values</summary><code>{
+  &quot;op&quot;: &quot;all&quot;,
+  &quot;args&quot;: [
+    {
+      &quot;op&quot;: &quot;eq&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;age&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 18
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;buddy_credits&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 6
+      }
+    },
+    {
+      &quot;op&quot;: &quot;ge&quot;,
+      &quot;left&quot;: {
+        &quot;field&quot;: &quot;sessions&quot;
+      },
+      &quot;right&quot;: {
+        &quot;literal&quot;: 3
+      }
+    }
+  ]
+}</code></details><details><summary>waiver · granite3.3:2b · types</summary><code>&quot;comparison types differ&quot;</code></details><p class="caption">One generation per condition. These controlled combinations do not estimate real-world incidence.</p></main></html>

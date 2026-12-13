@@ -1,0 +1,51 @@
+{
+  "model": "qwen2.5:3b",
+  "case": "waiver",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 5, \"sessions\": 2}}",
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 300,
+      "eval_count": 145,
+      "total_duration": 3662709417
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{\n  \"expression\": {\n    \"op\": \"any\",\n    \"args\": [\n      {\n        \"op\": \"lt\",\n        \"left\": {\n          \"field\": \"age\"\n        },\n        \"right\": {\n          \"literal\": 18\n        }\n      },\n      {\n        \"op\": \"ge\",\n        \"left\": {\n          \"field\": \"sessions\"\n        },\n        \"right\": {\n          \"literal\": 3\n        }\n      },\n      {\n        \"op\": \"ge\",\n        \"left\": {\n          \"field\": \"buddy_credits\"\n        },\n        \"right\": {\n          \"literal\": 6\n        }\n      }\n    ]\n  }\n}",
+  "result": {
+    "op": "any",
+    "args": [
+      {
+        "op": "lt",
+        "left": {
+          "field": "age"
+        },
+        "right": {
+          "literal": 18
+        }
+      },
+      {
+        "op": "ge",
+        "left": {
+          "field": "sessions"
+        },
+        "right": {
+          "literal": 3
+        }
+      },
+      {
+        "op": "ge",
+        "left": {
+          "field": "buddy_credits"
+        },
+        "right": {
+          "literal": 6
+        }
+      }
+    ]
+  },
+  "seconds": 3.6631534999469295
+}

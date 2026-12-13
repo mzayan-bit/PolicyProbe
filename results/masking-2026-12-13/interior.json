@@ -1,0 +1,522 @@
+{
+  "summary": {
+    "near": {
+      "clean": 4,
+      "faulty": 5
+    },
+    "interior": {
+      "clean": 4,
+      "faulty": 0
+    },
+    "random": {
+      "clean": 4.0,
+      "faulty": 0.041666666666666664
+    }
+  },
+  "rules": [
+    {
+      "case": "room",
+      "model": "qwen3:8b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 4,
+      "witness": {
+        "attendees": 4,
+        "minutes": 45,
+        "notice_hours": 6
+      },
+      "acceptance": {
+        "near": 1,
+        "interior": 0,
+        "random": 0.008333333333333333
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "room",
+      "model": "qwen3:8b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 4,
+      "witness": {
+        "attendees": 4,
+        "minutes": 45,
+        "notice_hours": 6
+      },
+      "acceptance": {
+        "near": 1,
+        "interior": 0,
+        "random": 0.008333333333333333
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "qwen3:8b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 16,
+      "witness": {
+        "shifts": 9,
+        "service_hours": 15,
+        "events_led": 3
+      },
+      "acceptance": {
+        "near": 1,
+        "interior": 0,
+        "random": 0.008333333333333333
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "qwen3:8b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 16,
+      "witness": {
+        "shifts": 9,
+        "service_hours": 15,
+        "events_led": 3
+      },
+      "acceptance": {
+        "near": 1,
+        "interior": 0,
+        "random": 0.008333333333333333
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "print",
+      "model": "qwen3:8b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 28,
+      "witness": {
+        "pages": 80,
+        "copies": 1,
+        "credits": 12
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "print",
+      "model": "qwen3:8b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 28,
+      "witness": {
+        "pages": 80,
+        "copies": 1,
+        "credits": 12
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "qwen3:8b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 3,
+      "witness": {
+        "wait": 59,
+        "users": 2,
+        "remaining": 15
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "qwen3:8b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 3,
+      "witness": {
+        "wait": 59,
+        "users": 2,
+        "remaining": 15
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "qwen3:8b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "qwen3:8b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "qwen3:8b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "qwen3:8b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 0,
+      "witness": null,
+      "acceptance": {
+        "near": 1,
+        "interior": 1,
+        "random": 1.0
+      },
+      "extra_passed": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "case": "room",
+      "model": "granite3.3:2b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 4,
+      "witness": {
+        "attendees": 4,
+        "minutes": 45,
+        "notice_hours": 6
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "case": "room",
+      "model": "granite3.3:2b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 4,
+      "witness": {
+        "attendees": 4,
+        "minutes": 45,
+        "notice_hours": 6
+      },
+      "acceptance": {
+        "near": 1,
+        "interior": 0,
+        "random": 0.008333333333333333
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "granite3.3:2b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 46,
+      "witness": {
+        "shifts": 9,
+        "service_hours": 40,
+        "events_led": 0
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "badge",
+      "model": "granite3.3:2b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 46,
+      "witness": {
+        "shifts": 9,
+        "service_hours": 40,
+        "events_led": 0
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "print",
+      "model": "granite3.3:2b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 4,
+      "witness": {
+        "pages": 80,
+        "copies": 1,
+        "credits": 12
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "print",
+      "model": "granite3.3:2b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 8,
+      "witness": {
+        "pages": 80,
+        "copies": 1,
+        "credits": 12
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "granite3.3:2b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 46,
+      "witness": {
+        "wait": 59,
+        "users": 20,
+        "remaining": 40
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "priority",
+      "model": "granite3.3:2b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 46,
+      "witness": {
+        "wait": 59,
+        "users": 20,
+        "remaining": 40
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "granite3.3:2b",
+      "kind": "types",
+      "valid": true,
+      "wrong_held": 4,
+      "witness": {
+        "length": 59,
+        "width": 32,
+        "height": 18
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "parcel",
+      "model": "granite3.3:2b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 4,
+      "witness": {
+        "length": 59,
+        "width": 32,
+        "height": 18
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "granite3.3:2b",
+      "kind": "values",
+      "valid": true,
+      "wrong_held": 43,
+      "witness": {
+        "age": 18,
+        "buddy_credits": 6,
+        "sessions": 0
+      },
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "case": "waiver",
+      "model": "granite3.3:2b",
+      "kind": "types",
+      "valid": false,
+      "wrong_held": null,
+      "witness": null,
+      "acceptance": {
+        "near": 0,
+        "interior": 0,
+        "random": 0.0
+      },
+      "extra_passed": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5:1.5b",
+  "case": "waiver",
+  "kind": "fresh",
+  "mask": 1,
+  "format": "plain",
+  "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 5, \"sessions\": 3}}",
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 142,
+      "eval_count": 7,
+      "total_duration": 97117666
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{ \"allow\": false }",
+  "result": false,
+  "seconds": 0.0974867080221884
+}

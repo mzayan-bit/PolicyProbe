@@ -1,0 +1,16 @@
+{
+  "model": "qwen3:8b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 4, \"pages\": 80}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  },
+  "think": false
+}

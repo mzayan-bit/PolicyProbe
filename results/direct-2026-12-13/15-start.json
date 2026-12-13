@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5:1.5b",
+  "stream": false,
+  "format": "json",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 39, \"shifts\": 9}}"
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "num_predict": 512
+  }
+}

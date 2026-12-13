@@ -1,0 +1,33 @@
+{
+  "model": "qwen2.5:1.5b",
+  "case": "print",
+  "kind": "values",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 80}}",
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 287,
+      "eval_count": 29,
+      "total_duration": 644003125
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{\"expression\": {\"op\":\"all\",\"args\":[{\"op\":\"eq\",\"left\":{\"field\":\"credits\"},\"right\":{\"literal\":5}}]}}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "eq",
+        "left": {
+          "field": "credits"
+        },
+        "right": {
+          "literal": 5
+        }
+      }
+    ]
+  },
+  "seconds": 0.6444623750285245
+}

@@ -1,0 +1,51 @@
+{
+  "model": "qwen2.5:3b",
+  "case": "room",
+  "kind": "types",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state_schema\": {\"attendees\": \"integer\", \"minutes\": \"integer\", \"notice_hours\": \"integer\"}}",
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 292,
+      "eval_count": 144,
+      "total_duration": 5254921458
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{\n  \"expression\": {\n    \"op\": \"all\",\n    \"args\": [\n      {\n        \"op\": \"eq\",\n        \"left\": {\n          \"field\": \"attendees\"\n        },\n        \"right\": {\n          \"literal\": 4\n        }\n      },\n      {\n        \"op\": \"lt\",\n        \"left\": {\n          \"field\": \"minutes\"\n        },\n        \"right\": {\n          \"literal\": 90\n        }\n      },\n      {\n        \"op\": \"ge\",\n        \"left\": {\n          \"field\": \"notice_hours\"\n        },\n        \"right\": {\n          \"literal\": 2\n        }\n      }\n    ]\n  }\n}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "eq",
+        "left": {
+          "field": "attendees"
+        },
+        "right": {
+          "literal": 4
+        }
+      },
+      {
+        "op": "lt",
+        "left": {
+          "field": "minutes"
+        },
+        "right": {
+          "literal": 90
+        }
+      },
+      {
+        "op": "ge",
+        "left": {
+          "field": "notice_hours"
+        },
+        "right": {
+          "literal": 2
+        }
+      }
+    ]
+  },
+  "seconds": 5.255402459006291
+}

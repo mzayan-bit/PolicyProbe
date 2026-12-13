@@ -1,0 +1,51 @@
+{
+  "model": "qwen2.5:1.5b",
+  "case": "parcel",
+  "kind": "types",
+  "format": "restricted",
+  "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state_schema\": {\"height\": \"integer\", \"length\": \"integer\", \"width\": \"integer\"}}",
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 301,
+      "eval_count": 69,
+      "total_duration": 875133791
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{\"expression\": {\"op\":\"all\",\"args\":[{\"op\":\"lt\",\"left\":{\"field\":\"height\"},\"right\":{\"literal\":30}},\n{\"op\":\"lt\",\"left\":{\"field\":\"length\"},\"right\":{\"literal\":60}},\n{\"op\":\"lt\",\"left\":{\"field\":\"width\"},\"right\":{\"literal\":40}}]}}",
+  "result": {
+    "op": "all",
+    "args": [
+      {
+        "op": "lt",
+        "left": {
+          "field": "height"
+        },
+        "right": {
+          "literal": 30
+        }
+      },
+      {
+        "op": "lt",
+        "left": {
+          "field": "length"
+        },
+        "right": {
+          "literal": 60
+        }
+      },
+      {
+        "op": "lt",
+        "left": {
+          "field": "width"
+        },
+        "right": {
+          "literal": 40
+        }
+      }
+    ]
+  },
+  "seconds": 0.8755828750436194
+}

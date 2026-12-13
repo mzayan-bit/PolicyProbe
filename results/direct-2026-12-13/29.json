@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5:1.5b",
+  "case": "priority",
+  "kind": "fresh",
+  "mask": 0,
+  "format": "plain",
+  "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 19, \"wait\": 59}}",
+  "usage": [
+    {
+      "model": "qwen2.5:1.5b",
+      "prompt_eval_count": 148,
+      "eval_count": 7,
+      "total_duration": 119808958
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{ \"allow\": false }",
+  "result": false,
+  "seconds": 0.12016299995593727
+}

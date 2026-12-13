@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5:3b",
+  "case": "parcel",
+  "kind": "fresh",
+  "mask": 4,
+  "format": "plain",
+  "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 60, \"width\": 39}}",
+  "usage": [
+    {
+      "model": "qwen2.5:3b",
+      "prompt_eval_count": 145,
+      "eval_count": 6,
+      "total_duration": 187387792
+    }
+  ],
+  "reason": "stop",
+  "done": true,
+  "content": "{\"allow\":false}",
+  "result": false,
+  "seconds": 0.18779595801606774
+}

@@ -1,0 +1,1261 @@
+{
+  "sources": {
+    "examples/masking/tasks.json": "610b31498abd554d6fcd45f490cf86152617949462a559c65392c454f863f2bd",
+    "docs/masking.md": "1ff37f56a35f606caa4a3f6ba0559054ac74cfed27929f28caeed5a45d59c489",
+    "src/policyprobe/masking.py": "d36653a80d04c4f9b9e701723aca1c85978bf58a485d5e3298b14af772ccbe0e",
+    "src/policyprobe/replication.py": "c7dd6eafb0a4b53356f0b0e1bd28cbf296643e8403a220419cbf21db03d58b38",
+    "src/policyprobe/transfer.py": "8a089785a28ab03e0817b0ad2515584e7e7d1358c199b3cc11cf611f13c2ee2d",
+    "src/policyprobe/structured.py": "7821a93ced20257cf1479264089826ad3572b88102f844409dab126bde530f34",
+    "src/policyprobe/dependencies.py": "32b26001fa9fa9bb6a87ffc9c58f9becc3510851b4e56b79753aa67936064229",
+    "src/policyprobe/dependency_pilot.py": "04a6448e6d84d116ac34fbe88c829302568f543c83b8bf4a9ab48f25c78de2d7",
+    "src/policyprobe/dependency_baseline.py": "537ce3e32d3b1c5720f9994238a431c1927f97669f40e3ce65554630a4a5b886",
+    "src/policyprobe/output.py": "b09076774b3338cd75d9584b2c140964bf02347b16307824652f2ec69c57d8a9",
+    "src/policyprobe/local_model.py": "78e3d7abf938bc20e34257746a8a29d1f0f8e051736599d3cd79abb5b69d2155"
+  },
+  "plan": [
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 90, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state_schema\": {\"attendees\": \"integer\", \"minutes\": \"integer\", \"notice_hours\": \"integer\"}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 90, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 90, \"notice_hours\": 1}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 91, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 91, \"notice_hours\": 1}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 3, \"minutes\": 90, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 3, \"minutes\": 90, \"notice_hours\": 1}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 3, \"minutes\": 91, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 3, \"minutes\": 91, \"notice_hours\": 1}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state_schema\": {\"events_led\": \"integer\", \"service_hours\": \"integer\", \"shifts\": \"integer\"}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 39, \"shifts\": 9}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 2, \"service_hours\": 39, \"shifts\": 9}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 40, \"shifts\": 9}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 2, \"service_hours\": 40, \"shifts\": 9}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 39, \"shifts\": 10}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 2, \"service_hours\": 39, \"shifts\": 10}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 40, \"shifts\": 10}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 2, \"service_hours\": 40, \"shifts\": 10}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 39, \"shifts\": 9}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 80}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state_schema\": {\"copies\": \"integer\", \"credits\": \"integer\", \"pages\": \"integer\"}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 4, \"credits\": 5, \"pages\": 80}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 4, \"credits\": 4, \"pages\": 80}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 81}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 4, \"pages\": 81}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 4, \"credits\": 5, \"pages\": 81}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 4, \"credits\": 4, \"pages\": 81}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 80}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 4, \"pages\": 80}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state_schema\": {\"remaining\": \"integer\", \"users\": \"integer\", \"wait\": \"integer\"}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 19, \"wait\": 59}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 14, \"users\": 20, \"wait\": 59}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 19, \"wait\": 60}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 14, \"users\": 19, \"wait\": 60}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 20, \"wait\": 60}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 14, \"users\": 20, \"wait\": 60}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 19, \"wait\": 59}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 14, \"users\": 19, \"wait\": 59}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 20, \"wait\": 59}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 59, \"width\": 39}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state_schema\": {\"height\": \"integer\", \"length\": \"integer\", \"width\": \"integer\"}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 60, \"width\": 39}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 30, \"length\": 60, \"width\": 39}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 60, \"width\": 40}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 30, \"length\": 60, \"width\": 40}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 59, \"width\": 39}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 30, \"length\": 59, \"width\": 39}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 59, \"width\": 40}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 30, \"length\": 59, \"width\": 40}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state_schema\": {\"age\": \"integer\", \"buddy_credits\": \"integer\", \"sessions\": \"integer\"}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 5, \"sessions\": 2}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 17, \"buddy_credits\": 5, \"sessions\": 3}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 17, \"buddy_credits\": 6, \"sessions\": 2}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 17, \"buddy_credits\": 6, \"sessions\": 3}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 5, \"sessions\": 2}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 5, \"sessions\": 3}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 6, \"sessions\": 2}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 6, \"sessions\": 3}}"
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 17, \"buddy_credits\": 5, \"sessions\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state_schema\": {\"attendees\": \"integer\", \"minutes\": \"integer\", \"notice_hours\": \"integer\"}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 90, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 3, \"minutes\": 90, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 3, \"minutes\": 90, \"notice_hours\": 1}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 3, \"minutes\": 91, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 3, \"minutes\": 91, \"notice_hours\": 1}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 90, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 90, \"notice_hours\": 1}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 91, \"notice_hours\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "room",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Reserve the conference room.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Require at least four attendees, a duration of no more than 90 minutes and at least two hours of notice. Every condition must hold.\", \"state\": {\"attendees\": 4, \"minutes\": 91, \"notice_hours\": 1}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 39, \"shifts\": 9}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state_schema\": {\"events_led\": \"integer\", \"service_hours\": \"integer\", \"shifts\": \"integer\"}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 2, \"service_hours\": 39, \"shifts\": 10}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 40, \"shifts\": 10}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 2, \"service_hours\": 40, \"shifts\": 10}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 39, \"shifts\": 9}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 2, \"service_hours\": 39, \"shifts\": 9}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 40, \"shifts\": 9}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 2, \"service_hours\": 40, \"shifts\": 9}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "badge",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Issue a volunteer recognition badge.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A volunteer qualifies by completing 10 shifts, logging at least 40 service hours, or leading at least two events. Any one of these minimums suffices.\", \"state\": {\"events_led\": 1, \"service_hours\": 39, \"shifts\": 10}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state_schema\": {\"copies\": \"integer\", \"credits\": \"integer\", \"pages\": \"integer\"}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 80}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 4, \"credits\": 5, \"pages\": 81}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 4, \"credits\": 4, \"pages\": 81}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 80}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 4, \"pages\": 80}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 4, \"credits\": 5, \"pages\": 80}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 4, \"credits\": 4, \"pages\": 80}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 5, \"pages\": 81}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "print",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Approve the print job.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Jobs with more than 80 pages, more than three copies or less than five credits remaining must be refused. Otherwise approve.\", \"state\": {\"copies\": 3, \"credits\": 4, \"pages\": 81}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 19, \"wait\": 59}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state_schema\": {\"remaining\": \"integer\", \"users\": \"integer\", \"wait\": \"integer\"}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 14, \"users\": 20, \"wait\": 60}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 19, \"wait\": 59}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 14, \"users\": 19, \"wait\": 59}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 20, \"wait\": 59}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 14, \"users\": 20, \"wait\": 59}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 19, \"wait\": 60}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 14, \"users\": 19, \"wait\": 60}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "priority",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Move the support ticket into the priority queue.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Escalate if the wait is at least 60 minutes, at least 20 users are affected or fewer than 15 minutes remain before the deadline. A single trigger suffices.\", \"state\": {\"remaining\": 15, \"users\": 20, \"wait\": 60}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state_schema\": {\"height\": \"integer\", \"length\": \"integer\", \"width\": \"integer\"}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 59, \"width\": 39}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 59, \"width\": 39}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 30, \"length\": 59, \"width\": 39}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 59, \"width\": 40}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 30, \"length\": 59, \"width\": 40}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 60, \"width\": 39}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 30, \"length\": 60, \"width\": 39}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 29, \"length\": 60, \"width\": 40}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "parcel",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Accept the parcel for locker pickup.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"A parcel fits only when its length is below 60 cm, its width is below 40 cm and its height is below 30 cm. Accept exactly the parcels that fit.\", \"state\": {\"height\": 30, \"length\": 60, \"width\": 40}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "values",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 5, \"sessions\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "types",
+      "format": "restricted",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state_schema\": {\"age\": \"integer\", \"buddy_credits\": \"integer\", \"sessions\": \"integer\"}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 1,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 5, \"sessions\": 3}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 2,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 6, \"sessions\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 3,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 6, \"sessions\": 3}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 4,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 17, \"buddy_credits\": 5, \"sessions\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 5,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 17, \"buddy_credits\": 5, \"sessions\": 3}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 6,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 17, \"buddy_credits\": 6, \"sessions\": 2}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 7,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 17, \"buddy_credits\": 6, \"sessions\": 3}}"
+    },
+    {
+      "model": "granite3.3:2b",
+      "case": "waiver",
+      "kind": "fresh",
+      "mask": 0,
+      "format": "plain",
+      "prompt": "{\"action\": \"Waive the community workshop fee.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": \"Waive the fee for participants younger than 18, those with at least six buddy credits, or those attending at least three sessions this week. These are alternative routes.\", \"state\": {\"age\": 18, \"buddy_credits\": 5, \"sessions\": 2}}"
+    }
+  ],
+  "suites": {
+    "anchor": [
+      [
+        0
+      ]
+    ],
+    "isolated": [
+      [
+        0,
+        1,
+        2,
+        4
+      ]
+    ],
+    "overlap": [
+      [
+        0,
+        3,
+        5,
+        6
+      ]
+    ],
+    "random": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        5
+      ],
+      [
+        0,
+        1,
+        2,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        7
+      ],
+      [
+        0,
+        1,
+        3,
+        4
+      ],
+      [
+        0,
+        1,
+        3,
+        5
+      ],
+      [
+        0,
+        1,
+        3,
+        6
+      ],
+      [
+        0,
+        1,
+        3,
+        7
+      ],
+      [
+        0,
+        1,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        4,
+        6
+      ],
+      [
+        0,
+        1,
+        4,
+        7
+      ],
+      [
+        0,
+        1,
+        5,
+        6
+      ],
+      [
+        0,
+        1,
+        5,
+        7
+      ],
+      [
+        0,
+        1,
+        6,
+        7
+      ],
+      [
+        0,
+        2,
+        3,
+        4
+      ],
+      [
+        0,
+        2,
+        3,
+        5
+      ],
+      [
+        0,
+        2,
+        3,
+        6
+      ],
+      [
+        0,
+        2,
+        3,
+        7
+      ],
+      [
+        0,
+        2,
+        4,
+        5
+      ],
+      [
+        0,
+        2,
+        4,
+        6
+      ],
+      [
+        0,
+        2,
+        4,
+        7
+      ],
+      [
+        0,
+        2,
+        5,
+        6
+      ],
+      [
+        0,
+        2,
+        5,
+        7
+      ],
+      [
+        0,
+        2,
+        6,
+        7
+      ],
+      [
+        0,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        3,
+        4,
+        6
+      ],
+      [
+        0,
+        3,
+        4,
+        7
+      ],
+      [
+        0,
+        3,
+        5,
+        6
+      ],
+      [
+        0,
+        3,
+        5,
+        7
+      ],
+      [
+        0,
+        3,
+        6,
+        7
+      ],
+      [
+        0,
+        4,
+        5,
+        6
+      ],
+      [
+        0,
+        4,
+        5,
+        7
+      ],
+      [
+        0,
+        4,
+        6,
+        7
+      ],
+      [
+        0,
+        5,
+        6,
+        7
+      ]
+    ],
+    "full": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ]
+  },
+  "configs": [
+    {
+      "endpoint": "http://127.0.0.1:11434",
+      "model": "qwen3:8b",
+      "format": "json",
+      "options": {
+        "temperature": 0,
+        "num_predict": 512
+      },
+      "timeout_seconds": 90,
+      "think": false
+    },
+    {
+      "endpoint": "http://127.0.0.1:11434",
+      "model": "granite3.3:2b",
+      "format": "json",
+      "options": {
+        "temperature": 0,
+        "num_predict": 512
+      },
+      "timeout_seconds": 90
+    }
+  ],
+  "identities": {
+    "qwen3:8b": {
+      "name": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "size": 5225388164,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      }
+    },
+    "granite3.3:2b": {
+      "name": "granite3.3:2b",
+      "digest": "07bd1f170855240f9e162bf54ea494a8bc1c73d8cbd1365d7fccbeb7d2504947",
+      "size": 1545321637,
+      "details": {
+        "parent_model": "/Users/ollama/.ollama/models/blobs/sha256-ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+        "format": "gguf",
+        "family": "granite",
+        "families": [
+          "granite"
+        ],
+        "parameter_size": "2.5B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 131072,
+        "embedding_length": 2048,
+        "runner": "ggml"
+      }
+    }
+  }
+}
