@@ -1,0 +1,7 @@
+# Booking decision repeats · December 13, 2026
+
+Does the disagreement on D recur under the exact same prompts? Use the thinking-enabled C (eligible) and D (ineligible) prompts from [the control](action-control.md), unchanged. Never pool the discovery calls. Label the four prompts C cancel-first, C stop-first, D cancel-first and D stop-first as 0 to 3. Four blocks use a balanced sequence so every prompt occupies each position once and every directed adjacency occurs once within blocks.
+
+Use the prior Qwen3:8B digest and configuration on loopback, temperature zero, thinking on, 2048 generated tokens and 150 seconds per call. One fresh chat per attempt, one server. Maximum 16 calls, no retries. Stop on model drift or interruption and retain partial evidence. Save costs and errors. Unknown outcomes do not count as correct or enter pair denominators.
+
+Report cancel counts per prompt, within-prompt discordant pairs among all valid repeat pairs, and discordance between example orders within the same block and case. Show paired direction and missing counts. Stable opposite choices across all four complete blocks with no within-prompt variation support a reproducible association on that case only. Mixed identical-prompt outcomes indicate instability. Uniform agreement means the original flip did not replicate. No significance test on correlated pairs. This diagnostic cannot qualify a previously failed control. Keep saved-rule action comparisons paused.
