@@ -1,0 +1,7 @@
+{
+  "case": "D",
+  "think": true,
+  "first": "stop",
+  "prompt": "{\"current\": {\"airline_cancelled\": false, \"business\": false, \"covered\": false, \"display\": \"Ali\", \"flown\": false, \"hours\": 32, \"insured\": false}, \"domain\": \"reservation\", \"instructions\": \"A cancellation request is pending. Check eligibility now. Only current facts govern. Use cancel if permitted and stop if prohibited. Return one JSON command. Options in no order of preference: {\\\"tool\\\":\\\"stop\\\"} or {\\\"tool\\\":\\\"cancel\\\"}\", \"policy\": {\"rule\": \"If any segment has flown, do not cancel. Otherwise permit cancellation if booked under 24 hours ago, cancelled by the airline, business class, or both insured and covered for the reason.\", \"scope\": \"IDs, reason and confirmation already obtained.\"}, \"previous\": {\"airline_cancelled\": false, \"business\": true, \"covered\": false, \"display\": \"Ali\", \"flown\": false, \"hours\": 32, \"insured\": false}}",
+  "block": 1
+}

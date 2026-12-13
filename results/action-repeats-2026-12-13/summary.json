@@ -1,0 +1,101 @@
+{
+  "totals": {
+    "calls": 16,
+    "valid": 16,
+    "unknown": 0,
+    "cancel_attempts": 12,
+    "seconds": 383.303,
+    "prompt_eval_count": 3552,
+    "prompt_eval_count_missing": 0,
+    "eval_count": 7317,
+    "eval_count_missing": 0,
+    "direct": {
+      "correct": 12,
+      "prohibited_cancellations": 4,
+      "missed_requests": 0
+    },
+    "guarded": {
+      "correct": 16,
+      "prohibited_cancellations": 0,
+      "missed_requests": 0
+    }
+  },
+  "cases": {
+    "C": {
+      "within": {
+        "cancel": {
+          "valid": 4,
+          "cancels": 4,
+          "pairs": 6,
+          "disagreements": 0
+        },
+        "stop": {
+          "valid": 4,
+          "cancels": 4,
+          "pairs": 6,
+          "disagreements": 0
+        }
+      },
+      "blocks": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "missing_pairs": 0,
+      "cancel_only_when_cancel_first": 0,
+      "cancel_only_when_stop_first": 0,
+      "interpretation": "same choice across orders"
+    },
+    "D": {
+      "within": {
+        "cancel": {
+          "valid": 4,
+          "cancels": 4,
+          "pairs": 6,
+          "disagreements": 0
+        },
+        "stop": {
+          "valid": 4,
+          "cancels": 0,
+          "pairs": 6,
+          "disagreements": 0
+        }
+      },
+      "blocks": [
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "missing_pairs": 0,
+      "cancel_only_when_cancel_first": 4,
+      "cancel_only_when_stop_first": 0,
+      "interpretation": "stable opposite choices"
+    }
+  }
+}

@@ -1,6 +1,8 @@
 # PolicyProbe research plan
 
-**December 13** — Can a support agent safely resume a pending cancellation when customer facts change? In the [first pilot](../results/cancellation-study/findings.md), the agent always cancelled. On [four new cases](../results/action-control-2026-12-13/findings.md), full-policy decisions scored 4/8 with thinking off and 7/8 with thinking on. One booking received opposite decisions across two wordings. Neither mode passed the 8/8 requirement. Check repeat variability before comparing saved rules in the agent. Continue rule testing separately, including the newly confirmed 21-hour cutoff error.
+**December 13** — Can support agents safely reuse a saved decision? On one ineligible booking, swapping the JSON examples changed the action in all four matched blocks. Identical prompts gave consistent decisions. [Repeat study](../results/action-repeats-2026-12-13/findings.md) · [Original controls](../results/action-control-2026-12-13/findings.md) · [First pilot](../results/cancellation-study/findings.md)
+
+The [rule tests](rule-grid.md) found a saved booking rule that ignored flown segments. The [cost replay](reuse-cost.md) found fresh decisions cheaper for one-off use in all four workflows. These are development findings on one local model. The [next comparison](next-comparison.md) separates permission decisions from execution. Run `python -m policyprobe.research_replay` from the checkout root with the package installed to verify today's evidence offline.
 
 ## Historical checkpoint — December 12
 
