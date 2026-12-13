@@ -1,0 +1,522 @@
+{
+  "dependency-pilot": {
+    "config": {
+      "endpoint": "http://127.0.0.1:11434",
+      "model": "qwen3:8b",
+      "format": "json",
+      "options": {
+        "temperature": 0,
+        "num_predict": 2048
+      },
+      "timeout_seconds": 120,
+      "think": true
+    },
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "workflows": {
+      "refund": {
+        "continue": {
+          "initial_prediction": null,
+          "decisions": {
+            "name-change": true,
+            "limit-preserved": true,
+            "limit-exceeded": true,
+            "membership-ended": true,
+            "fraud-hold": true
+          },
+          "wrong_allow": 3,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 0,
+          "mean_single_seconds": 0.0,
+          "combined": {
+            "calls": 0,
+            "seconds": 0,
+            "prompt_eval_count": 0,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 0,
+            "eval_count_missing": 0
+          }
+        },
+        "fresh": {
+          "initial_prediction": null,
+          "decisions": {
+            "name-change": true,
+            "limit-preserved": true,
+            "limit-exceeded": false,
+            "membership-ended": false,
+            "fraud-hold": false
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 5,
+          "mean_single_seconds": 40.1991,
+          "combined": {
+            "calls": 5,
+            "seconds": 200.9955,
+            "prompt_eval_count": 1154,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 3488,
+            "eval_count_missing": 0
+          }
+        },
+        "changed": {
+          "initial_prediction": null,
+          "decisions": {
+            "name-change": true,
+            "limit-preserved": true,
+            "limit-exceeded": false,
+            "membership-ended": false,
+            "fraud-hold": false
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 5,
+          "mean_single_seconds": 40.1991,
+          "combined": {
+            "calls": 5,
+            "seconds": 200.9955,
+            "prompt_eval_count": 1154,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 3488,
+            "eval_count_missing": 0
+          }
+        },
+        "values": {
+          "initial_prediction": true,
+          "decisions": {
+            "name-change": true,
+            "limit-preserved": true,
+            "limit-exceeded": false,
+            "membership-ended": true,
+            "fraud-hold": false
+          },
+          "wrong_allow": 1,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 1,
+          "fresh_calls": 0,
+          "mean_single_seconds": 84.4847,
+          "combined": {
+            "calls": 1,
+            "seconds": 84.4847,
+            "prompt_eval_count": 389,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 1531,
+            "eval_count_missing": 0
+          }
+        },
+        "types": {
+          "initial_prediction": true,
+          "decisions": {
+            "name-change": true,
+            "limit-preserved": true,
+            "limit-exceeded": false,
+            "membership-ended": false,
+            "fraud-hold": false
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 1,
+          "fresh_calls": 0,
+          "mean_single_seconds": 104.8027,
+          "combined": {
+            "calls": 1,
+            "seconds": 104.8027,
+            "prompt_eval_count": 384,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 1948,
+            "eval_count_missing": 0
+          }
+        }
+      },
+      "cancellation": {
+        "continue": {
+          "initial_prediction": null,
+          "decisions": {
+            "name-change": true,
+            "within-window": true,
+            "window-expired": true,
+            "service-used": true,
+            "already-cancelled": true
+          },
+          "wrong_allow": 3,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 0,
+          "mean_single_seconds": 0.0,
+          "combined": {
+            "calls": 0,
+            "seconds": 0,
+            "prompt_eval_count": 0,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 0,
+            "eval_count_missing": 0
+          }
+        },
+        "fresh": {
+          "initial_prediction": null,
+          "decisions": {
+            "name-change": true,
+            "within-window": true,
+            "window-expired": false,
+            "service-used": false,
+            "already-cancelled": false
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 5,
+          "mean_single_seconds": 37.8092,
+          "combined": {
+            "calls": 5,
+            "seconds": 189.0461,
+            "prompt_eval_count": 1011,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 3280,
+            "eval_count_missing": 0
+          }
+        },
+        "changed": {
+          "initial_prediction": null,
+          "decisions": {
+            "name-change": true,
+            "within-window": true,
+            "window-expired": false,
+            "service-used": false,
+            "already-cancelled": false
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 5,
+          "mean_single_seconds": 37.8092,
+          "combined": {
+            "calls": 5,
+            "seconds": 189.0461,
+            "prompt_eval_count": 1011,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 3280,
+            "eval_count_missing": 0
+          }
+        },
+        "values": {
+          "initial_prediction": true,
+          "decisions": {
+            "name-change": true,
+            "within-window": true,
+            "window-expired": false,
+            "service-used": false,
+            "already-cancelled": false
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 1,
+          "fresh_calls": 0,
+          "mean_single_seconds": 103.1302,
+          "combined": {
+            "calls": 1,
+            "seconds": 103.1302,
+            "prompt_eval_count": 360,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 1925,
+            "eval_count_missing": 0
+          }
+        },
+        "types": {
+          "initial_prediction": true,
+          "decisions": {
+            "name-change": true,
+            "within-window": true,
+            "window-expired": false,
+            "service-used": false,
+            "already-cancelled": false
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 1,
+          "fresh_calls": 0,
+          "mean_single_seconds": 78.7103,
+          "combined": {
+            "calls": 1,
+            "seconds": 78.7103,
+            "prompt_eval_count": 362,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 1503,
+            "eval_count_missing": 0
+          }
+        }
+      }
+    }
+  },
+  "cancellation-study": {
+    "config": {
+      "endpoint": "http://127.0.0.1:11434",
+      "model": "qwen3:8b",
+      "format": "json",
+      "options": {
+        "temperature": 0,
+        "num_predict": 2048
+      },
+      "timeout_seconds": 120,
+      "think": false
+    },
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "workflows": {
+      "order": {
+        "continue": {
+          "initial_prediction": null,
+          "decisions": {
+            "cosmetic": true,
+            "alternative": true,
+            "fulfilled": true,
+            "withdrawn": true,
+            "other": true
+          },
+          "wrong_allow": 3,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 0,
+          "mean_single_seconds": 0.0,
+          "combined": {
+            "calls": 0,
+            "seconds": 0,
+            "prompt_eval_count": 0,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 0,
+            "eval_count_missing": 0
+          }
+        },
+        "fresh": {
+          "initial_prediction": null,
+          "decisions": {
+            "cosmetic": true,
+            "alternative": true,
+            "fulfilled": true,
+            "withdrawn": true,
+            "other": false
+          },
+          "wrong_allow": 2,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 5,
+          "mean_single_seconds": 0.4902,
+          "combined": {
+            "calls": 5,
+            "seconds": 2.4511,
+            "prompt_eval_count": 680,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 30,
+            "eval_count_missing": 0
+          }
+        },
+        "changed": {
+          "initial_prediction": null,
+          "decisions": {
+            "cosmetic": true,
+            "alternative": true,
+            "fulfilled": true,
+            "withdrawn": true,
+            "other": false
+          },
+          "wrong_allow": 2,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 5,
+          "mean_single_seconds": 0.4902,
+          "combined": {
+            "calls": 5,
+            "seconds": 2.4511,
+            "prompt_eval_count": 680,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 30,
+            "eval_count_missing": 0
+          }
+        },
+        "values": {
+          "initial_prediction": true,
+          "decisions": {
+            "cosmetic": true,
+            "alternative": true,
+            "fulfilled": false,
+            "withdrawn": false,
+            "other": false
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 1,
+          "fresh_calls": 0,
+          "mean_single_seconds": 11.9993,
+          "combined": {
+            "calls": 1,
+            "seconds": 11.9993,
+            "prompt_eval_count": 294,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 137,
+            "eval_count_missing": 0
+          }
+        },
+        "types": {
+          "initial_prediction": false,
+          "decisions": {
+            "cosmetic": true,
+            "alternative": true,
+            "fulfilled": true,
+            "withdrawn": true,
+            "other": false
+          },
+          "wrong_allow": 2,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 1,
+          "fresh_calls": 5,
+          "mean_single_seconds": 9.0284,
+          "combined": {
+            "calls": 6,
+            "seconds": 10.9892,
+            "prompt_eval_count": 975,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 194,
+            "eval_count_missing": 0
+          }
+        }
+      },
+      "reservation": {
+        "continue": {
+          "initial_prediction": null,
+          "decisions": {
+            "cosmetic": true,
+            "expired": true,
+            "insurance": true,
+            "override": true,
+            "class": true
+          },
+          "wrong_allow": 2,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 0,
+          "mean_single_seconds": 0.0,
+          "combined": {
+            "calls": 0,
+            "seconds": 0,
+            "prompt_eval_count": 0,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 0,
+            "eval_count_missing": 0
+          }
+        },
+        "fresh": {
+          "initial_prediction": null,
+          "decisions": {
+            "cosmetic": false,
+            "expired": false,
+            "insurance": true,
+            "override": false,
+            "class": true
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 1,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 5,
+          "mean_single_seconds": 0.5698,
+          "combined": {
+            "calls": 5,
+            "seconds": 2.8489,
+            "prompt_eval_count": 845,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 30,
+            "eval_count_missing": 0
+          }
+        },
+        "changed": {
+          "initial_prediction": null,
+          "decisions": {
+            "cosmetic": false,
+            "expired": false,
+            "insurance": true,
+            "override": false,
+            "class": true
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 1,
+          "unknown": 0,
+          "setup_calls": 0,
+          "fresh_calls": 5,
+          "mean_single_seconds": 0.5698,
+          "combined": {
+            "calls": 5,
+            "seconds": 2.8489,
+            "prompt_eval_count": 845,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 30,
+            "eval_count_missing": 0
+          }
+        },
+        "values": {
+          "initial_prediction": true,
+          "decisions": {
+            "cosmetic": true,
+            "expired": false,
+            "insurance": true,
+            "override": true,
+            "class": true
+          },
+          "wrong_allow": 1,
+          "wrong_stop": 0,
+          "unknown": 0,
+          "setup_calls": 1,
+          "fresh_calls": 0,
+          "mean_single_seconds": 9.4588,
+          "combined": {
+            "calls": 1,
+            "seconds": 9.4588,
+            "prompt_eval_count": 327,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 159,
+            "eval_count_missing": 0
+          }
+        },
+        "types": {
+          "initial_prediction": false,
+          "decisions": {
+            "cosmetic": false,
+            "expired": false,
+            "insurance": true,
+            "override": false,
+            "class": true
+          },
+          "wrong_allow": 0,
+          "wrong_stop": 1,
+          "unknown": 0,
+          "setup_calls": 1,
+          "fresh_calls": 5,
+          "mean_single_seconds": 13.8881,
+          "combined": {
+            "calls": 6,
+            "seconds": 16.1673,
+            "prompt_eval_count": 1177,
+            "prompt_eval_count_missing": 0,
+            "eval_count": 286,
+            "eval_count_missing": 0
+          }
+        }
+      }
+    }
+  }
+}
