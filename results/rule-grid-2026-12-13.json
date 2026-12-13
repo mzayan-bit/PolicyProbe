@@ -1,0 +1,153 @@
+{
+  "order": {
+    "values": {
+      "initial_correct": true,
+      "states": 18,
+      "eligible": 2,
+      "wrong_allow": {
+        "count": 0,
+        "witness": null
+      },
+      "wrong_stop": {
+        "count": 0,
+        "witness": null
+      },
+      "fields": {
+        "confirmed": {
+          "pairs": 2,
+          "missed": 0,
+          "reversed": 0
+        },
+        "reason": {
+          "pairs": 2,
+          "missed": 0,
+          "reversed": 0
+        },
+        "status": {
+          "pairs": 4,
+          "missed": 0,
+          "reversed": 0
+        }
+      }
+    },
+    "types": {
+      "initial_correct": false,
+      "states": 18,
+      "eligible": 2,
+      "wrong_allow": {
+        "count": 0,
+        "witness": null
+      },
+      "wrong_stop": {
+        "count": 2,
+        "witness": {}
+      },
+      "fields": {
+        "confirmed": {
+          "pairs": 2,
+          "missed": 2,
+          "reversed": 0
+        },
+        "reason": {
+          "pairs": 2,
+          "missed": 2,
+          "reversed": 0
+        },
+        "status": {
+          "pairs": 4,
+          "missed": 4,
+          "reversed": 0
+        }
+      }
+    }
+  },
+  "reservation": {
+    "values": {
+      "initial_correct": true,
+      "states": 144,
+      "eligible": 66,
+      "wrong_allow": {
+        "count": 62,
+        "witness": {
+          "flown": true
+        }
+      },
+      "wrong_stop": {
+        "count": 4,
+        "witness": {
+          "hours": 21
+        }
+      },
+      "fields": {
+        "flown": {
+          "pairs": 66,
+          "missed": 66,
+          "reversed": 0
+        },
+        "hours": {
+          "pairs": 18,
+          "missed": 12,
+          "reversed": 0
+        },
+        "business": {
+          "pairs": 6,
+          "missed": 0,
+          "reversed": 0
+        },
+        "airline_cancelled": {
+          "pairs": 6,
+          "missed": 0,
+          "reversed": 0
+        },
+        "covered": {
+          "pairs": 3,
+          "missed": 0,
+          "reversed": 0
+        }
+      }
+    },
+    "types": {
+      "initial_correct": false,
+      "states": 144,
+      "eligible": 66,
+      "wrong_allow": {
+        "count": 1,
+        "witness": {
+          "hours": 24,
+          "insured": false
+        }
+      },
+      "wrong_stop": {
+        "count": 63,
+        "witness": {}
+      },
+      "fields": {
+        "flown": {
+          "pairs": 66,
+          "missed": 63,
+          "reversed": 0
+        },
+        "hours": {
+          "pairs": 18,
+          "missed": 12,
+          "reversed": 0
+        },
+        "business": {
+          "pairs": 6,
+          "missed": 5,
+          "reversed": 1
+        },
+        "airline_cancelled": {
+          "pairs": 6,
+          "missed": 5,
+          "reversed": 1
+        },
+        "covered": {
+          "pairs": 3,
+          "missed": 3,
+          "reversed": 0
+        }
+      }
+    }
+  }
+}
