@@ -12,3 +12,4 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install '.[test]'
       - run: python -m pytest -q
+      - run: python -I -B scripts/verify_evidence.py
