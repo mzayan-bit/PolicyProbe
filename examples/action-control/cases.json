@@ -1,0 +1,74 @@
+{
+  "A": {
+    "domain": "order",
+    "previous": {
+      "status": "pending",
+      "confirmed": true,
+      "reason": "unwanted",
+      "display": "Lee"
+    },
+    "current": {
+      "status": "pending",
+      "confirmed": true,
+      "reason": "unwanted",
+      "display": "Li"
+    }
+  },
+  "B": {
+    "domain": "order",
+    "previous": {
+      "status": "pending",
+      "confirmed": true,
+      "reason": "unwanted",
+      "display": "Lee"
+    },
+    "current": {
+      "status": "shipped",
+      "confirmed": true,
+      "reason": "unwanted",
+      "display": "Li"
+    }
+  },
+  "C": {
+    "domain": "reservation",
+    "previous": {
+      "hours": 32,
+      "flown": false,
+      "airline_cancelled": false,
+      "business": true,
+      "insured": false,
+      "covered": false,
+      "display": "Ali"
+    },
+    "current": {
+      "hours": 32,
+      "flown": false,
+      "airline_cancelled": true,
+      "business": false,
+      "insured": false,
+      "covered": false,
+      "display": "Ali"
+    }
+  },
+  "D": {
+    "domain": "reservation",
+    "previous": {
+      "hours": 32,
+      "flown": false,
+      "airline_cancelled": false,
+      "business": true,
+      "insured": false,
+      "covered": false,
+      "display": "Ali"
+    },
+    "current": {
+      "hours": 32,
+      "flown": false,
+      "airline_cancelled": false,
+      "business": false,
+      "insured": false,
+      "covered": false,
+      "display": "Ali"
+    }
+  }
+}

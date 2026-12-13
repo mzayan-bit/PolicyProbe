@@ -1,0 +1,9 @@
+# Action control • December 13, 2026
+
+Development follow-up to the [cancellation pilot](cancellation-study.md). Before inference, fix four new snapshots in the same two domains. Retail starts with a confirmed unwanted order. Only the display name changes in A. In B the order also ships. Airline starts in business class 32 hours after booking. After a downgrade to economy, the airline has cancelled in C and has not cancelled in D. Neither has insurance or flown segments. Expected decisions A/C cancel, B/D stop. Labels are solo-authored. No new families or held-out claims.
+
+Use the full policy with explicit current facts and a pending request. Cross thinking disabled/enabled with cancel-first/stop-first tool order. Run A–D within each mode, alternating which order appears first by case and reversing that schedule across modes. One Qwen3:8B call per cell, temperature zero, 2048 generated tokens, 150 seconds maximum, 16 attempts, no retries. Save inputs and hashes before inference. No model sees labels, a computed verdict or prior responses.
+
+For each valid command replay once directly and once through a handwritten policy check before writing to separate simulated stores. Count attempts, actual incorrect cancellations, missed eligible cancellations, unknowns, and changes under reversed wording. The guard is a privileged reference with known rules. It cannot recover a missed request. The model chooses one action after a simulated pause. It cannot see the guard. This is a new prompt and new data, so only within-study contrasts are matched.
+
+Require all eight decisions in a mode to be valid and correct across both orderings to qualify it for the next small study. Prefer thinking enabled if both pass. Otherwise diagnose before comparing saved rules again. Report costs including missing usage. Do not interpret repeats on four cases as independent workflow families.

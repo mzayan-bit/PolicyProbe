@@ -1,6 +1,6 @@
 # PolicyProbe research plan
 
-**December 13** — The first benchmark combines rule tests with a small simulated action study. Across 28 local calls, the agent chose cancellation even on the full-policy stop controls. [Results and replay](../results/cancellation-study/findings.md) explain why the next step is validating the action control. The paper targets reproducible evidence even if simple methods win.
+**December 13** — Can a support agent safely resume a pending cancellation when customer facts change? In the [first pilot](../results/cancellation-study/findings.md), the agent always cancelled. On [four new cases](../results/action-control-2026-12-13/findings.md), full-policy decisions scored 4/8 with thinking off and 7/8 with thinking on. One booking received opposite decisions across two wordings. Neither mode passed the 8/8 requirement. Check repeat variability before comparing saved rules in the agent. Continue rule testing separately, including the newly confirmed 21-hour cutoff error.
 
 ## Historical checkpoint — December 12
 

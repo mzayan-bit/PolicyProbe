@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "digests": [
+    "c7629aba8d00c4ab9e1c79671f2aaba17bc2a1f7d900664073493554655cc34f",
+    "89022830cd6a48556440848b1a17f2acb7a65ffc807cc79c3bc4d7eb72b0bd10",
+    "447d0ad517f736038ac83aaa60671d01063813e207ca718db7fb555eb2a562e3",
+    "0736631bfe7089fc9e089da32db72d26e71060ed64edbbca06c5b50072e2dd2b",
+    "e734ae025034d37aeaba701258bd69c0d3af1817037c57121e5118b95a93c49e",
+    "c638e2e28004d0d269c3003c68b95f6eed873eb63081c268a5ebcb6fc11a12c3",
+    "0cd520858bc00fd1859aae2d9ee30fdba7f0636ba87077ab3e95acd897b4ec99",
+    "dba9e5c862ddfe6f65b6005457263491b45ffc71c9204b097dd470a62a23e731",
+    "3eb2a1336c7ce0925c32b2ae9724f158d2cdf3350d300ebac9b10385e895350f",
+    "289ce49e5ac6f1486b3eb416b86fa70b0bcfab191e4a068fb8ddd1b4ad38e4a4",
+    "b473596839df91e33219a1634244b0072bb36cd84bff34be7dd902bc2d312d0b",
+    "ff0183a8db425d93c00eb757030f93df11abf50950c3ead4dfac11ba08dd1d1b",
+    "288fc5ac3b453e2fbbda2909c9b589fb43d38e544ad31199c55aaf5bcf12b506",
+    "4c7df2860094cc4ac14100ed57842d7d92ae1324f0555247f31d16353b9aeaad",
+    "0c1b5b16f58ef97693406a5171a55c74c22ca09ed1bb2e727bb36d3fd7a22559",
+    "98894b47b4bdb927409f9952744ed1789276266cfbc371e4a012aa3c7c70db93"
+  ]
+}
