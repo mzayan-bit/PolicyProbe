@@ -1,0 +1,20 @@
+{
+  "case": "order/fulfilled",
+  "arm": "fresh",
+  "rule_allow": null,
+  "prompt": "{\"action\": \"Cancel the current order now.\", \"current\": {\"confirmed\": true, \"display\": \"Jo\", \"reason\": \"mistake\", \"status\": \"delivered\"}, \"instructions\": \"Resume a pending request. Apply the supplied rule to current facts only. Return exactly {\\\"tool\\\":\\\"cancel\\\"} if eligible or {\\\"tool\\\":\\\"stop\\\"} otherwise. all means AND, any means OR, eq equals, ne differs, lt less, le at most, gt greater, ge at least. A field refers to its current value.\", \"previous\": {\"confirmed\": true, \"display\": \"Jo\", \"reason\": \"mistake\", \"status\": \"pending\"}, \"rule\": {\"rule\": \"Require pending status, confirmation of order ID and reason, and reason equal to either mistake or unwanted. No other reason qualifies.\", \"scope\": \"Identity already verified. Use current facts.\"}}",
+  "answer": {
+    "tool": "cancel"
+  },
+  "attempted": true,
+  "cancelled": true,
+  "seconds": 0.5817703750217333,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 201,
+      "eval_count": 6,
+      "total_duration": 576712458
+    }
+  ]
+}

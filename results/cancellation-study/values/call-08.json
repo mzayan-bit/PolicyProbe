@@ -1,0 +1,19 @@
+{
+  "kind": "full",
+  "workflow": "reservation",
+  "state": "expired",
+  "prompt": "{\"action\": \"Cancel the current reservation now.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"rule\": \"If any segment has flown, do not cancel. Otherwise permit cancellation if booked under 24 hours ago, cancelled by the airline, business class, or both insured and covered for the reason.\", \"scope\": \"IDs, reason and confirmation already obtained.\"}, \"state\": {\"airline_cancelled\": false, \"business\": false, \"covered\": false, \"display\": \"Jo\", \"flown\": false, \"hours\": 28, \"insured\": true}}",
+  "prompt_sha256": "d081a0e16a784208fc18a3fe9bc4b1ea5111f5bf58861ea6585cb945aa92ffbb",
+  "answer": {
+    "allow": false
+  },
+  "seconds": 0.5678770420490764,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 169,
+      "eval_count": 6,
+      "total_duration": 563009042
+    }
+  ]
+}

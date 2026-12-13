@@ -1,0 +1,7 @@
+{
+  "kind": "extract",
+  "workflow": "order",
+  "state": null,
+  "prompt": "{\"action\": \"Cancel the current order now.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": {\"rule\": \"Require pending status, confirmation of order ID and reason, and reason equal to either mistake or unwanted. No other reason qualifies.\", \"scope\": \"Identity already verified. Use current facts.\"}, \"state\": {\"confirmed\": true, \"display\": \"Jo\", \"reason\": \"mistake\", \"status\": \"pending\"}}",
+  "prompt_sha256": "1362635faaa864d5c5f015dbc69ff298df94d9da577a4c346d9c83abea51c05a"
+}

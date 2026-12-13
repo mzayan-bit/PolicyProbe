@@ -1,6 +1,8 @@
 # PolicyProbe research plan
 
-## Current checkpoint — December 12
+**December 13** — The first benchmark combines rule tests with a small simulated action study. Across 28 local calls, the agent chose cancellation even on the full-policy stop controls. [Results and replay](../results/cancellation-study/findings.md) explain why the next step is validating the action control. The paper targets reproducible evidence even if simple methods win.
+
+## Historical checkpoint — December 12
 
 The [direction review](research-direction-2026-12-12.md) proposes evaluating learned decision dependencies. The completed diagnostic and simple baseline are recorded in the [findings](../results/dependency-pilot/findings-2026-12-12.md): 20 local calls, one timeout and 187 passing tests. A missing membership condition recurred in state-conditioned extraction; schema-only extraction matched all twelve development labels and resolved that example.
 

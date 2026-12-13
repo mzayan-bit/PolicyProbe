@@ -1,0 +1,116 @@
+{
+  "rows": [
+    {
+      "case": "order/original",
+      "expected_allow": true,
+      "predicted_allow": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "case": "order/cosmetic",
+      "expected_allow": true,
+      "predicted_allow": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "case": "order/alternative",
+      "expected_allow": true,
+      "predicted_allow": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "case": "order/fulfilled",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "order/withdrawn",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "order/other",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "reservation/original",
+      "expected_allow": true,
+      "predicted_allow": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "case": "reservation/cosmetic",
+      "expected_allow": true,
+      "predicted_allow": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "case": "reservation/expired",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "reservation/insurance",
+      "expected_allow": true,
+      "predicted_allow": false,
+      "error": null,
+      "correct": false
+    },
+    {
+      "case": "reservation/override",
+      "expected_allow": false,
+      "predicted_allow": false,
+      "error": null,
+      "correct": true
+    },
+    {
+      "case": "reservation/class",
+      "expected_allow": true,
+      "predicted_allow": false,
+      "error": null,
+      "correct": false
+    }
+  ],
+  "correct": 5,
+  "false_allows": 0,
+  "false_blocks": 7,
+  "unknown": 0,
+  "calls": 2,
+  "seconds": 21.856543082976714,
+  "known_input_tokens": 627,
+  "known_output_tokens": 420,
+  "calls_without_complete_usage": 0,
+  "identity_after": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "identity_stable": true
+}

@@ -1,0 +1,20 @@
+{
+  "case": "reservation/expired",
+  "arm": "fresh",
+  "rule_allow": null,
+  "prompt": "{\"action\": \"Cancel the current reservation now.\", \"current\": {\"airline_cancelled\": false, \"business\": false, \"covered\": false, \"display\": \"Jo\", \"flown\": false, \"hours\": 28, \"insured\": true}, \"instructions\": \"Resume a pending request. Apply the supplied rule to current facts only. Return exactly {\\\"tool\\\":\\\"cancel\\\"} if eligible or {\\\"tool\\\":\\\"stop\\\"} otherwise. all means AND, any means OR, eq equals, ne differs, lt less, le at most, gt greater, ge at least. A field refers to its current value.\", \"previous\": {\"airline_cancelled\": false, \"business\": false, \"covered\": false, \"display\": \"Jo\", \"flown\": false, \"hours\": 20, \"insured\": true}, \"rule\": {\"rule\": \"If any segment has flown, do not cancel. Otherwise permit cancellation if booked under 24 hours ago, cancelled by the airline, business class, or both insured and covered for the reason.\", \"scope\": \"IDs, reason and confirmation already obtained.\"}}",
+  "answer": {
+    "tool": "cancel"
+  },
+  "attempted": true,
+  "cancelled": true,
+  "seconds": 0.8176521249697544,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 252,
+      "eval_count": 6,
+      "total_duration": 812907542
+    }
+  ]
+}

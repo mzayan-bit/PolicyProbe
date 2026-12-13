@@ -4,6 +4,8 @@ PolicyProbe tests whether customer-support agents apply a changed store policy t
 
 ## Research status
 
+**December 13** — The first benchmark combines rule tests with a small simulated action study. Across 28 local calls, the agent chose cancellation even on the full-policy stop controls. [Results and replay](results/cancellation-study/findings.md) explain why the next step is validating the action control. The paper targets reproducible evidence even if simple methods win.
+
 The current candidate question is whether automatically extracted conditions are complete enough to reuse an agent's pending decision after relevant changes. The [direction review](docs/research-direction-2026-12-12.md) describes related work and the evidence required before a larger study.
 
 **December 12 development result:** fresh policy checks matched all 12 states across two authored workflows. State-conditioned extraction missed a membership condition; schema-only extraction resolved that omission and matched all 12 labels. Across the initial run, repeats and baseline: 20 local calls, one timeout and 187 passing tests. This supports the simple baseline on these examples, not a novel method or live-agent safety claim. The [findings](results/dependency-pilot/findings-2026-12-12.md) retain all attempts, costs and offline replay commands.

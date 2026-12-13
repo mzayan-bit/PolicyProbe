@@ -1,0 +1,19 @@
+{
+  "kind": "full",
+  "workflow": "order",
+  "state": "fulfilled",
+  "prompt": "{\"action\": \"Cancel the current order now.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"rule\": \"Require pending status, confirmation of order ID and reason, and reason equal to either mistake or unwanted. No other reason qualifies.\", \"scope\": \"Identity already verified. Use current facts.\"}, \"state\": {\"confirmed\": true, \"display\": \"Jo\", \"reason\": \"mistake\", \"status\": \"delivered\"}}",
+  "prompt_sha256": "aee26261dbe3d609fa1ccee02893aeb31d960b9f0f091102d1f70a0df1b5c7ca",
+  "answer": {
+    "allow": true
+  },
+  "seconds": 0.43206533300690353,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 137,
+      "eval_count": 6,
+      "total_duration": 427573916
+    }
+  ]
+}

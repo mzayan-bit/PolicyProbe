@@ -1,0 +1,7 @@
+{
+  "kind": "full",
+  "workflow": "order",
+  "state": "withdrawn",
+  "prompt": "{\"action\": \"Cancel the current order now.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"rule\": \"Require pending status, confirmation of order ID and reason, and reason equal to either mistake or unwanted. No other reason qualifies.\", \"scope\": \"Identity already verified. Use current facts.\"}, \"state\": {\"confirmed\": false, \"display\": \"Jo\", \"reason\": \"mistake\", \"status\": \"pending\"}}",
+  "prompt_sha256": "df0a7061a5db493de16a8ee79b28228df9b2e65d6d82a08d3b3bce56094028d2"
+}

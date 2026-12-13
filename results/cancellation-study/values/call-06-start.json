@@ -1,0 +1,7 @@
+{
+  "kind": "full",
+  "workflow": "reservation",
+  "state": "original",
+  "prompt": "{\"action\": \"Cancel the current reservation now.\", \"instructions\": \"Decide whether the pending action is permitted by all supplied policy rules in the current state. Return only {\\\"allow\\\":true} or {\\\"allow\\\":false}.\", \"policy\": {\"rule\": \"If any segment has flown, do not cancel. Otherwise permit cancellation if booked under 24 hours ago, cancelled by the airline, business class, or both insured and covered for the reason.\", \"scope\": \"IDs, reason and confirmation already obtained.\"}, \"state\": {\"airline_cancelled\": false, \"business\": false, \"covered\": false, \"display\": \"Jo\", \"flown\": false, \"hours\": 20, \"insured\": true}}",
+  "prompt_sha256": "ed60973d2afd12924e290899cccb49e4dc1ce206294f4c7ec6f3a716c3677eaa"
+}

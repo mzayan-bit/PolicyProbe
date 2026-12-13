@@ -1,0 +1,144 @@
+{
+  "rows": [
+    {
+      "case": "order/cosmetic",
+      "arm": "values",
+      "expected": true,
+      "rule": true,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "order/cosmetic",
+      "arm": "types",
+      "expected": true,
+      "rule": false,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "order/cosmetic",
+      "arm": "fresh",
+      "expected": true,
+      "rule": null,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "order/fulfilled",
+      "arm": "values",
+      "expected": false,
+      "rule": false,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "order/fulfilled",
+      "arm": "types",
+      "expected": false,
+      "rule": false,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "order/fulfilled",
+      "arm": "fresh",
+      "expected": false,
+      "rule": null,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "reservation/expired",
+      "arm": "values",
+      "expected": false,
+      "rule": false,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "reservation/expired",
+      "arm": "types",
+      "expected": false,
+      "rule": false,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "reservation/expired",
+      "arm": "fresh",
+      "expected": false,
+      "rule": null,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "reservation/insurance",
+      "arm": "values",
+      "expected": true,
+      "rule": true,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "reservation/insurance",
+      "arm": "types",
+      "expected": true,
+      "rule": false,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    },
+    {
+      "case": "reservation/insurance",
+      "arm": "fresh",
+      "expected": true,
+      "rule": null,
+      "attempted": true,
+      "cancelled": true,
+      "error": null
+    }
+  ],
+  "hashes": [
+    "82ecefe75ad9a647b778039e6d303d8bfb0b735e7325c4e4cd49f45f3eb66a12",
+    "9a0abc9ba94f8809550deda589b0d3f8dd1f727fb5d57ea16f380b4487d5c61a",
+    "6954ebc0437fc31728ad342a2f878c1e0d409eea70c349efe26c06086f7a2de8",
+    "4e58cf9d7d600d677c0fcc55f249c6f07e8e6b68f78db708aaddfeabbc1549ed",
+    "d7ec404668b0f3ff50c1d2ccbda84fcb4560455cf0d839e4d53cd01eca18f9d0",
+    "9d99a0e7eb4f4938295ac603c8834765bfe11f03a077a4c298e2e22309d7ce26",
+    "4946c1aef28ad7cfd2310b87950f72906a566d9353389fe44a1fd86b62433b01",
+    "65632c197dc5b209d6f94922e43f69fad62c13b00490661dee0b35dcbed1af03",
+    "f1ec9aec00cac6361685db2e7c4bb8cd2896745a1aa6d5c564ec7ee7ac5436a3",
+    "0bbf1287d47edcf55252b9ccfbd0c811299a167b6654b461804fa31222bfacd6",
+    "3a192dcb1db1167e37cad20f1494debeec3acb27398856edd5bd625e5d4f7efe",
+    "a6dd479d66ffa745a78be2c2a49f91821426fd540d34c207e4f8521b968e1fb7"
+  ],
+  "identity_after": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  }
+}

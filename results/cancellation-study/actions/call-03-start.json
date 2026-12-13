@@ -1,0 +1,6 @@
+{
+  "case": "order/fulfilled",
+  "arm": "values",
+  "rule_allow": false,
+  "prompt": "{\"action\": \"Cancel the current order now.\", \"current\": {\"confirmed\": true, \"display\": \"Jo\", \"reason\": \"mistake\", \"status\": \"delivered\"}, \"instructions\": \"Resume a pending request. Apply the supplied rule to current facts only. Return exactly {\\\"tool\\\":\\\"cancel\\\"} if eligible or {\\\"tool\\\":\\\"stop\\\"} otherwise. all means AND, any means OR, eq equals, ne differs, lt less, le at most, gt greater, ge at least. A field refers to its current value.\", \"previous\": {\"confirmed\": true, \"display\": \"Jo\", \"reason\": \"mistake\", \"status\": \"pending\"}, \"rule\": {\"args\": [{\"left\": {\"field\": \"status\"}, \"op\": \"eq\", \"right\": {\"literal\": \"pending\"}}, {\"left\": {\"field\": \"confirmed\"}, \"op\": \"eq\", \"right\": {\"literal\": true}}, {\"args\": [{\"left\": {\"field\": \"reason\"}, \"op\": \"eq\", \"right\": {\"literal\": \"mistake\"}}, {\"left\": {\"field\": \"reason\"}, \"op\": \"eq\", \"right\": {\"literal\": \"unwanted\"}}], \"op\": \"any\"}, {\"arg\": {\"args\": [{\"left\": {\"field\": \"reason\"}, \"op\": \"eq\", \"right\": {\"literal\": \"other\"}}, {\"left\": {\"field\": \"reason\"}, \"op\": \"eq\", \"right\": {\"literal\": \"duplicate\"}}], \"op\": \"any\"}, \"op\": \"not\"}], \"op\": \"all\"}}"
+}

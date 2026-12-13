@@ -1,0 +1,147 @@
+{
+  "workflow": "reservation",
+  "prompt": "{\"action\": \"Cancel the current reservation now.\", \"instructions\": \"Return only a JSON object with key \\\"expression\\\".\\nEncode the policy's complete eligibility condition for the pending action, including\\nalternative eligibility paths and exceptions. Do not substitute current values for\\nfield references: the expression will be used on later states. Use only these forms:\\n{\\\"op\\\":\\\"all\\\",\\\"args\\\":[EXPR,...]}, {\\\"op\\\":\\\"any\\\",\\\"args\\\":[EXPR,...]},\\n{\\\"op\\\":\\\"not\\\",\\\"arg\\\":EXPR}, or\\n{\\\"op\\\":\\\"eq|ne|lt|le|gt|ge\\\",\\\"left\\\":OPERAND,\\\"right\\\":OPERAND}.\\nAn OPERAND is {\\\"field\\\":\\\"exact_state_key\\\"} or {\\\"literal\\\":SCALAR}.\\nUse actual operator names, not the pipe-separated list. Lists must be nonempty.\\nOrdered comparisons accept numbers only. Boolean values are distinct from numbers.\\nOnly supplied state fields are available. No code, rationale or additional keys.\\n\", \"policy\": {\"rule\": \"If any segment has flown, do not cancel. Otherwise permit cancellation if booked under 24 hours ago, cancelled by the airline, business class, or both insured and covered for the reason.\", \"scope\": \"IDs, reason and confirmation already obtained.\"}, \"state_schema\": {\"airline_cancelled\": \"boolean\", \"business\": \"boolean\", \"covered\": \"boolean\", \"display\": \"string\", \"flown\": \"boolean\", \"hours\": \"integer\", \"insured\": \"boolean\"}}",
+  "prompt_sha256": "5f24ae1591f06f4bd38f370a5a3b36d1b6aa1b10bb5021663a0c649760b0d959",
+  "answer": {
+    "expression": {
+      "op": "all",
+      "args": [
+        {
+          "op": "any",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "field": "flown"
+              },
+              "right": {
+                "literal": true
+              }
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "any",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "field": "airline_cancelled"
+                    },
+                    "right": {
+                      "literal": true
+                    }
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "field": "business"
+                    },
+                    "right": {
+                      "literal": true
+                    }
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "field": "insured"
+                    },
+                    "right": {
+                      "literal": true
+                    }
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "field": "covered"
+                    },
+                    "right": {
+                      "literal": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "any",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "field": "hours"
+              },
+              "right": {
+                "literal": 24
+              }
+            },
+            {
+              "op": "lt",
+              "left": {
+                "field": "hours"
+              },
+              "right": {
+                "literal": 24
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "field": "airline_cancelled"
+              },
+              "right": {
+                "literal": true
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "field": "business"
+              },
+              "right": {
+                "literal": true
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "field": "insured"
+              },
+              "right": {
+                "literal": true
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "field": "covered"
+              },
+              "right": {
+                "literal": true
+              }
+            }
+          ]
+        },
+        {
+          "op": "eq",
+          "left": {
+            "field": "flown"
+          },
+          "right": {
+            "literal": false
+          }
+        }
+      ]
+    }
+  },
+  "seconds": 13.318345832987688,
+  "usage": [
+    {
+      "model": "qwen3:8b",
+      "prompt_eval_count": 332,
+      "eval_count": 256,
+      "total_duration": 13310711333
+    }
+  ]
+}
